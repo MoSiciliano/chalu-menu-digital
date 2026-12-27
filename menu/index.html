@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chálu — Menú</title>
+  <meta name="description" content="Menú digital de Chálu Pastelería y Café, San Telmo." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="encabezado" id="encabezado">
+    <div class="encabezado__textura" aria-hidden="true"></div>
+    <h1 class="encabezado__logo">CHÁLU</h1>
+    <p class="encabezado__ubicacion" id="encabezado-ubicacion">San Telmo, CABA</p>
+    <p class="encabezado__horario" id="encabezado-horario"></p>
+  </header>
+
+  <nav class="bifurcacion" id="bifurcacion" aria-label="¿Por dónde empezás?">
+    <p class="bifurcacion__pregunta">¿Por dónde empezás?</p>
+    <div class="bifurcacion__botones">
+      <button type="button" class="bifurcacion__boton" data-recorrido="para_comer">
+        Para comer
+      </button>
+      <button type="button" class="bifurcacion__boton" data-recorrido="para_tomar_algo">
+        Para tomar algo
+      </button>
+    </div>
+  </nav>
+
+  <!-- Índice editorial discreto — ancla real a cada grupo, no es decorativo -->
+  <aside class="indice" id="indice" aria-label="Ir a sección"></aside>
+
+  <main id="contenido-menu" class="contenido" aria-live="polite">
+    <p class="cargando" id="cargando">Cargando la carta…</p>
+  </main>
+
+  <footer class="pie">
+    <p id="pie-direccion"></p>
+    <p id="pie-instagram"></p>
+  </footer>
+
+  <template id="tpl-grupo">
+    <section class="grupo">
+      <h2 class="grupo__titulo"></h2>
+      <div class="grupo__categorias"></div>
+    </section>
+  </template>
+
+  <template id="tpl-categoria">
+    <article class="categoria">
+      <h3 class="categoria__titulo"></h3>
+      <p class="categoria__aviso"></p>
+      <ul class="categoria__productos"></ul>
+    </article>
+  </template>
+
+  <template id="tpl-producto">
+    <li class="producto">
+      <div class="producto__foto" aria-hidden="true"></div>
+      <div class="producto__info">
+        <div class="producto__linea1">
+          <span class="producto__nombre"></span>
+          <span class="producto__precio"></span>
+        </div>
+        <p class="producto__descripcion"></p>
+        <p class="producto__nota"></p>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

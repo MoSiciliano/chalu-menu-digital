@@ -1,0 +1,13 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Categoria } from '../categorias/categoria.entity';
+import { Negocio } from '../negocios/negocio.entity';
+import { MenuController } from './menu.controller';
+import { MenuService } from './menu.service';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Negocio, Categoria])],
+  controllers: [MenuController],
+  providers: [MenuService],
+})
+export class MenuModule {}

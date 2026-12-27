@@ -1,0 +1,368 @@
+/* ============================================================
+   Chálu — menú digital. Esqueleto mobile-first (390px primero).
+   Brand kit tomado de claude/contexto-chalu.md §5 — no se inventa
+   nada acá, los valores salen de ese doc.
+   ============================================================ */
+
+:root {
+  --bordo: #6F1D3C;
+  --bordo-dk: #4A1026;
+  --crema: #FBF4E9;
+  --papel: #FFFCF6;
+  --indigo: #4C62A8;
+  --rosa: #F7D2DE;
+  --arena: #E9DAC2;
+  --tinta: #3A2128;
+
+  --fuente-titulos: 'Archivo', system-ui, sans-serif;
+  --fuente-cuerpo: 'DM Sans', system-ui, sans-serif;
+
+  --radio-arco: 50% 50% 10px 10px;
+  --ancho-contenido: 560px; /* techo para no estirarse feo en desktop */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fuente-cuerpo);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Encabezado ---------- */
+
+.encabezado {
+  position: relative;
+  background: var(--crema);
+  padding: 28px 20px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Textura de "papel milimetrado" — grilla fina, liviana (CSS puro, sin imagen) */
+.encabezado__textura {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--bordo) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bordo) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+.encabezado__logo {
+  position: relative;
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 10vw, 3rem);
+  letter-spacing: 0.02em;
+  color: var(--bordo);
+}
+
+.encabezado__ubicacion,
+.encabezado__horario {
+  position: relative;
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: var(--tinta);
+}
+
+/* ---------- Entrada bifurcada ---------- */
+
+.bifurcacion {
+  padding: 18px 20px 8px;
+  text-align: center;
+}
+
+.bifurcacion__pregunta {
+  margin: 0 0 10px;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--bordo-dk);
+}
+
+.bifurcacion__botones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.bifurcacion__boton {
+  flex: 1;
+  max-width: 220px;
+  padding: 12px 16px;
+  border: 2px solid var(--bordo);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bordo);
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.bifurcacion__boton:active,
+.bifurcacion__boton.activo {
+  background: var(--bordo);
+  color: var(--papel);
+}
+
+/* ---------- Índice editorial (ribbon) ---------- */
+
+.indice {
+  position: fixed;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 6px 4px;
+}
+
+.indice a {
+  font-size: 0.65rem;
+  color: var(--bordo);
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  opacity: 0.65;
+  white-space: nowrap;
+}
+
+.indice a:hover,
+.indice a:focus-visible {
+  opacity: 1;
+}
+
+/* En mobile angosto el ribbon a algo mínimo para no robar ancho de lectura */
+@media (max-width: 420px) {
+  .indice {
+    right: 0;
+    gap: 4px;
+  }
+  .indice a {
+    font-size: 0.6rem;
+  }
+}
+
+/* ---------- Contenido ---------- */
+
+.contenido {
+  max-width: var(--ancho-contenido);
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+}
+
+.cargando {
+  text-align: center;
+  color: var(--bordo);
+  padding: 40px 0;
+}
+
+.grupo {
+  margin-top: 28px;
+}
+
+.grupo__titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--bordo-dk);
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--arena);
+}
+
+.categoria {
+  padding: 16px 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  background: var(--crema);
+}
+
+.categoria__titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+  color: var(--tinta);
+
+  /* Entrada discreta una sola vez, ver script.js (.categoria--visible) */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.categoria--visible .categoria__titulo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.categoria__aviso {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--bordo);
+  opacity: 0.85;
+}
+
+.categoria__aviso:empty {
+  display: none;
+}
+
+.categoria__productos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- Micro-sistema de "capítulos" dentro de Pastelería y laminados ----
+   Cookies→Tortas→Laminados→Salado→Pan compartían el mismo fondo crema y
+   se sentían "todas iguales" (pendiente documentado en contexto-chalu.md
+   §2/§3bis). Cada categoría de este grupo rota un tinte de marca distinto,
+   liviano, solo para marcar el cambio de capítulo sin agregar carrusel
+   ni animación larga. */
+.grupo--pasteleria .categoria:nth-of-type(5n + 1) { background: var(--crema); }
+.grupo--pasteleria .categoria:nth-of-type(5n + 2) { background: var(--arena); }
+.grupo--pasteleria .categoria:nth-of-type(5n + 3) { background: var(--rosa); }
+.grupo--pasteleria .categoria:nth-of-type(5n + 4) { background: var(--papel); border: 1.5px solid var(--arena); }
+.grupo--pasteleria .categoria:nth-of-type(5n + 5) { background: var(--crema); }
+
+/* ---------- Producto ---------- */
+
+.producto {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.producto__foto {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radio-arco);
+  background: var(--arena);
+  background-image:
+    linear-gradient(135deg, transparent 45%, rgba(111, 29, 60, 0.18) 45%, rgba(111, 29, 60, 0.18) 55%, transparent 55%);
+}
+
+/* Placeholder explícito: mientras no haya foto real, se ve como un
+   bloque de marca con una marca diagonal discreta — nunca un ícono
+   roto ni un cuadrado gris genérico. Apenas Morena cargue la foto real
+   (tieneFotoReal=true + fotoUrl) esto pasa a <img>. */
+.producto__foto--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.producto__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radio-arco);
+}
+
+.producto__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.producto__linea1 {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.producto__nombre {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.producto__precio {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--bordo);
+  white-space: nowrap;
+}
+
+.producto__precio--pendiente {
+  font-weight: 500;
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--bordo);
+  opacity: 0.75;
+}
+
+.producto__descripcion {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--tinta);
+  opacity: 0.85;
+}
+
+.producto__descripcion:empty {
+  display: none;
+}
+
+.producto__nota {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--indigo);
+}
+
+.producto__nota:empty {
+  display: none;
+}
+
+.producto--no-disponible-hoy {
+  opacity: 0.45;
+}
+
+.producto--no-disponible-hoy .producto__nota::after {
+  content: ' — no disponible hoy';
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  background: var(--bordo-dk);
+  color: var(--papel);
+  text-align: center;
+  padding: 24px 20px 32px;
+  font-size: 0.85rem;
+}
+
+.pie p {
+  margin: 4px 0;
+}
+
+/* ---------- Accesibilidad / movimiento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .categoria__titulo {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

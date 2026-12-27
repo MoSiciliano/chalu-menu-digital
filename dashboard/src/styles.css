@@ -1,0 +1,89 @@
+:root {
+  --bordo: #6F1D3C;
+  --bordo-dk: #4A1026;
+  --crema: #FBF4E9;
+  --papel: #FFFCF6;
+  --indigo: #4C62A8;
+  --rosa: #F7D2DE;
+  --arena: #E9DAC2;
+  --tinta: #3A2128;
+  --fuente-titulos: 'Archivo', system-ui, sans-serif;
+  --fuente-cuerpo: 'DM Sans', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fuente-cuerpo);
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  color: var(--bordo-dk);
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--fuente-cuerpo);
+}
+
+button.primario {
+  background: var(--bordo);
+  color: var(--papel);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 700;
+}
+
+button.secundario {
+  background: transparent;
+  color: var(--bordo);
+  border: 1.5px solid var(--bordo);
+  border-radius: 8px;
+  padding: 7px 15px;
+  font-weight: 700;
+}
+
+button.peligro {
+  background: transparent;
+  color: #b3261e;
+  border: 1.5px solid #b3261e;
+  border-radius: 8px;
+  padding: 7px 15px;
+  font-weight: 700;
+}
+
+input, select, textarea {
+  font-family: var(--fuente-cuerpo);
+  padding: 8px 10px;
+  border: 1.5px solid var(--arena);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--arena);
+  font-size: 0.9rem;
+}
+
+th {
+  color: var(--bordo-dk);
+  font-weight: 700;
+}
