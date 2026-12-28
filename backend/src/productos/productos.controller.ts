@@ -1,46 +1,38 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  Param,
-  Patch,
-  Post,
-  Query,
-  UseGuards,
-} from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../common/guards/roles.guard';
+import { Roles } from '../common/decorators/roles.decorator';
+import { UsuarioDelRequest } from '../common/decorators/usuario-actual.decorator';
+import { UsuarioActual } from '../common/tenant/usuario-actual';
+import { ProductosService } from './productos.service';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
-import { ProductosService } from './productos.service';
+import { AumentoMasivoDto } from './dto/aumento-masivo.dto';
 
-@UseGuards(JwtAuthGuard)
 @Controller('productos')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('duena', 'encargada')
 export class ProductosController {
-  constructor(private readonly productosService: ProductosService) {}
+  constructor(private readonly servicio: ProductosService) {}
 
-  @Get()
-  findAll(@Query('categoriaId') categoriaId?: string) {
-    return this.productosService.findAll(categoriaId);
+  @Get() listar(@UsuarioDelRequest() u: UsuarioActual, @Query('categoriaId') categoriaId?: string) {
+    return this.servicio.findAll(u, categoriaId);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.productosService.findOne(id);
+  /** "Estos N precios no se tocan desde hace rato." */
+  @Get('sin-confirmar') sinConfirmar(@UsuarioDelRequest() u: UsuarioActual) {
+    return this.servicio.sinConfirmar(u);
   }
 
-  @Post()
-  create(@Body() dto: CreateProductoDto) {
-    return this.productosService.create(dto);
+  /** Simular primero (simular:true), aplicar después. */
+  @Post('aumento-masivo')
+  @Roles('duena')
+  aumento(@UsuarioDelRequest() u: UsuarioActual, @Body() dto: AumentoMasivoDto) {
+    return this.servicio.aumentoMasivo(u, dto);
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateProductoDto) {
-    return this.productosService.update(id, dto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.productosService.remove(id);
-  }
+  @Get(':id') uno(@UsuarioDelRequest() u: UsuarioActual, @Param('id') id: string) { return this.servicio.findOne(u, id); }
+  @Post() crear(@UsuarioDelRequest() u: UsuarioActual, @Body() dto: CreateProductoDto) { return this.servicio.create(u, dto); }
+  @Patch(':id') actualizar(@UsuarioDelRequest() u: UsuarioActual, @Param('id') id: string, @Body() dto: UpdateProductoDto) { return this.servicio.update(u, id, dto); }
+  @Delete(':id') borrar(@UsuarioDelRequest() u: UsuarioActual, @Param('id') id: string) { return this.servicio.remove(u, id); }
 }

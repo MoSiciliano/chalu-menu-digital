@@ -1,49 +1,22 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  Param,
-  Patch,
-  Post,
-  Query,
-  UseGuards,
-} from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../common/guards/roles.guard';
+import { Roles } from '../common/decorators/roles.decorator';
+import { UsuarioDelRequest } from '../common/decorators/usuario-actual.decorator';
+import { UsuarioActual } from '../common/tenant/usuario-actual';
 import { CategoriasService } from './categorias.service';
 import { CreateCategoriaDto } from './dto/create-categoria.dto';
 import { UpdateCategoriaDto } from './dto/update-categoria.dto';
 
-// CRUD para el dashboard. El menú público NO pasa por acá, usa /menu
-// (sin login) para no mezclar la superficie de administración con la
-// pública.
-@UseGuards(JwtAuthGuard)
 @Controller('categorias')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('duena', 'encargada')
 export class CategoriasController {
-  constructor(private readonly categoriasService: CategoriasService) {}
+  constructor(private readonly servicio: CategoriasService) {}
 
-  @Get()
-  findAll(@Query('negocioId') negocioId?: string) {
-    return this.categoriasService.findAll(negocioId);
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.categoriasService.findOne(id);
-  }
-
-  @Post()
-  create(@Body() dto: CreateCategoriaDto) {
-    return this.categoriasService.create(dto);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateCategoriaDto) {
-    return this.categoriasService.update(id, dto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.categoriasService.remove(id);
-  }
+  @Get() listar(@UsuarioDelRequest() u: UsuarioActual) { return this.servicio.findAll(u); }
+  @Get(':id') uno(@UsuarioDelRequest() u: UsuarioActual, @Param('id') id: string) { return this.servicio.findOne(u, id); }
+  @Post() crear(@UsuarioDelRequest() u: UsuarioActual, @Body() dto: CreateCategoriaDto) { return this.servicio.create(u, dto as any); }
+  @Patch(':id') actualizar(@UsuarioDelRequest() u: UsuarioActual, @Param('id') id: string, @Body() dto: UpdateCategoriaDto) { return this.servicio.update(u, id, dto as any); }
+  @Delete(':id') borrar(@UsuarioDelRequest() u: UsuarioActual, @Param('id') id: string) { return this.servicio.remove(u, id); }
 }

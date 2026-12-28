@@ -1,26 +1,33 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AuthModule } from './auth/auth.module';
-import { CategoriasModule } from './categorias/categorias.module';
 import { typeOrmConfig } from './config/typeorm.config';
-import { MenuModule } from './menu/menu.module';
+
+import { AuthModule } from './auth/auth.module';
+import { UsuariosModule } from './usuarios/usuarios.module';
 import { NegociosModule } from './negocios/negocios.module';
+import { SucursalesModule } from './sucursales/sucursales.module';
+import { CategoriasModule } from './categorias/categorias.module';
 import { ProductosModule } from './productos/productos.module';
+import { CombosModule } from './combos/combos.module';
+import { DisponibilidadModule } from './disponibilidad/disponibilidad.module';
+import { MenuModule } from './menu/menu.module';
+import { TareasModule } from './tareas/tareas.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: typeOrmConfig,
-    }),
+    TypeOrmModule.forRootAsync(typeOrmConfig),
     AuthModule,
+    UsuariosModule,
     NegociosModule,
+    SucursalesModule,
     CategoriasModule,
     ProductosModule,
+    CombosModule,
+    DisponibilidadModule,
     MenuModule,
+    TareasModule,
   ],
 })
 export class AppModule {}

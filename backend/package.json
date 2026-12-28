@@ -1,7 +1,7 @@
 {
   "name": "chalu-menu-digital-backend",
   "version": "0.1.0",
-  "description": "Backend (CRUDs + API del menú) para Chalu Pastelería y reutilizable para futuros clientes de menú digital",
+  "description": "Backend (CRUDs + API del men\u00fa) para Chalu Pasteler\u00eda y reutilizable para futuros clientes de men\u00fa digital",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
@@ -21,6 +21,7 @@
     "@nestjs/mapped-types": "^2.0.6",
     "@nestjs/passport": "^10.0.3",
     "@nestjs/platform-express": "^10.4.0",
+    "@nestjs/schedule": "^4.1.0",
     "@nestjs/typeorm": "^10.0.2",
     "bcrypt": "^5.1.1",
     "class-transformer": "^0.5.1",

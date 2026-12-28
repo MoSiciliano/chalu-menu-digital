@@ -1,13 +1,13 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { MenuService } from './menu.service';
 
+/** Público: sin login. Es lo que abre el QR de la mesa. */
 @Controller('menu')
 export class MenuController {
-  constructor(private readonly menuService: MenuService) {}
+  constructor(private readonly servicio: MenuService) {}
 
-  // GET /menu  o  GET /menu?negocio=chalu-pasteleria
   @Get()
-  getMenu(@Query('negocio') slugNegocio?: string) {
-    return this.menuService.getMenu(slugNegocio);
+  getMenu(@Query('negocio') negocio = 'chalu', @Query('sucursal') sucursal?: string) {
+    return this.servicio.getMenu(negocio, sucursal);
   }
 }

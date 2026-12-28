@@ -1,20 +1,43 @@
-import { ConfigService } from '@nestjs/config';
-import { TypeOrmModuleOptions } from '@nestjs/typeorm';
-import { Categoria } from '../categorias/categoria.entity';
-import { Negocio } from '../negocios/negocio.entity';
-import { Producto } from '../productos/producto.entity';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModuleAsyncOptions, TypeOrmModuleOptions } from '@nestjs/typeorm';
 
-export const typeOrmConfig = (config: ConfigService): TypeOrmModuleOptions => ({
+import { Negocio } from '../negocios/negocio.entity';
+import { Sucursal } from '../sucursales/sucursal.entity';
+import { Categoria } from '../categorias/categoria.entity';
+import { Producto } from '../productos/producto.entity';
+import { DisponibilidadSucursal } from '../productos/disponibilidad-sucursal.entity';
+import { Combo } from '../combos/combo.entity';
+import { ComboItem } from '../combos/combo-item.entity';
+import { Usuario } from '../usuarios/usuario.entity';
+
+/** Todas las entidades del sistema, en un solo lugar. */
+export const ENTIDADES = [
+  Negocio,
+  Sucursal,
+  Categoria,
+  Producto,
+  DisponibilidadSucursal,
+  Combo,
+  ComboItem,
+  Usuario,
+];
+
+export const construirOpcionesTypeOrm = (config: ConfigService): TypeOrmModuleOptions => ({
   type: 'postgres',
   host: config.get<string>('DB_HOST', 'localhost'),
-  port: config.get<number>('DB_PORT', 5432),
+  port: Number(config.get('DB_PORT', 5432)),
   username: config.get<string>('DB_USERNAME', 'postgres'),
   password: config.get<string>('DB_PASSWORD', ''),
   database: config.get<string>('DB_NAME', 'chalu'),
-  entities: [Negocio, Categoria, Producto],
-  // synchronize=true es cómodo en desarrollo (crea/ajusta las tablas
-  // solo), pero en producción conviene pasar a migraciones de TypeORM
-  // antes de tener datos reales que no se puedan perder en un ajuste
-  // de esquema.
+  entities: ENTIDADES,
+  // Cómodo en desarrollo: crea y ajusta las tablas solo. Antes de que haya
+  // datos reales de Chálu en producción hay que pasar a migraciones, o un
+  // ajuste de esquema se puede llevar puesto algo que no se recupera.
   synchronize: config.get<string>('NODE_ENV') !== 'production',
 });
+
+export const typeOrmConfig: TypeOrmModuleAsyncOptions = {
+  imports: [ConfigModule],
+  inject: [ConfigService],
+  useFactory: construirOpcionesTypeOrm,
+};
