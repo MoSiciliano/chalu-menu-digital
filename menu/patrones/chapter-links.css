@@ -1,0 +1,67 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/chapter-links.css — el link de salto entre capítulos.
+   Mismo tratamiento (inline-flex, altura táctil, subrayado con
+   offset) escrito hoy con cuatro nombres de clase distintos:
+   .chapter-links button, .chalu-chapter-jump, .chalu-season-jump
+   y .chalu-combos-links a. Unificarlos a uno es el cambio de
+   HTML/JS que más CSS borra; acá quedan agrupados.
+   ─────────────────────────────────────────────────────────────── */
+
+.chapter-links {
+  padding: 24px;
+  background: var(--cream);
+  color: var(--wine);
+}
+
+.chapter-links h2 {
+  margin: 0 0 12px;
+  font: 800 29px/1.1 var(--tipo-titulo);
+  letter-spacing: -.8px;
+}
+
+.chapter-links button {
+  min-height: var(--tap);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Las cuatro variantes del mismo link */
+.chalu-combos-links a,
+.chalu-chapter-jump,
+.chalu-season-jump,
+.chalu-closing-actions > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.chalu-combos-links,
+.chalu-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+
+.chalu-closing-actions button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+[data-editorial-jump]:focus-visible,
+.chalu-closing-actions button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .chapter-links { padding-left: 18px; padding-right: 18px; }
+}

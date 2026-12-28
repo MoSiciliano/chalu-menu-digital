@@ -1,0 +1,64 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/topbar.css — barra fija con wordmark + botón de índice.
+   Las 4 definiciones de .topbar (estilos/refinamiento/v5/v61)
+   colapsadas en una sola, con el valor que ganaba en cada propiedad.
+   ─────────────────────────────────────────────────────────────── */
+
+.topbar {
+  height: var(--alto-topbar);
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--ancho-experiencia));
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--wine);
+  background: var(--cream);
+  transition: color .2s;
+}
+
+.topbar .wordmark {
+  font: 900 25px/.9 var(--tipo-titulo);
+  letter-spacing: -1.5px;
+}
+
+.wordmark span {
+  display: block;
+  font: 600 6px/1.8 var(--tipo-texto-sf);
+  letter-spacing: 1.5px;
+}
+
+.topbar button {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 12px 15px;
+}
+
+.topbar button span { font-size: 15px; }
+
+/* Inversión de color cuando la barra queda sobre una sección oscura */
+.on-wine .topbar {
+  color: var(--cream);
+  background: var(--wine);
+}
+
+.on-pink .topbar {
+  color: var(--ink);
+  background: var(--pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar {
+    background: var(--cream) !important;
+    color: var(--wine) !important;
+  }
+}

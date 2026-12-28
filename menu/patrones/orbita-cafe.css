@@ -1,0 +1,125 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/orbita-cafe.css — el explorador de cafés: las tazas
+   dibujadas con bordes (no son imágenes) apoyadas sobre un arco,
+   con controles anterior/siguiente y el detalle del seleccionado.
+   La taza se compone con --side-cup + --liquid para poder cambiar
+   el color del café sin tocar la forma.
+   ─────────────────────────────────────────────────────────────── */
+
+.orbit61 {
+  position: relative;
+  width: calc(100% + 44px);
+  margin: 22px -22px 0;
+  height: 190px;
+  overflow: clip;
+  touch-action: pan-y;
+}
+
+.orbit-line61 {
+  position: absolute;
+  left: -15%;
+  top: 45%;
+  width: 130%;
+  height: 210px;
+  border: 1px solid var(--linea-media);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cup-option61 {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 150px;
+  height: 155px;
+  padding: 10px 4px;
+  transition: transform .35s var(--curva);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* La taza: dos bordes y un asa dibujada con ::after */
+.side-cup61 {
+  display: block;
+  position: relative;
+  width: 110px;
+  height: 85px;
+  border: 3px solid var(--wine);
+  border-top-width: 4px;
+  border-radius: 8px 8px 34px 34px;
+  background: var(--cream);
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
+.side-cup61:after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 14px;
+  width: 20px;
+  height: 31px;
+  border: 3px solid var(--wine);
+  border-left: 0;
+  border-radius: 0 16px 20px 0;
+  z-index: -1;
+}
+
+.liquid61 {
+  position: absolute;
+  inset: 7px 5px 5px;
+  border-radius: 2px 2px 26px 26px;
+}
+
+.side-cup61.espresso {
+  width: 78px;
+  height: 62px;
+  margin-top: 23px;
+}
+
+.espresso .liquid61 { top: 22px; }
+
+.cup-label61 {
+  font: 650 15px/1.1 var(--tipo-texto-sf);
+  white-space: nowrap;
+}
+
+.cup-option61[aria-pressed="true"] .cup-label61 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.orbit-controls61 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.orbit-controls61 button {
+  font-size: 14px;
+  min-height: var(--tap);
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.orbit-controls61 span { font-size: 13px; }
+
+/* Detalle del café elegido */
+.selected61 { margin-top: 16px; min-height: 154px; }
+
+.selected61 h3 {
+  font: 800 30px/1.1 var(--tipo-titulo-sf);
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+}
+
+.selected61 > p { font-size: 17px; line-height: 1.4; margin: 0 0 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cup-option61 { transition: none; }
+}

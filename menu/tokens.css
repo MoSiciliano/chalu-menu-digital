@@ -1,0 +1,126 @@
+/* ═══════════════════════════════════════════════════════════════
+   tokens.css — LA ÚNICA HOJA QUE HAY QUE TOCAR PARA OTRA CAFETERÍA.
+   Solo @font-face y :root. Ningún otro selector entra acá.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Tipografías ───────────────────────────────────────────────── */
+@font-face {
+  font-family: Archivo;
+  src: url('assets/archivo.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: DM;
+  src: url('assets/dm-sans.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: Kalam;
+  src: url('assets/kalam-latin.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* ── Paleta ─────────────────────────────────────────────── */
+  --cream: #f9ecdf;
+  --wine: #761a3c;
+  --pink: #e8a9bb;
+  --ink: #282842;
+
+  /* ── Familias ─────────────────────────────────────────────
+     El proyecto escribió los stacks de dos maneras: con fallback
+     y sin fallback. Se conservan las dos para no cambiar el
+     font-family computado. Unificar todo a la versión con
+     fallback no mueve un pixel: es un cambio de una línea acá.  */
+  --tipo-titulo: Archivo, sans-serif;
+  --tipo-titulo-sf: Archivo;             /* sf = sin fallback, 20 usos */
+  --tipo-texto: DM, sans-serif;
+  --tipo-texto-sf: DM;                   /* 9 usos */
+  --tipo-lista: DM, Arial, sans-serif;
+  --tipo-mano: Kalam, 'Segoe Print', cursive;
+  --tipo-nota: Georgia, serif;
+  --tipo-glifo: Arial;
+  --tipo-glifo-sans: Arial, sans-serif;
+
+  /* ── Medidas ────────────────────────────────────────────── */
+  --vh: 100svh;
+  --ancho-experiencia: 430px;
+  --alto-topbar: 68px;
+  --tap: 44px;              /* altura táctil mínima */
+  --scroll-offset: 70px;
+  --scroll-offset-ancho: 76px;
+  --scroll-offset-bebidas: 80px;
+
+  /* ── Separadores ────────────────────────────────────────────
+     El mismo vino en nueve intensidades. El sufijo es el alfa
+     hexadecimal original, para poder auditar la equivalencia.
+     Se dejan literales a propósito: pasarlos a
+     color-mix(in srgb, var(--wine) N%, transparent) da el mismo
+     pixel pero cambia cómo serializa el valor computado, y la
+     verificación de este refactor exige cero diferencias ahí.
+     Al cambiar --wine hay que regenerar estos nueve valores.      */
+  --linea-sutil: #761a3c16;      /*  8.6 % */
+  --linea-tenue: #761a3c20;      /* 12.5 % */
+  --linea-suave: #761a3c25;      /* 14.5 % */
+  --linea-media: #761a3c30;      /* 18.8 % */
+  --linea-media-plus: #761a3c35; /* 20.8 % */
+  --linea-lista: #761a3c40;      /* 25.1 % — el separador de lista */
+  --linea-fuerte: #761a3c55;     /* 33.3 % */
+  --linea-marcada: #761a3c70;    /* 43.9 % */
+  --velo-wine: #761a3ce8;        /* 91 %   */
+  --linea-crema: #f9ecdf55;
+  --linea-crema-plus: #f9ecdf65;
+  --toque-pink: #e8a9bb70;
+
+  /* Separadores derivados (ya venían escritos así en el proyecto) */
+  --linea-26: color-mix(in srgb, var(--wine) 26%, transparent);
+  --linea-34: color-mix(in srgb, var(--wine) 34%, transparent);
+  --linea-39: color-mix(in srgb, var(--wine) 39%, transparent);
+  --linea-40: color-mix(in srgb, var(--wine) 40%, transparent);
+  --linea-44: color-mix(in srgb, var(--wine) 44%, transparent);
+  --linea-45: color-mix(in srgb, var(--wine) 45%, transparent);
+  --linea-47: color-mix(in srgb, var(--wine) 47%, transparent);
+  --linea-54: color-mix(in srgb, var(--wine) 54%, transparent);
+  --linea-actual-52: color-mix(in srgb, currentColor 52%, transparent);
+
+  /* ── Fondos velados ─────────────────────────────────────── */
+  --velo-pink-20: color-mix(in srgb, var(--pink) 20%, var(--cream));
+  --velo-pink-32: color-mix(in srgb, var(--pink) 32%, transparent);
+  --velo-pink-42: color-mix(in srgb, var(--pink) 42%, var(--cream));
+  --velo-crema-60: color-mix(in srgb, var(--cream) 60%, var(--pink));
+  --velo-crema-81: color-mix(in srgb, var(--cream) 81%, var(--pink));
+  --velo-ink-62: color-mix(in srgb, var(--ink) 62%, transparent);
+
+  /* ── Tintas de apoyo (no son color de marca) ────────────── */
+  --grilla-linea: #a64e7020;
+  --backdrop: #2e0d2380;
+  --sombra-marco: 0 0 80px #2e0d2320;
+  --sombra-foco: #321a27a6;
+  --sombra-foco-suave: #2c102852;
+  --tinta-sombra: #281823;
+
+  /* ── Esquina Chálu ──────────────────────────────────────────
+     El borde superior derecho redondeado es la firma de la marca.
+     Un solo gesto, en los tamaños que usa el proyecto.            */
+  --radio-l: 0 2.5rem 0 0;
+  --radio-m: 0 2.15rem 0 0;
+  --radio-s: 0 2rem 0 0;
+  --radio-xs: 0 1.75rem 0 0;
+  --radio-xxs: 0 1.25rem 0 0;
+  --radio-foto-l: .25rem 1.8rem .25rem .25rem;
+  --radio-foto-m: .14rem 1.6rem .14rem .14rem;
+  --radio-foto-s: .12rem 1.55rem .12rem .12rem;
+  --radio-foto-xs: .12rem 1.4rem .12rem .12rem;
+  --radio-chip: .25rem;
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --curva: cubic-bezier(.22, .61, .36, 1);
+  --curva-entrada: cubic-bezier(.2, .74, .3, 1);
+  --entry-offset: .6rem;    /* usado por @keyframes chalu-step-in */
+}

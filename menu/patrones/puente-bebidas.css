@@ -1,0 +1,81 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/puente-bebidas.css — el bloque de links que cierra una
+   sección y empuja a la siguiente, con una flecha que parpadea dos
+   veces para invitar al toque.
+   ─────────────────────────────────────────────────────────────── */
+
+.drinks-bridge {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.drinks-bridge p {
+  width: 100%;
+  font: 750 22px var(--tipo-titulo-sf);
+  margin-bottom: 4px;
+}
+
+.drinks-bridge button {
+  font: 650 16px var(--tipo-titulo-sf);
+  border-bottom: 1px solid var(--linea-marcada);
+  min-height: var(--tap);
+  padding: 5px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* La flecha ↗ dibujada con bordes */
+.drinks-bridge span {
+  display: inline-block;
+  animation: invite 1s 2 ease-in-out;
+  font-family: var(--tipo-glifo-sans);
+  font-size: 0;
+  width: 12px;
+  height: 12px;
+  position: relative;
+}
+
+.drinks-bridge button:nth-last-child(1) span { animation-delay: .3s; }
+
+.drinks-bridge span:before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  right: 0;
+  top: 0;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+
+.drinks-bridge span:after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  top: 5px;
+  left: 0;
+}
+
+.espresso-note {
+  display: block;
+  font-size: 10px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+@media (max-height: 740px) {
+  .drinks-bridge { margin-top: 13px; }
+  .drinks-bridge p { font-size: 20px; }
+  .drinks-bridge button { font-size: 14px; min-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drinks-bridge span { animation: none; }
+}

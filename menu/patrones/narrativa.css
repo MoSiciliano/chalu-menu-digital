@@ -1,0 +1,69 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/narrativa.css — los personajes que entran en escena.
+   `gastronomia.js` observa los [data-narrative] y les pone
+   .gastro-enter cuando el 35 % del bloque está a la vista.
+   Todo queda detrás de prefers-reduced-motion: no-preference.
+   ─────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* El anfitrión de la portada: se acerca una sola vez */
+  .entry61:not(.host-away) .entry-host {
+    animation: chalu-host .85s var(--curva-entrada) both;
+  }
+
+  [data-narrative="delight"].gastro-enter {
+    animation: chalu-step-in .65s ease-out both;
+  }
+
+  [data-narrative="discover"] img { opacity: 0; }
+
+  [data-narrative="discover"].gastro-enter img {
+    animation: chalu-discover 2.45s ease-in-out both;
+  }
+
+  [data-narrative="walk"].gastro-enter img {
+    animation: chalu-walk 1.05s ease-out both;
+  }
+
+  [data-narrative="walk"].gastro-enter .bread-aside {
+    animation: chalu-ink-reveal .48s .12s ease-out both;
+  }
+
+  [data-narrative="sip"].gastro-enter .chalu-tea-portrait {
+    animation: chalu-step-in .63s ease-out both;
+  }
+
+  [data-narrative="sip"].gastro-enter .chalu-tea-quote {
+    animation: chalu-ink-reveal .45s .1s ease-out both;
+  }
+}
+/* Los @keyframes quedan fuera de capa: no participan de la cascada. */
+@keyframes chalu-host {
+  from { translate: clamp(1rem, 5vw, 2rem) 0; }
+  to { translate: 0 0; }
+}
+
+@keyframes chalu-step-in {
+  from { translate: var(--entry-offset, .6rem) .18rem; opacity: .22; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes chalu-discover {
+  0%, 12% { translate: 100% 0; opacity: 0; }
+  36%, 72% { translate: 0 0; opacity: 1; }
+  100% { translate: 100% 0; opacity: 0; }
+}
+
+@keyframes chalu-walk {
+  from { translate: -24% .13rem; opacity: .6; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes chalu-ink-reveal {
+  from { clip-path: inset(-.25em 100% -.25em -.3em); }
+  to { clip-path: inset(-.25em -.3em -.25em -.3em); }
+}
+
+@keyframes invite {
+  50% { transform: translate(2px, -2px); }
+}

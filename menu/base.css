@@ -1,0 +1,157 @@
+/* ───────────────────────────────────────────────────────────────
+   base.css — reset, elementos HTML, el marco de la experiencia,
+   la grilla de papel milimetrado y las utilidades. Nada de secciones.
+   ─────────────────────────────────────────────────────────────── */
+
+/* ── Reset ── */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: auto;
+  background: var(--wine);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  color: var(--wine);
+  font-family: var(--tipo-texto);
+}
+
+figure, p, h1, h2 { margin: 0; }
+
+img { display: block; width: 100%; }
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+/* ── Utilidades ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 100;
+  background: var(--cream);
+  padding: 15px;
+}
+
+.skip:focus { top: 10px; }
+
+.ink-note {
+  font-family: var(--tipo-mano);
+  font-style: normal;
+  font-weight: 400;
+}
+
+body.modal-open { overflow: hidden; }
+
+/* ── Marco de la experiencia ── */
+.experience {
+  max-width: var(--ancho-experiencia);
+  margin: auto;
+  background: var(--cream);
+  position: relative;
+  box-shadow: var(--sombra-marco);
+  overflow: clip;
+}
+
+#recorrido { position: relative; }
+
+/* ── Papel milimetrado ── */
+.grid-paper {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grilla-linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grilla-linea) 1px, transparent 1px);
+  background-size: 39px 39px;
+}
+
+/* ── Armazón de escena (lo usa el cierre de #mesa) ── */
+.stage {
+  position: sticky;
+  top: 0;
+  height: var(--vh);
+  overflow: clip;
+  isolation: isolate;
+  background: var(--cream);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  will-change: transform, clip-path;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--cream);
+  border-radius: 0;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.scene:nth-of-type(1) { z-index: 1; }
+.scene h2 { z-index: 7; }
+
+.scene-kicker {
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+
+@media (max-height: 740px) {
+  .scene-kicker { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    position: relative;
+    height: auto;
+    overflow: clip;
+  }
+
+  .scene {
+    position: relative;
+    height: 100svh;
+    min-height: 680px;
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: none !important;
+    transform: none !important;
+    scroll-margin-top: 0;
+  }
+
+  .scene > *,
+  .scene figure,
+  .scene h2,
+  .scene * { transform: none !important; }
+}

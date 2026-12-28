@@ -1,0 +1,154 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/carrusel-tortas.css — carrusel horizontal con scroll-snap,
+   epígrafe, puntos de posición y botón de pausa. Sin librería.
+   ─────────────────────────────────────────────────────────────── */
+
+.tortas-gallery { margin: 0; }
+
+.tortas-track {
+  display: flex;
+  gap: .65rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 -.28rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tortas-track:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+
+.tortas-track > li {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  aspect-ratio: .96;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.tortas-track img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tortas-gallery figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .25rem;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--wine);
+  font-size: .875rem;
+}
+
+.tortas-gallery .tortas-label {
+  flex: 1 1 6.2rem;
+  min-width: 0;
+  font-weight: 750;
+  align-self: center;
+  line-height: 1.16;
+}
+
+[data-tortas-caption] {
+  font: 780 1.1rem/1.14 var(--tipo-titulo);
+  line-height: 1.25;
+}
+
+[data-tortas-credit]:not([hidden]) {
+  display: block;
+  font-size: .73rem;
+  font-weight: 450;
+  margin-top: .23rem;
+}
+
+.tortas-controls { display: flex; align-items: center; margin-inline-start: auto; }
+
+.tortas-positions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+}
+
+.tortas-positions button {
+  display: grid;
+  width: clamp(23px, 6vw, 26px);
+  height: var(--tap);
+  place-items: center;
+  padding: 0;
+}
+
+.tortas-positions button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.tortas-positions button[aria-current="true"]::before { background: currentColor; }
+
+.tortas-autoplay:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  flex: 0 0 var(--tap);
+  padding: 0;
+}
+
+/* Pausa (dos barras) ↔ play (triángulo) */
+.tortas-autoplay span {
+  width: 9px;
+  height: 11px;
+  border-inline: 2px solid currentColor;
+}
+
+.tortas-autoplay[data-paused] span {
+  width: 10px;
+  height: 12px;
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Epígrafe editorial: título + crédito + un personaje mirando */
+.tortas-editorial-caption {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.6rem;
+  grid-template-rows: minmax(2rem, auto) 2.75rem;
+  gap: 0 .6rem;
+  padding-top: .55rem;
+  border-bottom: 1px solid var(--linea-44);
+}
+
+.tortas-editorial-caption .tortas-controls {
+  grid-column: 1;
+  justify-self: start;
+  margin-inline-start: 0;
+}
+
+.tortas-observer {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  overflow: hidden;
+  pointer-events: none;
+  display: grid;
+  justify-content: end;
+  align-content: end;
+}
+
+.tortas-observer img {
+  width: 2.4rem;
+  height: 4.9rem;
+  object-fit: contain;
+  object-position: right bottom;
+}

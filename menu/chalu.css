@@ -1,0 +1,697 @@
+/* ═══════════════════════════════════════════════════════════════
+   chalu.css — lo único exclusivo de Chálu Pastelería.
+   Composición de cada capítulo: fondos, tipografía por sección,
+   posición de los personajes y las coordenadas de la marca.
+   Los patrones de patrones/ no deberían saber nada de esto.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Desplazamiento al saltar entre capítulos ───────────── */
+#route-content[data-editorial-ready] :is(#brunch, #dulce-de-cocina, #salado,
+  #salado-de-mostrador, #pan, #almuerzos, #de-cocina, #season-host) {
+  scroll-margin-top: var(--scroll-offset-ancho);
+}
+
+#route-content[data-editorial-ready] [hidden] { display: none !important; }
+
+/* ═══ #cafe — café a tu manera ═════════════════════════════ */
+.coffee61 {
+  position: relative;
+  background: var(--cream);
+  padding: 32px 22px 38px;
+  scroll-margin-top: var(--scroll-offset);
+}
+
+.eyebrow61 { font-size: 13px; letter-spacing: 1px; margin-bottom: 16px; }
+
+.coffee61 h2 {
+  font: 850 41px/.98 var(--tipo-titulo-sf);
+  letter-spacing: -2px;
+}
+
+#selected-price {
+  font-size: 20px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+#cup-legend { font-size: 15px; line-height: 1.4; }
+
+/* El detalle del café, centrado y con ancho de lectura */
+#cafe .selected61 {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-height: 9.4rem;
+  margin: 1.05rem 0 1.6rem;
+  text-align: center;
+}
+
+#cafe #selected-coffee { margin: 0; font-size: clamp(1.9rem, 8.5vw, 2.35rem); }
+
+#cafe #selected-description {
+  max-width: 31ch;
+  margin: 0;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+#cafe .coffee-selection-meta { display: grid; gap: .18rem; margin-top: .4rem; }
+#cafe #selected-price { margin: 0; font-size: 1.24rem; }
+#cafe #cup-legend { margin: 0; font-size: .84rem; line-height: 1.28; }
+
+/* Tabla rápida de precios */
+.quick61 { scroll-margin-top: var(--scroll-offset-bebidas); }
+
+.quick61 h3 {
+  font: 800 29px/1.05 var(--tipo-titulo-sf);
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+}
+
+.quick61 > p { font-size: 16px; line-height: 1.4; margin-bottom: 18px; }
+
+.quick61 table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.quick61 th,
+.quick61 td {
+  text-align: right;
+  font-size: 14px;
+  padding: 14px 1px;
+  border-bottom: 1px solid var(--linea-media);
+  white-space: nowrap;
+}
+
+.quick61 th:first-child { width: 38%; text-align: left; }
+
+.quick61 tbody th {
+  font: 750 16px var(--tipo-titulo-sf);
+  letter-spacing: -.6px;
+}
+
+.quick61 thead th { font-weight: 500; font-size: 14px; }
+.quick61 .espresso-note { font-size: 12px; white-space: normal; margin-top: 5px; }
+
+.coffee61 .drinks-bridge { margin-top: 25px; }
+.coffee61 .drinks-bridge button { font-size: 16px; }
+.coffee61 .drinks-bridge span { font-family: var(--tipo-glifo); }
+
+/* Maridaje: el personaje al lado del texto, sobre rosa */
+.chalu-coffee-pairing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: .65rem clamp(1.125rem, 6vw, 3rem);
+  background: var(--pink);
+  color: var(--wine);
+}
+
+.chalu-pairing-portrait {
+  align-self: center;
+  width: auto;
+  height: 4.5rem;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* ═══ Bebidas: #especiales, #sin-cafe, #te, #season-host ═══ */
+.more63,
+.season63 {
+  position: relative;
+  padding: 32px 24px 36px;
+  background: var(--cream);
+  color: var(--wine);
+  isolation: isolate;
+}
+
+.more63 { border-top: 1px solid var(--linea-lista); }
+
+.beverage-kicker63 {
+  font-size: 14px;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.more63 h2,
+.season63 h2 {
+  font: 850 38px/1.04 var(--tipo-titulo-sf);
+  letter-spacing: -1.5px;
+  margin: 0 0 24px;
+}
+
+.beverage-group63 {
+  scroll-margin-top: var(--scroll-offset-bebidas);
+  margin: 0 0 30px;
+}
+
+.beverage-group63:last-child { margin-bottom: 0; }
+
+.beverage-group63 h3 {
+  font: 800 29px/1.1 var(--tipo-titulo-sf);
+  letter-spacing: -.8px;
+  margin: 0 0 8px;
+}
+
+.beverage-note63 { font-size: 16px; line-height: 1.45; margin: 0 0 14px; }
+
+/* De temporada: el único capítulo sobre vino */
+.season63 { background: var(--wine); color: var(--cream); }
+.season63 .beverage-list63 li { border-color: var(--linea-crema); }
+
+/* Sobre el fondo vino, la pastilla de "no disponible" se invierte */
+.season63 .beverage-list63 li[data-disponible="no"] > span::after {
+  background: var(--cream);
+  color: var(--wine);
+}
+.season63 h2 { margin-bottom: 18px; }
+
+.season-art63 {
+  position: relative;
+  height: 200px;
+  max-width: 342px;
+  margin: 0 auto 14px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.season-art63 figure {
+  position: absolute;
+  left: 80px;
+  right: 0;
+  top: 14px;
+  bottom: 6px;
+  margin: 0;
+  z-index: 2;
+}
+
+.season-art63 figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+}
+
+#drinks-route .more63 { padding-top: 1.65rem; }
+.more63 .chalu-beverage {
+  margin-bottom: 1.35rem;
+  padding: .95rem 0 0;
+  border-top: 1px solid currentColor;
+}
+
+.more63 #especiales.chalu-beverage {
+  background: var(--pink);
+  padding: 1rem .85rem .4rem;
+  border-top: 0;
+  border-radius: var(--radio-m);
+}
+
+.more63 #te.chalu-beverage { border-top-style: dashed; margin-bottom: 0; }
+.chalu-beverage .beverage-list63 li { font-size: 1.0625rem; padding-block: .68rem; }
+/* padding-block y no el atajo `padding`: con `padding: .68rem 0` esta regla
+   le ponía en cero el padding lateral al estado "no disponible", que sangra
+   su fondo con padding-inline + margin-inline negativo. El texto del producto
+   marcado quedaba 9px corrido respecto de sus hermanos. */
+.chalu-beverage .beverage-list63 strong { font-size: 1rem; }
+#season-host.chalu-beverage { padding-block: 1.6rem 1.5rem; }
+
+.chalu-beverage .season-art63 {
+  height: auto;
+  aspect-ratio: 1.62;
+  max-width: none;
+  margin-bottom: .65rem;
+}
+
+.chalu-beverage .season-art63 figure { inset: 0; }
+.chalu-beverage .season-art63 figure img { object-position: center 66%; }
+.chalu-season-jump { margin-top: .65rem; }
+
+#drinks-route .more63 > h2 { color: var(--ink); }
+#drinks-route .more63 #te { border-color: var(--ink); }
+
+/* Té: el personaje tomando, con la cita a mano */
+#te #te-title63 {
+  margin: 0;
+  font: 850 clamp(2.15rem, 9.8vw, 2.65rem)/1.05 var(--tipo-titulo);
+  letter-spacing: -.035em;
+}
+
+#te .chalu-tea-aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .55rem;
+  padding-inline-end: .9rem;
+  margin-block: -.3rem -.75rem;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+#te .chalu-tea-portrait { width: auto; height: clamp(57px, 16.8vw, 74px); }
+#te .chalu-tea-quote { margin: 0; font-size: clamp(.91rem, 4vw, 1.08rem); line-height: 1.2; }
+
+/* ═══ Combos y desayunos ═══════════════════════════════════ */
+.breakfast62 {
+  padding: 35px 24px 32px;
+  background: var(--cream);
+  border-top: 2px solid var(--wine);
+}
+
+.breakfast-time62 { font: 750 24px/1.2 var(--tipo-titulo-sf); margin: 0 0 18px; }
+.breakfast-includes62 { font-size: 17px; line-height: 1.5; max-width: 330px; }
+
+.breakfast62 .food-list62 strong {
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.food-entry62 h2,
+.breakfast62 h2 {
+  font: 850 39px/1.02 var(--tipo-titulo-sf);
+  letter-spacing: -1.6px;
+  margin: 12px 0 18px;
+}
+
+.food-kicker62 { font-size: 14px; letter-spacing: 1px; font-weight: 650; margin: 0; }
+
+#desayunos .food-list62 li:has(.chalu-description) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: .8rem;
+  row-gap: .22rem;
+}
+
+#combos-route .chalu-brunch,
+#dulce .chalu-sweet-kitchen {
+  padding: 2rem clamp(1.125rem, 6vw, 3rem);
+  background: var(--cream);
+  color: var(--wine);
+}
+
+#combos-route .chalu-brunch {
+  border-top: 1px solid currentColor;
+  background: var(--pink);
+  padding-bottom: 1.5rem;
+}
+
+.chalu-brunch h3,
+.chalu-sweet-kitchen h2 {
+  margin: 0 0 1rem;
+  font: 850 clamp(2rem, 9vw, 3.25rem)/1.02 var(--tipo-titulo);
+  letter-spacing: -.045em;
+}
+
+.chalu-brunch-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.chalu-brunch-info p { margin: 0; font-weight: 650; }
+.chalu-brunch-info strong { font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.chalu-brunch-inclusions { margin: .75rem 0 0; padding-inline-start: 1.15rem; line-height: 1.5; }
+.chalu-brunch-inclusions li { padding-block: .12rem; }
+
+#combos-route .chalu-combos-links {
+  padding: .05rem clamp(1.125rem, 6vw, 3rem) .65rem;
+  background: var(--pink);
+  color: var(--wine);
+}
+
+/* ═══ #pasteleria ══════════════════════════════════════════ */
+.pastry62 { background: var(--pink); padding: 35px 24px 12px; color: var(--wine); }
+
+.pastry62,
+.pastry62 article,
+.breakfast62,
+.existing-table62 { scroll-margin-top: var(--scroll-offset); }
+
+.availability62 {
+  border-top: 2px solid var(--wine);
+  border-bottom: 1px solid var(--wine);
+  padding: 20px 0;
+  margin: 25px 0 12px;
+}
+
+.availability62 p { font-size: 17px; line-height: 1.5; margin: 10px 0 0; }
+.availability62 p:last-child { font-size: 15px; }
+
+.food-group62 { padding: 28px 0 32px; border-bottom: 1px solid var(--linea-fuerte); }
+.food-group62:last-child { border: 0; }
+
+.food-group62 h3 {
+  font: 800 30px/1.08 var(--tipo-titulo-sf);
+  letter-spacing: -1px;
+  margin: 0 0 20px;
+}
+
+.food-group62 p { font-size: 17px; line-height: 1.45; margin: 14px 0; }
+
+.food-heading62 { position: relative; min-height: 66px; display: flex; align-items: center; }
+.food-heading62 h3 { margin: 0 0 20px; }
+
+#pasteleria.chalu-pastry { padding-top: 1.5rem; }
+.chalu-pastry .food-entry62 h2 { margin: 0; }
+
+.chalu-pastry .availability62 {
+  padding: .7rem 0;
+  margin: .7rem 0 0;
+  border-top-width: 1px;
+}
+
+.chalu-pastry .availability62 p:last-child { margin: 0; font-size: 1rem; line-height: 1.42; }
+.chalu-pastry .food-group62 { padding: 1.35rem 0 1.6rem; }
+.chalu-pastry #tortas .food-list62 strong { font-size: .875rem; }
+
+/* Cookies: título, coordenadas de los puntos y densidad de lista */
+#cookies .food-heading62 h3 {
+  margin: 0;
+  font: 850 clamp(2.15rem, 9.6vw, 2.6rem)/1.05 var(--tipo-titulo);
+  letter-spacing: -.035em;
+}
+
+#cookies [data-cookie="red-velvet"] { --x: 18%; --y: 43%; }
+#cookies [data-cookie="brownie"] { --x: 44.5%; --y: 42%; }
+#cookies [data-cookie="pistachos"] { --x: 67.5%; --y: 48%; }
+#cookies [data-cookie="clasica"] { --x: 84%; --y: 69%; width: 26%; height: 23%; }
+
+#cookies .food-list62 { margin-top: 0; }
+#cookies .food-list62 li { padding-block: .55rem; }
+
+/* Tortas: la variante subrayada del explorador */
+#tortas .product-choice {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--linea-actual-52);
+  text-underline-offset: .22em;
+}
+
+#tortas .product-choice[aria-pressed="true"] {
+  text-decoration-color: currentColor;
+  background: var(--velo-pink-32);
+  border-radius: var(--radio-chip);
+}
+
+#tortas .food-list62 li:has(.product-choice) { padding-block: .12rem; }
+
+/* Laminados */
+#laminados .food-list62 {
+  border-top: 1px solid var(--linea-54);
+  margin-top: .55rem;
+}
+
+/* ═══ #dulce-de-cocina ═════════════════════════════════════ */
+#dulce #dulce-de-cocina {
+  background: var(--cream);
+  border-top: 1px solid var(--wine);
+}
+
+#dulce-de-cocina .gastro-sweet-heading { margin-bottom: .8rem; }
+#dulce-de-cocina .gastro-sweet-heading h2 { margin: 0; font-size: clamp(2.3rem, 11vw, 3.45rem); }
+
+#dulce-de-cocina .gastro-group-title {
+  margin: .65rem 0 .15rem;
+  padding-block: .3rem;
+  color: var(--wine);
+  font: 750 1.12rem/1.18 var(--tipo-titulo);
+}
+
+#dulce-de-cocina .food-list62 { margin-block: 0 1.35rem; }
+#dulce-de-cocina .food-list62:last-child { margin-bottom: 0; }
+
+#dulce > .chalu-chapter-jump { margin: .25rem 1.5rem .75rem; }
+#dulce > .chalu-chapter-jump:last-child { float: inline-end; }
+#dulce::after { content: ""; display: block; clear: both; }
+
+/* ═══ #salado ══════════════════════════════════════════════ */
+#salado.chalu-savory { padding-top: 1.75rem; padding-bottom: 1.5rem; }
+#salado.chalu-savory > h2 { font-size: clamp(2.2rem, 11vw, 3.8rem); margin-bottom: 1.3rem; }
+
+.chalu-savory :is(#salado-de-mostrador, #pan, #almuerzos, #de-cocina) {
+  margin: 0 0 1rem;
+  padding: 1.05rem 0 .45rem;
+  border-top: 1px solid currentColor;
+}
+
+.chalu-savory :is(#salado-de-mostrador, #pan, #almuerzos, #de-cocina) h3 {
+  margin: 0 0 .4rem;
+  font: 800 clamp(1.45rem, 7vw, 2.15rem)/1.08 var(--tipo-titulo);
+}
+
+.chalu-savory .food-list62 { margin-top: .7rem; }
+.chalu-savory .food-list62 li { padding-block: .62rem; }
+.chalu-savory .food-list62 li p { font-size: 1rem; line-height: 1.4; }
+.chalu-savory .chalu-chapter-jump { margin-inline-end: 1rem; }
+.chalu-savory #almuerzos h3 { color: var(--ink); }
+.chalu-savory #de-cocina { border-top: 3px double currentColor; }
+.chalu-savory #pan { border-radius: var(--radio-xs); }
+
+/* Las tres escenas que abren el capítulo salado comparten
+   alineación. Gana sobre los fondos y bordes por sección de
+   arriba: son dos ids contra uno. */
+#salado :is(#salado-de-mostrador, #pan, #almuerzos) {
+  margin: 0;
+  padding: 1rem 0 1.2rem;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--linea-47);
+  border-radius: 0;
+  color: var(--wine);
+}
+
+#salado :is(#mostrador-title, #pan-title, #almuerzos-title) {
+  margin: 0;
+  color: var(--wine);
+  font: 820 clamp(1.6rem, 7vw, 2.3rem)/1.06 var(--tipo-titulo);
+  letter-spacing: -.035em;
+}
+
+#salado #pan { padding-bottom: .12rem; }
+#salado #almuerzos { border-top-color: var(--linea-26); }
+
+#salado .food-list62 li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 4px;
+}
+
+#salado .food-list62 li p { grid-column: 1 / -1; margin: 0; }
+
+/* Pan: el encabezado sobre papel milimetrado */
+#pan .gastro-bread-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .1rem .6rem;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: .65rem;
+  border-bottom: 0;
+}
+
+#pan .gastro-bread-heading .grid-paper {
+  inset: -.45rem 0 .15rem auto;
+  width: 47%;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 33%, #000);
+  mask-image: linear-gradient(90deg, transparent, #000 33%, #000);
+  opacity: .8;
+}
+
+#pan .gastro-bread-heading p {
+  font: italic 1rem var(--tipo-nota);
+  padding: .12rem .25rem;
+  background: var(--cream);
+}
+
+#salado #pan .food-list62 { margin-top: 0; }
+#salado #pan .food-list62 li { padding-block: .7rem; }
+#salado #pan .food-list62 li p { font-size: .9rem; }
+
+#pan .gastro-bread-photo { width: 100%; margin: .25rem 0 .65rem; }
+
+#pan .gastro-bread-photo img {
+  aspect-ratio: 1.78;
+  object-position: 56% 70%;
+  border-radius: var(--radio-xxs);
+}
+
+/* El pasaje del pan: texto a la izquierda, personaje caminando */
+#pan .bread-passage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(6rem, 32vw, 9rem);
+  align-items: center;
+  min-height: clamp(5.75rem, 24vw, 7rem);
+  border-bottom: 1px solid var(--linea-34);
+  isolation: isolate;
+}
+
+#pan .bread-passage .grid-paper {
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 85%, transparent);
+}
+
+#pan .bread-passage img {
+  width: 100%;
+  height: auto;
+  align-self: end;
+  object-fit: contain;
+}
+
+#pan .bread-aside { margin-inline-start: .3rem; font-size: clamp(1rem, 4.3vw, 1.3rem); }
+
+/* Almuerzos y de cocina */
+#almuerzos .gastro-lunch-heading,
+#de-cocina .gastro-kitchen-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem .6rem;
+}
+
+#almuerzos .gastro-lunch-heading h3,
+#de-cocina .gastro-kitchen-heading h3 { margin: 0; }
+
+#almuerzos .gastro-hours {
+  padding: .36rem .6rem;
+  font-size: .92rem;
+  font-weight: 720;
+  color: var(--wine);
+  background: var(--velo-pink-42);
+}
+
+#de-cocina .gastro-hours { color: var(--wine); font: italic 1rem var(--tipo-nota); }
+#de-cocina .gastro-kitchen-heading { margin-bottom: 1rem; }
+#de-cocina .gastro-group-title { border-bottom: 2px solid currentColor; padding-bottom: .32rem; }
+#salado #de-cocina .food-list62 { margin-top: 0; }
+
+.gastro .gastro-group-title { margin: 0; font: 750 1rem/1.2 var(--tipo-titulo); }
+
+/* ═══ #mesa — el cierre, sobre vino ════════════════════════ */
+.existing-table62#mesa { position: relative; height: 100svh; }
+.existing-table62 > .stage { position: relative; height: 100%; }
+
+.existing-table62 .table-scene {
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  clip-path: none;
+}
+
+#table-title { scroll-margin-top: var(--scroll-offset); }
+
+.table-scene h2 {
+  position: absolute;
+  top: 17%;
+  left: 24px;
+  font: 800 48px/.94 var(--tipo-titulo-sf);
+  letter-spacing: -2.5px;
+}
+
+.table-photo {
+  position: absolute;
+  top: 33%;
+  left: 24px;
+  width: calc(100% - 48px);
+  height: 24%;
+  overflow: hidden;
+}
+
+.table-photo img { height: 100%; object-fit: contain; }
+
+#mesa.chalu-closing { height: auto; min-height: 0; background: var(--wine); }
+#mesa.chalu-closing > .stage { height: auto; min-height: 0; }
+
+#mesa.chalu-closing .table-scene {
+  position: relative;
+  inset: auto;
+  display: grid;
+  align-content: center;
+  gap: clamp(.95rem, 3.2dvh, 1.8rem);
+  min-height: calc(100svh - var(--alto-topbar));
+  height: auto;
+  padding: clamp(2rem, 5.5dvh, 3.4rem) clamp(1.125rem, 6vw, 3rem) max(2rem, env(safe-area-inset-bottom));
+  background: var(--wine);
+  color: var(--cream);
+}
+
+#mesa.chalu-closing #table-title {
+  max-width: 8.5ch;
+  margin: 0;
+  font-size: clamp(2.45rem, 13vw, 3.8rem);
+  line-height: .99;
+  text-wrap: balance;
+}
+
+#mesa.chalu-closing .table-photo {
+  margin: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.48;
+  border-radius: var(--radio-foto-m);
+}
+
+#mesa.chalu-closing .table-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 60%;
+}
+
+#mesa.chalu-closing :is(#table-title, .table-photo) { position: static; inset: auto; }
+
+.chalu-closing .chalu-closing-note { margin: 0 0 .6rem; font-size: 1rem; line-height: 1.42; }
+
+.chalu-closing .chalu-instagram {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: inherit;
+  text-underline-offset: .19em;
+}
+
+.chalu-closing .chalu-closing-actions {
+  padding-top: .4rem;
+  border-top: 1px solid var(--linea-crema-plus);
+}
+
+/* ═══ Ajustes de pantalla angosta ══════════════════════════ */
+@media (max-width: 360px) {
+  .coffee61 { padding-left: 16px; padding-right: 16px; }
+  .quick61 tbody th { font-size: 15px; }
+  .quick61 td { font-size: 13px; }
+  .pastry62,
+  .breakfast62 { padding-left: 18px; padding-right: 18px; }
+  .food-entry62 h2,
+  .breakfast62 h2 { font-size: 35px; }
+  .food-list62 li { gap: 8px; }
+  .food-list62 li > span { font-size: 16px; }
+  .food-list62 strong { font-size: 14px; }
+}
+
+@media (min-width: 600px) {
+  .more63,
+  .season63 { padding-left: 40px; padding-right: 40px; }
+}
+
+@media (max-height: 740px) {
+  .table-scene h2 { font-size: 42px; }
+}

@@ -1,0 +1,111 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/indice.css — el diálogo de índice a pantalla completa:
+   cabecera fija, título, links agrupados por capítulo y la carta
+   completa plegable.
+
+   Nota: `chalu-editorial.js` reemplaza los <a> del HTML por los
+   grupos `.chalu-index-*` y oculta `#full-menu`. Las reglas de
+   `#full-menu` se conservan porque el nodo sigue en el DOM y basta
+   con sacarle el `hidden` para que vuelva.
+   ─────────────────────────────────────────────────────────────── */
+
+dialog {
+  border: 0;
+  background: var(--cream);
+  color: var(--wine);
+  padding: 0;
+  width: min(100%, var(--ancho-experiencia));
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop { background: var(--backdrop); }
+
+.dialog-top {
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  padding: 19px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  border-bottom: 1px solid var(--linea-suave);
+}
+
+.dialog-top .wordmark {
+  font: 900 28px var(--tipo-titulo-sf);
+  letter-spacing: -2px;
+}
+
+.dialog-top button {
+  font-size: 32px;
+  line-height: 1;
+  padding: 0 5px;
+}
+
+.dialog-content {
+  padding: 25px 24px 50px;
+  font-size: 16px;
+}
+
+.dialog-content h2 {
+  font: 850 43px/1 var(--tipo-titulo-sf);
+  letter-spacing: -2px;
+  margin: 20px 0;
+}
+
+/* Links del índice (los nodos originales del HTML) */
+.index-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--linea-suave);
+  font: 650 20px var(--tipo-titulo-sf);
+  letter-spacing: -.5px;
+}
+
+/* Links del índice agrupados por capítulo (los que inyecta el JS) */
+.chalu-index-links { display: block; }
+.chalu-index-group { margin-block: 0 .9rem; }
+
+.chalu-index-group h3 {
+  margin: 0 0 .15rem;
+  font: 800 1.05rem/1.25 var(--tipo-titulo);
+}
+
+.chalu-index-links a {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+}
+
+/* Carta completa plegable */
+#full-menu details {
+  border-bottom: 1px solid var(--linea-lista);
+  scroll-margin-top: 90px;
+}
+
+#full-menu summary {
+  padding: 18px 0;
+  cursor: pointer;
+  font: 700 21px var(--tipo-titulo-sf);
+  letter-spacing: -.5px;
+}
+
+#full-menu .menu-note { font-size: 10px; margin-bottom: 15px; }
+#full-menu[hidden] { display: none; }
+
+.menu-list { padding: 0; list-style: none; margin: 0 0 20px; }
+.menu-list li { padding: 12px 0; border-top: 1px solid var(--linea-tenue); }
+.menu-list h4 { font: 650 19px var(--tipo-titulo-sf); margin: 0 0 6px; }
+.menu-list .price { font-size: 16px; font-weight: 700; }
+.menu-list p { font-size: 15px; line-height: 1.5; margin-top: 6px; opacity: .85; }
+.menu-note { font-size: 14px !important; }
+
+.instagram { display: block; margin-top: 35px; font-size: 14px; }

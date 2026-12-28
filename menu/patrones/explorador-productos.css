@@ -1,0 +1,91 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/explorador-productos.css — convierte un ítem de
+   .food-list62 en un disparador que abre, en línea y debajo, la
+   foto del producto con su epígrafe. Sin navegación, sin modal:
+   la carta no se mueve de lugar.
+
+   El JS (`explorador-productos.js`) agrega .product-explorer a la
+   sección y construye .product-choice / .product-inline-panel.
+   ─────────────────────────────────────────────────────────────── */
+
+.product-explorer { overflow-anchor: none; }
+
+:is(.product-explorer, #tortas) .product-choice {
+  min-height: var(--tap);
+  padding: 0 .55rem 0 0;
+  text-align: left;
+  justify-self: start;
+  font: inherit;
+  font-weight: 760;
+}
+
+/* El <li> pasa de flex a grilla para poder colgar el panel */
+.product-explorer .food-list62 > li:has(.product-choice) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .8rem;
+  row-gap: 0;
+  padding-block: .14rem;
+}
+
+.product-explorer .product-choice {
+  grid-column: 1;
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  line-height: 1.24;
+  text-decoration: none;
+}
+
+/* El área clickeable cubre toda la fila */
+.product-explorer .product-choice::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+  cursor: pointer;
+}
+
+.product-explorer .product-choice:focus-visible { outline: none; }
+
+.product-explorer .product-choice:focus-visible::before {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.product-explorer .product-choice::after {
+  content: '+';
+  font: 400 1.1rem/1 var(--tipo-texto);
+  opacity: .65;
+}
+
+.product-explorer .product-choice[aria-expanded="true"]::after { content: '−'; }
+
+.product-explorer .food-list62 > li > strong { grid-column: 2; }
+/* .chalu-description se compone sola: no la pisamos desde acá. */
+.product-explorer .food-list62 > li > p:not(.chalu-description) { grid-column: 1 / -1; margin: 0 0 .55rem; }
+
+.product-inline-panel {
+  grid-column: 1 / -1;
+  overflow-anchor: none;
+  margin: .4rem 0 0;
+}
+
+.product-inline-panel figure { margin: 0; }
+
+.product-inline-panel img:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: clamp(9rem, 49vw, 16rem);
+  object-fit: cover;
+  border-radius: var(--radio-foto-xs);
+}
+
+.product-inline-panel figcaption {
+  margin: .25rem 0 0;
+  font-size: .76rem;
+  line-height: 1.08;
+}

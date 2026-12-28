@@ -1,0 +1,83 @@
+/* ───────────────────────────────────────────────────────────────
+   patrones/journey-progress.css — barra inferior de progreso del
+   recorrido: número de escena, etiqueta, link al siguiente capítulo
+   y una línea de avance.
+
+   ATENCIÓN: hoy el patrón NO se ve. `carta.js` hace
+   `$('.journey-progress').hidden = true` en cada frame de scroll, así
+   que el nodo existe pero nunca se muestra. Se conserva como patrón
+   documentado y desactivado. Para revivirlo hay que sacar esa línea
+   del JS y, además, actualizar los textos (hoy `01` / `Bienvenida`
+   están escritos a mano en el HTML y nada los cambia).
+   ─────────────────────────────────────────────────────────────── */
+
+.journey-progress {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--ancho-experiencia));
+  height: 45px;
+  padding: 3px 24px 8px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: .5px;
+  color: var(--wine);
+  background: linear-gradient(transparent, var(--cream));
+  backdrop-filter: none;
+  transition: color .2s, background .2s;
+}
+
+.journey-progress[hidden] { display: none; }
+
+.journey-progress #scene-number,
+#scene-number {
+  display: none;
+  font-size: 8px;
+  font-variant-numeric: tabular-nums;
+  opacity: .75;
+}
+
+.journey-progress a {
+  margin-left: auto;
+  font-size: 18px;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  text-align: right;
+  padding: 6px 0 6px 25px;
+}
+
+.progress-line {
+  position: absolute;
+  bottom: 6px;
+  height: 1px;
+  background: var(--linea-sutil);
+  left: 24px;
+  right: 24px;
+}
+
+.progress-line i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.on-wine .journey-progress {
+  color: var(--cream);
+  background: linear-gradient(transparent, var(--wine));
+}
+
+.on-pink .journey-progress {
+  color: var(--ink);
+  background: linear-gradient(transparent, var(--pink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-progress { display: none; }
+}
