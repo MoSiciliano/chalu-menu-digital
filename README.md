@@ -66,7 +66,7 @@ en `menu/index.html` antes de cargar `script.js`.
   (nunca un ícono roto). En el dashboard, el campo "Foto URL" + el tilde
   "¿Foto?" activan la foto real cuando la tengas.
 - **Precios pendientes** (Sin café, Té, la mayoría de los cafés S/M/L, la
-  mayoría de "De temporada", Tortas): ver `claude/contexto-chalu.md` §9.
+  mayoría de "De temporada", Tortas): ver `docs/contexto-chalu.md` §9.
   Están marcados como "Precio pendiente" a propósito, no inventados.
 - **Subida de imágenes** desde el dashboard (hoy es un campo de URL —
   falta decidir dónde se alojan las fotos: S3, Cloudinary, o el mismo
@@ -86,5 +86,6 @@ en `menu/index.html` antes de cargar `script.js`.
 
 El historial de decisiones (brand kit, arquitectura de la info, feedback
 de Morena sobre el Site de ChatGPT, etc.) vive en el Project de Claude
-("chalu"), en `claude/contexto-chalu.md` — no se duplica acá para no
-tener dos fuentes de verdad.
+("chalu"). Desde el 28/12 se exporta a `docs/` para que el loop de
+build lo tenga al lado del código — ver `docs/README.md` para la regla de
+fuente de verdad.

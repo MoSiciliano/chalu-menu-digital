@@ -3,10 +3,12 @@ import {
   Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Categoria } from '../categorias/categoria.entity';
 import { DiaSemana } from '../common/dias-semana';
+import { DisponibilidadSucursal } from './disponibilidad-sucursal.entity';
 
 export type Disponibilidad =
   // Está siempre que el local esté abierto.
@@ -53,7 +55,20 @@ export class Producto {
   @Column({ default: false })
   precioPendiente: boolean;
 
+  // --- Trazabilidad del precio ---
+  // Muchos precios vienen del site viejo y pueden estar desactualizados.
+  // Se cargan como ÚLTIMO VALOR CONOCIDO, nunca como verdad. Con esto el
+  // panel puede listar "estos N precios no se tocan desde noviembre"
+  // para que la dueña sepa qué revisar, en vez de acordarse de memoria.
+  @Column({ default: false })
+  precioConfirmado: boolean;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  precioActualizadoEn?: Date | null;
+
   // --- Disponibilidad ---
+  // Ojo: esto es la REGLA, compartida entre sucursales. El estado
+  // "se agotó hoy" es local y vive en DisponibilidadSucursal.
   @Column({ type: 'varchar', default: 'siempre' })
   disponibilidad: Disponibilidad;
 
@@ -84,4 +99,7 @@ export class Producto {
 
   @Column()
   categoriaId: string;
+
+  @OneToMany(() => DisponibilidadSucursal, (d) => d.producto)
+  disponibilidades: DisponibilidadSucursal[];
 }

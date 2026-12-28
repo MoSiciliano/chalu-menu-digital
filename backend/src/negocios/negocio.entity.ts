@@ -5,13 +5,15 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { Categoria } from '../categorias/categoria.entity';
+import { Sucursal } from '../sucursales/sucursal.entity';
 
 /**
- * Pensado para que el día de mañana este mismo backend sirva el menú de
- * otro local (objetivo declarado: convertir esto en un producto para
- * cualquier cafetería). Hoy, en v1, existe una sola fila (Chalu) y nada
- * del resto del código filtra por negocio todavía — pero el modelo ya está,
- * así que activarlo multi-cliente no implica rehacer el esquema.
+ * Un negocio = un cliente. Chálu es el primero, pero el modelo está
+ * pensado para servir a varias cafeterías desde el mismo backend.
+ *
+ * Un negocio tiene N sucursales con CATÁLOGO COMPARTIDO: los precios,
+ * productos y combos son los mismos en todas; lo único local es si algo
+ * se agotó hoy (ver DisponibilidadSucursal).
  */
 @Entity('negocios')
 export class Negocio {
@@ -32,6 +34,24 @@ export class Negocio {
 
   @Column({ nullable: true })
   horario?: string;
+
+  // --- Restablecimiento diario de disponibilidad ---
+  // El presupuesto lo promete "configurable": a la hora indicada se
+  // limpian los "agotado" de todas las sucursales, para que el local
+  // arranque el día con la carta entera y nadie tenga que destildar
+  // producto por producto.
+  @Column({ default: true })
+  resetDiarioActivo: boolean;
+
+  /** "HH:MM" en la zona horaria del negocio. */
+  @Column({ type: 'varchar', length: 5, default: '07:00' })
+  resetDiarioHora: string;
+
+  @Column({ default: 'America/Argentina/Buenos_Aires' })
+  zonaHoraria: string;
+
+  @OneToMany(() => Sucursal, (sucursal) => sucursal.negocio)
+  sucursales: Sucursal[];
 
   @OneToMany(() => Categoria, (categoria) => categoria.negocio)
   categorias: Categoria[];
