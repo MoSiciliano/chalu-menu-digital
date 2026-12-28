@@ -54,6 +54,35 @@ export class Categoria {
   @Column({ default: true })
   activa: boolean;
 
+  // --- Jerarquía ---
+  // El menú real tiene tres niveles en dos ramas:
+  //   Salado > De cocina > Prensados     Dulce > Pastelería > Cookies
+  // Con un campo plano se perdían justo "Salado" y "Dulce", que son los
+  // dos botones de la entrada bifurcada. Por eso es un árbol.
+  @ManyToOne(() => Categoria, (c) => c.hijas, { nullable: true, onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'padreId' })
+  padre?: Categoria | null;
+
+  @Column({ nullable: true })
+  padreId?: string | null;
+
+  @OneToMany(() => Categoria, (c) => c.padre)
+  hijas: Categoria[];
+
+  // --- Franja horaria ---
+  // Desayunos 7:30-11, Almuerzos 12-16. Antes esto vivía como texto suelto
+  // dentro de avisoDisponibilidad, que es justo el problema del que
+  // estamos saliendo: así no se puede filtrar "qué puedo pedir ahora".
+  @Column({ type: 'varchar', length: 5, nullable: true })
+  desdeHora?: string | null;
+
+  @Column({ type: 'varchar', length: 5, nullable: true })
+  hastaHora?: string | null;
+
+  /** Para los casos que no son una franja, como "todo el día". */
+  @Column({ nullable: true })
+  notaHorario?: string;
+
   @ManyToOne(() => Negocio, (negocio) => negocio.categorias, {
     onDelete: 'CASCADE',
   })

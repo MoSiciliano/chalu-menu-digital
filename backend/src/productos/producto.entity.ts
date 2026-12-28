@@ -88,6 +88,21 @@ export class Producto {
   @Column({ default: false })
   tieneFotoReal: boolean;
 
+  /**
+   * El object-position del recorte. Sin esto, 41 fotos del diseño aprobado
+   * se recortan distinto de como están hoy — y el diseño ya está aprobado.
+   */
+  @Column({ nullable: true })
+  fotoPosicion?: string;
+
+  /**
+   * Caso Espresso: el menú impreso dice "$4.300 / $4.800" sin decir a qué
+   * tamaño corresponde cada uno. No se inventa: quedan los dos números
+   * acá hasta que Lucía aclare si es S/M, simple/doble, o acá/para llevar.
+   */
+  @Column('simple-array', { nullable: true })
+  preciosSinEtiquetar?: string[] | null;
+
   @Column({ default: true })
   activo: boolean;
 
