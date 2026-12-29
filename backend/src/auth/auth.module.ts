@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
@@ -9,6 +10,8 @@ import { UsuariosModule } from '../usuarios/usuarios.module';
 
 @Module({
   imports: [
+    // Freno al fuerza bruta: 5 intentos de login por minuto por IP.
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 5 }]),
     UsuariosModule,
     PassportModule,
     JwtModule.registerAsync({
