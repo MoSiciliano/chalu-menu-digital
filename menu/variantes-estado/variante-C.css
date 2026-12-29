@@ -1,0 +1,24 @@
+/* === C — punto al margen === */
+.food-list62 li[data-disponible="no"],
+.beverage-list63 li[data-disponible="no"] {
+  background: none; padding-inline: 0; margin-inline: 0;
+  position: relative;
+}
+.food-list62 li[data-disponible="no"]::before,
+.beverage-list63 li[data-disponible="no"]::before {
+  content: '';
+  position: absolute; left: -.62rem; top: 1.15em;
+  width: .3rem; height: .3rem; border-radius: 50%;
+  background: var(--wine); opacity: .55;
+}
+.food-list62 li[data-disponible="no"] > span::after,
+.beverage-list63 li[data-disponible="no"] > span::after {
+  content: var(--nota, 'hoy no');
+  display: inline-block;
+  margin-inline-start: .45rem;
+  padding: 0; background: none;
+  color: var(--wine);
+  font: 400 .98rem/1 var(--tipo-mano);
+  letter-spacing: 0; text-transform: none;
+  opacity: .78;
+}
