@@ -19,6 +19,12 @@ export class DisponibilidadController {
     return this.servicio.estadoDeSucursal(u, sucursal);
   }
 
+  /** La pantalla de la tablet: todos los productos y cuáles se agotaron. */
+  @Get('carta')
+  carta(@UsuarioDelRequest() u: UsuarioActual, @Query('sucursal') sucursal?: string) {
+    return this.servicio.cartaDeSucursal(u, sucursal);
+  }
+
   @Patch()
   marcar(@UsuarioDelRequest() u: UsuarioActual, @Body() dto: MarcarDisponibilidadDto) {
     return this.servicio.marcar(u, dto);

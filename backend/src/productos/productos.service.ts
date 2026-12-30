@@ -4,6 +4,8 @@ import { In, Repository } from 'typeorm';
 import { Producto } from './producto.entity';
 import { Categoria } from '../categorias/categoria.entity';
 import { UsuarioActual } from '../common/tenant/usuario-actual';
+import { CreateProductoDto } from './dto/create-producto.dto';
+import { UpdateProductoDto } from './dto/update-producto.dto';
 import { AumentoMasivoDto } from './dto/aumento-masivo.dto';
 
 /**
@@ -46,28 +48,43 @@ export class ProductosService {
     return p;
   }
 
-  async create(u: UsuarioActual, dto: any): Promise<Producto> {
+  async create(u: UsuarioActual, dto: CreateProductoDto): Promise<Producto> {
     await this.categoriaDelNegocio(u, dto.categoriaId);
-    const p = this.repo.create({
-      ...dto,
-      precioActualizadoEn: this.tocaPrecio(dto) ? new Date() : null,
-    } as any);
-    return this.repo.save(p as any);
+    const p = this.repo.create(dto);
+    this.ponerAlDiaElPrecio(p, dto);
+    return this.repo.save(p);
   }
 
-  async update(u: UsuarioActual, id: string, dto: any): Promise<Producto> {
+  async update(u: UsuarioActual, id: string, dto: UpdateProductoDto): Promise<Producto> {
     const p = await this.findOne(u, id);
     if (dto.categoriaId && dto.categoriaId !== p.categoriaId) {
       // La relación cargada le gana al id suelto: hay que cambiar las dos.
       p.categoria = await this.categoriaDelNegocio(u, dto.categoriaId);
     }
-    if (this.tocaPrecio(dto)) {
-      dto.precioActualizadoEn = new Date();
-      // Si una persona editó el precio a mano, queda confirmado.
-      if (dto.precioConfirmado === undefined) dto.precioConfirmado = true;
-    }
     Object.assign(p, dto);
+    if (this.tocaPrecio(dto)) this.ponerAlDiaElPrecio(p, dto);
+    if (!this.tienePrecio(p)) p.precioConfirmado = false;
     return this.repo.save(p);
+  }
+
+  /**
+   * Si una persona escribió el precio, queda confirmado. Si lo dejó vacío,
+   * queda pendiente: la carta dice "Precio pendiente" en vez de inventar.
+   */
+  private ponerAlDiaElPrecio(p: Producto, dto: UpdateProductoDto): void {
+    if (this.hayImporte(p)) p.preciosSinEtiquetar = null;
+    const tiene = this.tienePrecio(p);
+    p.precioPendiente = !tiene || dto.precioPendiente === true;
+    p.precioConfirmado = tiene;
+    p.precioActualizadoEn = tiene ? new Date() : null;
+  }
+
+  private hayImporte(p: Producto): boolean {
+    return [p.precio, p.precioS, p.precioM, p.precioL].some((v) => v !== null && v !== undefined);
+  }
+
+  private tienePrecio(p: Producto): boolean {
+    return this.hayImporte(p) || !!p.preciosSinEtiquetar?.length;
   }
 
   async remove(u: UsuarioActual, id: string): Promise<void> {
@@ -75,8 +92,8 @@ export class ProductosService {
     await this.repo.remove(p);
   }
 
-  private tocaPrecio(dto: any): boolean {
-    return ['precio', 'precioS', 'precioM', 'precioL'].some((k) => dto[k] !== undefined);
+  private tocaPrecio(dto: UpdateProductoDto): boolean {
+    return (['precio', 'precioS', 'precioM', 'precioL'] as const).some((k) => dto[k] !== undefined);
   }
 
   /** Precios que hace mucho que nadie confirma. Para el aviso del panel. */
@@ -135,10 +152,9 @@ export class ProductosService {
 
       if (tocado) {
         cambios.push({ id: p.id, nombre: p.nombre, antes, despues });
-        if (!dto.simular) {
-          p.precioActualizadoEn = new Date();
-          p.precioConfirmado = true;
-        }
+        // precioConfirmado no se toca: subirle un 10% a un precio que nadie
+        // revisó no lo vuelve cierto.
+        if (!dto.simular) p.precioActualizadoEn = new Date();
       }
     }
 

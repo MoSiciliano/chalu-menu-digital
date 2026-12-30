@@ -82,6 +82,13 @@ export class UsuariosService {
     await this.repo.save(usuario);
   }
 
+  async reactivar(u: UsuarioActual, id: string): Promise<void> {
+    const usuario = await this.repo.findOne({ where: { id, negocio: { id: u.negocioId } } });
+    if (!usuario) throw new NotFoundException('Usuario no encontrado');
+    usuario.activo = true;
+    await this.repo.save(usuario);
+  }
+
   async desactivar(u: UsuarioActual, id: string): Promise<void> {
     if (id === u.id) throw new ConflictException('No podés desactivar tu propio acceso');
     const usuario = await this.repo.findOne({ where: { id, negocio: { id: u.negocioId } } });

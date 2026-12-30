@@ -12,8 +12,8 @@ Actualizado el 2026-12-28. Leer junto con `docs/README.md` y
 | `/menu` público por sucursal | **hecho** |
 | Aumento masivo de precios | **hecho** (con simulación) |
 | Restablecimiento diario configurable | **hecho** |
-| Seed del contenido real de Chálu | en curso |
-| Reconstrucción del menú v35.2 con CSS en capas | en curso |
+| Seed del contenido real de Chálu | **hecho** — `npm run seed` |
+| Reconstrucción del menú v35.2 con CSS en capas | **hecho** |
 | Dashboard actualizado al modelo nuevo | **pendiente** |
 | Carga de fotos | **pendiente** — falta decidir dónde se alojan |
 | Migraciones (reemplazar `synchronize`) | **pendiente**, antes de producción |
@@ -25,8 +25,10 @@ cd backend
 cp .env.example .env          # completá DB_* y JWT_SECRET
 npm install
 SEED_PASSWORD=<una-clave> npx ts-node -r tsconfig-paths/register src/seed/bootstrap.ts
+npm run seed                  # la carta real
 npm run start:dev
 bash test/roles.sh            # tienen que dar 14 OK, 0 fallas
+npm test                      # aislamiento entre negocios, ataques y panel
 ```
 
 El seed crea el negocio, las dos sucursales y cuatro accesos:
@@ -63,10 +65,10 @@ El `fetch` del paso 3 va ahí, antes del bucle. Se prueba con
 Se sacó el parche que nunca se aplicaba (sumaba "rúcula" al Super Bowl de
 cocina). La carta aprobada no lo muestra: **preguntarle a Lucía si lleva**.
 
-### 2. Cargar el contenido real
-Tomar el JSON del extractor y escribir el seed de categorías, productos y
-combos. Precios en centavos, enteros. Todo lo que venga del site viejo
-entra con `precioConfirmado: false`.
+### 2. Cargar el contenido real — HECHO (30/12)
+`npm run seed` (después de `bootstrap.ts`) carga 17 categorías, 85 productos
+y el combo desde `contenido-chalu.json`. Se puede correr de nuevo: agrega lo
+que falta y no pisa lo editado. Todo precio entra sin confirmar.
 
 ### 3. Enchufar el menú a la API
 Reemplazar los datos escritos a mano por `fetch('/menu?negocio=chalu&sucursal=...')`.

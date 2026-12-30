@@ -10,7 +10,7 @@ import {
 import { Negocio } from '../negocios/negocio.entity';
 import { Producto } from '../productos/producto.entity';
 
-export type Recorrido = 'para_comer' | 'para_tomar_algo';
+export type Recorrido = 'para_comer' | 'para_tomar_algo' | 'combos';
 
 @Entity('categorias')
 @Unique(['negocio', 'slug'])

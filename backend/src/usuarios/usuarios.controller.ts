@@ -29,6 +29,11 @@ export class UsuariosController {
     return this.servicio.cambiarPassword(u, id, dto.password);
   }
 
+  @Patch(':id/reactivar')
+  reactivar(@UsuarioDelRequest() u: UsuarioActual, @Param('id') id: string) {
+    return this.servicio.reactivar(u, id);
+  }
+
   @Delete(':id')
   desactivar(@UsuarioDelRequest() u: UsuarioActual, @Param('id') id: string) {
     return this.servicio.desactivar(u, id);

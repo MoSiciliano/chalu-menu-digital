@@ -1,31 +1,18 @@
 /**
  * Seed mínimo: el negocio, sus dos sucursales y los accesos.
- * El contenido del menú (categorías y productos) va aparte.
+ * El contenido del menú (categorías y productos) va aparte: npm run seed.
  *
  * Uso: npx ts-node -r tsconfig-paths/register src/seed/bootstrap.ts
  */
 import 'reflect-metadata';
-import * as dotenv from 'dotenv';
 import * as bcrypt from 'bcrypt';
-import { DataSource } from 'typeorm';
-import { ENTIDADES } from '../config/typeorm.config';
+import { fuenteDeDatos } from '../config/fuente-de-datos';
 import { Negocio } from '../negocios/negocio.entity';
 import { Sucursal } from '../sucursales/sucursal.entity';
 import { Usuario } from '../usuarios/usuario.entity';
 
-dotenv.config();
-
 async function main() {
-  const ds = new DataSource({
-    type: 'postgres',
-    host: process.env.DB_HOST ?? 'localhost',
-    port: Number(process.env.DB_PORT ?? 5432),
-    username: process.env.DB_USERNAME ?? 'postgres',
-    password: process.env.DB_PASSWORD ?? '',
-    database: process.env.DB_NAME ?? 'chalu',
-    entities: ENTIDADES,
-    synchronize: true,
-  });
+  const ds = fuenteDeDatos();
   await ds.initialize();
 
   const negocios = ds.getRepository(Negocio);

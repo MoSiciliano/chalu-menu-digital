@@ -60,6 +60,36 @@ export class DisponibilidadService {
   }
 
   /**
+   * La carta entera de una sucursal, para marcar qué se agotó. Sin precios:
+   * es lo que ve una moza, y no los necesita.
+   */
+  async cartaDeSucursal(u: UsuarioActual, sucursalPedida?: string) {
+    const sucursalId = await this.sucursalPermitida(u, sucursalPedida);
+    const [sucursal, productos, agotados] = await Promise.all([
+      this.sucursales.findOneByOrFail({ id: sucursalId, negocio: { id: u.negocioId } }),
+      this.productos.find({
+        where: { activo: true, categoria: { activa: true, negocio: { id: u.negocioId } } },
+        relations: { categoria: true },
+        order: { categoria: { orden: 'ASC' }, orden: 'ASC' },
+      }),
+      this.repo.find({ where: { sucursal: { id: sucursalId }, agotado: true }, relations: { producto: true } }),
+    ]);
+    const marcas = new Map(agotados.map((f) => [f.producto.id, f]));
+
+    type Fila = { id: string; nombre: string; agotado: boolean; agotadoDesde: Date | null };
+    const categorias = new Map<string, { id: string; nombre: string; grupo: string | null; productos: Fila[] }>();
+    for (const p of productos) {
+      const { id, nombre, grupo } = p.categoria;
+      if (!categorias.has(id)) categorias.set(id, { id, nombre, grupo: grupo ?? null, productos: [] });
+      const marca = marcas.get(p.id);
+      categorias.get(id)!.productos.push({
+        id: p.id, nombre: p.nombre, agotado: !!marca, agotadoDesde: marca?.agotadoDesde ?? null,
+      });
+    }
+    return { sucursal: { id: sucursal.id, nombre: sucursal.nombre }, categorias: [...categorias.values()] };
+  }
+
+  /**
    * Marcar o desmarcar un producto como agotado en una sucursal.
    * Es la única operación que puede hacer una tablet.
    */

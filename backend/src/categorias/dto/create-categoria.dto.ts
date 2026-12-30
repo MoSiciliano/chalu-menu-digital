@@ -20,7 +20,7 @@ export class CreateCategoriaDto {
   // Si lo aceptáramos acá, un cliente podría escribir en otro negocio.
 
   @IsOptional()
-  @IsIn(['para_comer', 'para_tomar_algo'])
+  @IsIn(['para_comer', 'para_tomar_algo', 'combos'])
   recorrido?: Recorrido;
 
   @IsOptional()
