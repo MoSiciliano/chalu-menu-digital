@@ -20,12 +20,12 @@ romperlo**, aunque sea por curiosidad.
 
 ## Pendiente — para el loop en la máquina
 
-1. **18 vulnerabilidades en dependencias (1 crítica, 7 altas).** Son
-   transitivas de NestJS y arreglarlas pide subir versiones mayores.
-   Hacerlo con `test/roles.sh` corriendo después de cada paso, nunca a
-   ciegas: `npm audit fix --force` y verificar.
-   **Ojo:** `npm audit fix --omit=dev` poda las dependencias de
-   desarrollo y deja el proyecto sin arrancar. Si pasa, `npm install`.
+1. **Dependencias del backend: de 30 avisos a 4 moderados** (30/12), subiendo
+   NestJS a la 11 y bcrypt a la 6. Los que quedan son de `glob` adentro de
+   TypeORM, que se usa para buscar archivos de entidades: acá se pasan como
+   lista, así que no hay entrada de afuera que llegue. Se van con TypeORM 1.x,
+   que conviene subir junto con las migraciones. El panel (Angular 18) no se
+   revisó todavía.
 2. **Carga de fotos** (cuando se construya): validar tipo real de
    archivo y no la extensión, tamaño máximo, nombre saneado contra
    path traversal, y nunca servir lo subido desde el mismo origen que

@@ -5,7 +5,7 @@ const formato = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 0, maxim
 export function pesos(valor: string | number): string {
   const n = Number(valor);
   // Centavos: o ninguno o los dos. "$ 5.500,5" no es un precio.
-  return `$ ${Number.isInteger(n) ? formato.format(n) : n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return `$\u00a0${Number.isInteger(n) ? formato.format(n) : n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 @Pipe({ name: 'pesos', standalone: true })

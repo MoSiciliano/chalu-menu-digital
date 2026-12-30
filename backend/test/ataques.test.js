@@ -123,7 +123,11 @@ describe('entradas rotas: 4xx, nunca 500', () => {
     assert.equal((await e.pedir('GET', `/productos/${r.json.id}`, { token: U.duena.token })).json.nombre, nombre);
   });
   test('/menu con parámetros raros', async () => {
-    for (const q of ['negocio[]=chalu', 'negocio[slug]=chalu', "negocio=' or 1=1--", 'negocio=%00', `negocio=${a.slug}&sucursal[]=x`, 'negocio=a&negocio=b']) {
+    // Con corchetes Express 5 no arma listas ni objetos: es otro parámetro, y se ignora.
+    for (const q of ['negocio[]=x', 'negocio[slug]=x', `negocio=${a.slug}&sucursal[]=x`]) {
+      assert.equal((await e.pedir('GET', `/menu?${q}`)).status < 500, true, q);
+    }
+    for (const q of ["negocio=' or 1=1--", 'negocio=%00', 'negocio=a&negocio=b']) {
       bien(await e.pedir('GET', `/menu?${q}`));
     }
   });

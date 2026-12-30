@@ -78,11 +78,15 @@ test('tablet: marca y desmarca en su local, y no llega a ninguna otra pantalla',
   await p.getByLabel('Ver solo esos').check();
   assert.equal(await p.getByRole('switch').count(), 2);
   await p.getByLabel('Ver solo esos').uncheck();
+  // El cambio se ve al instante; el botón se habilita recién cuando la API contestó.
+  const guardado = () => p.locator('[role=switch][aria-label="Otro primero"]:enabled').waitFor();
   const marca = () => fila('select agotado from disponibilidad_sucursal where "productoId"=$1 and "sucursalId"=$2', [a.producto2, a.sucursal]);
-  await assert.doesNotReject(async () => assert.equal((await marca()).agotado, true));
+  await guardado();
+  assert.equal((await marca()).agotado, true);
   await p.getByRole('switch', { name: 'Otro primero' }).click();
   await p.getByRole('switch', { name: 'Otro primero', checked: true }).waitFor();
   await p.getByText('Agotados ahora: 1').waitFor();
+  await guardado();
   assert.equal((await marca()).agotado, false);
   assert.equal(await p.getByRole('navigation').count(), 0);
   await p.goto(`${base}/accesos`);

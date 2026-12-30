@@ -89,7 +89,7 @@ export class ProductosComponent implements OnInit {
 
   precioEnTexto(p: Producto): string {
     if (p.precio !== null) return pesos(p.precio);
-    const tamanos = (['S', 'M', 'L'] as const).flatMap((t) => { const v = p[`precio${t}`]; return v === null ? [] : [`${t} ${pesos(v)}`]; });
+    const tamanos = (['S', 'M', 'L'] as const).flatMap((t) => { const v = p[`precio${t}`]; return v === null ? [] : [`${t}\u00a0${pesos(v)}`]; });
     return tamanos.join(' · ') || (p.preciosSinEtiquetar ?? []).map(pesos).join(' / ');
   }
 
