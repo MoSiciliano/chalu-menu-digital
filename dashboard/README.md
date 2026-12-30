@@ -1,6 +1,6 @@
 # Panel de Chálu
 
-Angular 18. Usa la API de `../backend`.
+Angular 22 (Node 22.22.3 o más nuevo). Usa la API de `../backend`.
 
 ```bash
 npm install

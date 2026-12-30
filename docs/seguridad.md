@@ -20,12 +20,10 @@ romperlo**, aunque sea por curiosidad.
 
 ## Pendiente — para el loop en la máquina
 
-1. **Dependencias del backend: de 30 avisos a 4 moderados** (30/12), subiendo
-   NestJS a la 11 y bcrypt a la 6. Los que quedan son de `glob` adentro de
-   TypeORM, que se usa para buscar archivos de entidades: acá se pasan como
-   lista, así que no hay entrada de afuera que llegue. Se van con TypeORM 1.x,
-   que conviene subir junto con las migraciones. El panel (Angular 18) no se
-   revisó todavía.
+1. **Dependencias.** Backend: 4 avisos moderados (30/12), de `glob` y
+   `minimatch` adentro de TypeORM y del CLI de Nest; buscan archivos por
+   nombre y acá no les llega nada de afuera. Se van con TypeORM 1.x, junto con
+   las migraciones. Panel: 0, tras pasar de Angular 18 (sin parches) a 22.
 2. **Carga de fotos** (cuando se construya): validar tipo real de
    archivo y no la extensión, tamaño máximo, nombre saneado contra
    path traversal, y nunca servir lo subido desde el mismo origen que
@@ -37,10 +35,16 @@ romperlo**, aunque sea por curiosidad.
 5. **Migraciones**: sacar `synchronize: true` antes de que haya datos
    reales. Un cambio de esquema puede llevarse algo que no se recupera.
 
-6. **Proxy en producción**: el límite de intentos del login cuenta por IP.
-   Detrás de un proxy (Render, Railway, nginx) todas las visitas comparten
-   IP y el sexto intento de cualquiera bloquea a todos. Al desplegar hay
-   que configurar `trust proxy` según el alojamiento que se elija.
+6. **Al desplegar:** `PROXIES_DE_CONFIANZA` según el alojamiento (con 0 detrás
+   de un proxy, todos comparten el límite de intentos), `ORIGENES_PERMITIDOS`
+   con el dominio del panel, `JWT_SECRET` nuevo, y la dirección de la API en la
+   política de seguridad de `menu/index.html` y `dashboard/src/index.html`.
+   Verificar que el alojamiento aplique `dashboard/public/_headers`.
+
+7. **Límites conocidos.** El freno por cuenta vive en memoria: se reinicia con
+   la API y no se comparte entre varios procesos. Además, alguien que conozca
+   el email de Lucía puede dejarla 15 minutos sin poder entrar (no corta la
+   sesión que ya tenga abierta).
 
 ## La prueba del segundo negocio (30/12)
 
@@ -58,12 +62,32 @@ segundo. **El aislamiento tenía agujeros.** Todos cerrados y con prueba:
 | Seguir entrando 12 h con un acceso desactivado | rol y estado se leen de la base en cada request |
 | Provocar un 500 con ids, textos o parámetros rotos | 4xx sin detalles internos |
 
+## Segunda ronda, como alguien de afuera (30/12)
+
+| Qué se podía hacer | Arreglo |
+|---|---|
+| Probar contraseñas sin fin repartiendo los intentos entre muchas IP | tope por cuenta: 20 fallos en 15 minutos |
+| Seguir adentro con la sesión vieja después de cambiar la contraseña | cambiarla cierra todo lo abierto |
+| Con el secreto filtrado: usar tokens sin vencimiento o sin usuario (sin id, la búsqueda traía al primero de la tabla) | se exige id, emisión, vencimiento y HS256 |
+| Olvidarse `NODE_ENV` y quedar con CORS abierto y la base modificándose sola | si no dice "development", es producción |
+| Correr la carga inicial en producción con la clave de ejemplo | sin `SEED_PASSWORD` no arranca |
+| Saturar la API | tope por IP y ruta, alto a propósito: un local entero comparte IP |
+| Dejar respuestas privadas en cachés intermedias | `no-store` |
+| Dejar un precio en $ 0 bajando con redondeo, o un producto sin categoría (error 500) | corregidos |
+| Colar HTML por el nombre de un producto (la carta lo insertaba como código al conectarla) | todo entra como texto, y la página no ejecuta nada ajeno |
+
+Se probó y ya resistía: firmas falsas, rol o negocio cambiados en el token,
+`__proto__`, ids ajenos al crear, parámetros repetidos, IP inventada en una
+cabecera y toques simultáneos.
+
 ## Cómo se prueba
 
 ```bash
 cd backend
-npm test             # aislamiento y ataques. Levanta su propia API y limpia lo que siembra
+npm test             # aislamiento, ataques y carta. Levanta su propia API y limpia lo que siembra
 bash test/roles.sh   # roles, contra la API en :3000
+cd ../dashboard && npm run e2e            # el panel, con inyección
+cd ../menu/verificacion && npm test       # la carta, con inyección
 ```
 
 Todo endpoint nuevo entra en `test/aislamiento.test.js` antes de escribirse:

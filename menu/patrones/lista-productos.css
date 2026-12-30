@@ -9,7 +9,7 @@
    Variante en grilla con descripción (.chalu-description) para los
    ítems que necesitan una línea de detalle debajo.
 
-   Incluye el estado "no disponible" (ver al final).
+   Incluye la nota de "no disponible" (ver al final).
    ─────────────────────────────────────────────────────────────── */
 
 /* ══ Lista de comida ══════════════════════════════════════ */
@@ -87,58 +87,38 @@
 
 /* ══ Estado: producto no disponible ═══════════════════════
    Requisito del cliente: un producto agotado NO desaparece de la
-   carta. Queda en su lugar, legible, marcado con los recursos de
-   la marca — el papel milimetrado del sitio y la esquina Chálu —
-   y no con gris genérico ni tachado.
+   carta. Queda en su lugar, y donde iba el precio hay una nota a
+   mano ("se acabó", "vuelve el jueves") sobre un trazo de marcador.
 
-   La etiqueta cuelga del nombre, no del <li>: así la fila no se
-   descoloca y el precio sigue alineado con el resto de la lista.
-
-   Marcado esperado:
-     <li data-disponible="no">
-       <span>Medialuna XL</span><strong>$9.000</strong>
-     </li>
-   El texto por defecto es "se acabó". Para cambiarlo, la capa de
-   datos setea la custom property --nota en el <li>:
-     li.style.setProperty('--nota', "'vuelve el jueves'")           */
-
-.food-list62 li[data-disponible="no"],
-.beverage-list63 li[data-disponible="no"] {
+   El texto y las marcas los pone nucleo/listas.js. .nota-no-hay va
+   en cualquier lugar donde iría un precio: listas, tabla de cafés,
+   taza elegida y cookies.                                        */
+.nota-no-hay.nota-no-hay.nota-no-hay {
+  --trazo: var(--pink);
   position: relative;
   isolation: isolate;
-  padding-inline: .55rem;
-  margin-inline: -.55rem;
-  border-radius: var(--radio-xxs);
-  background:
-    linear-gradient(var(--grilla-contextual) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grilla-contextual) 1px, transparent 1px);
-  background-size: 13px 13px;
-}
-
-/* Baja la intensidad del texto con color, no con opacity:
-   así la etiqueta mantiene su contraste. */
-.food-list62 li[data-disponible="no"] > span,
-.food-list62 li[data-disponible="no"] > strong,
-.food-list62 li[data-disponible="no"] .chalu-description,
-.beverage-list63 li[data-disponible="no"] > span,
-.beverage-list63 li[data-disponible="no"] > strong,
-.beverage-list63 li[data-disponible="no"] .chalu-description {
-  color: var(--texto-apagado);
-}
-
-/* La etiqueta: pastilla con la esquina Chálu, pegada al nombre. */
-.food-list62 li[data-disponible="no"] > span::after,
-.beverage-list63 li[data-disponible="no"] > span::after {
-  content: var(--nota, 'se acab\00F3');
   display: inline-block;
-  vertical-align: .09em;
-  margin-inline-start: .45rem;
-  padding: .17rem .45rem .2rem;
-  border-radius: .1rem .62rem .1rem .1rem;
-  background: var(--wine);
-  color: var(--cream);
-  font: 650 .68rem/1 var(--tipo-lista);
-  letter-spacing: .07em;
-  text-transform: uppercase;
+  padding: .3rem .6rem .08rem;
+  color: var(--wine);
+  font: 400 1.4rem/1.05 var(--tipo-mano);
+  letter-spacing: -.01em;
+  text-shadow: none;
   white-space: nowrap;
+  transform: rotate(-3deg);
 }
+
+/* El marcador: bordes desparejos, como pasado dos veces. */
+.nota-no-hay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--trazo);
+  clip-path: polygon(0 16%, 34% 5%, 71% 9%, 99% 0, 97% 38%, 100% 82%, 63% 94%, 28% 90%, 2% 100%, 3% 58%);
+}
+
+/* La nota es más alta que un precio: que la fila no crezca. */
+:is(li, td) > .nota-no-hay { margin-block: -.35rem; }
+
+/* Sobre fondo rosa, el trazo es crema. */
+:is(#especiales, #pasteleria) .nota-no-hay { --trazo: var(--cream); }

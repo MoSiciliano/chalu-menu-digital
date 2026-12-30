@@ -30,3 +30,19 @@
   color: var(--wine);
 }
 .categoria-nueva h3 { font: 850 2.15rem/1.05 var(--tipo-titulo); letter-spacing: -.035em; margin: 0 0 .6rem; }
+
+/* Restos del armado que recién se acomodan cuando llegan los datos. */
+html:not([data-carta="lista"]) :is(.route-switch61, .journey-progress) { display: none; }
+
+/* Una descripción sumada desde el panel va abajo del nombre, no al costado. */
+:is(#cookies, #tortas, .categoria-nueva) .food-list62 li:has(> p) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .22rem .8rem;
+}
+:is(#cookies, #tortas, .categoria-nueva) .food-list62 li > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.42;
+}

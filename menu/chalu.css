@@ -165,11 +165,6 @@
 .season63 { background: var(--wine); color: var(--cream); }
 .season63 .beverage-list63 li { border-color: var(--linea-crema); }
 
-/* Sobre el fondo vino, la pastilla de "no disponible" se invierte */
-.season63 .beverage-list63 li[data-disponible="no"] > span::after {
-  background: var(--cream);
-  color: var(--wine);
-}
 .season63 h2 { margin-bottom: 18px; }
 
 .season-art63 {
@@ -215,10 +210,6 @@
 
 .more63 #te.chalu-beverage { border-top-style: dashed; margin-bottom: 0; }
 .chalu-beverage .beverage-list63 li { font-size: 1.0625rem; padding-block: .68rem; }
-/* padding-block y no el atajo `padding`: con `padding: .68rem 0` esta regla
-   le ponía en cero el padding lateral al estado "no disponible", que sangra
-   su fondo con padding-inline + margin-inline negativo. El texto del producto
-   marcado quedaba 9px corrido respecto de sus hermanos. */
 .chalu-beverage .beverage-list63 strong { font-size: 1rem; }
 #season-host.chalu-beverage { padding-block: 1.6rem 1.5rem; }
 

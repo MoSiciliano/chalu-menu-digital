@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Otra cafetería, otro diseño, el mismo núcleo. Es una prueba (carta.test.js) y el
+     punto de partida para una carta nueva: ver docs/otra-carta.md. -->
+<html lang="es-AR" data-carta="cargando">
+<head>
+<meta charset="utf-8"><title>Otra carta</title>
+<script src="../nucleo/arranque.js" defer></script>
+<script src="../nucleo/datos.js" defer></script>
+<script src="../nucleo/listas.js" defer></script>
+</head>
+<body data-negocio="NEGOCIO" data-api="API" data-pasos="listas">
+<div data-cartel hidden></div>
+<main id="todo"></main>
+<template data-nueva data-destino="#todo"><section><h2 data-nombre></h2><p data-aviso></p><ul data-categoria></ul></section></template>
+</body>
+</html>

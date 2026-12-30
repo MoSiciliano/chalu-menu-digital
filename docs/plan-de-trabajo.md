@@ -1,6 +1,6 @@
 # Plan de trabajo — Chálu
 
-Actualizado el 2026-12-28. Leer junto con `docs/README.md` y
+Actualizado el 2026-12-30. Leer junto con `docs/README.md` y
 `alcance-contratado-chalu.md` (el contrato).
 
 ## Estado
@@ -15,6 +15,7 @@ Actualizado el 2026-12-28. Leer junto con `docs/README.md` y
 | Seed del contenido real de Chálu | **hecho** — `npm run seed` |
 | Reconstrucción del menú v35.2 con CSS en capas | **hecho** |
 | Dashboard actualizado al modelo nuevo | **hecho** — ver `dashboard/README.md` |
+| Menú público conectado a la API | **hecho** |
 | Carga de fotos | **pendiente** — falta decidir dónde se alojan |
 | Migraciones (reemplazar `synchronize`) | **pendiente**, antes de producción |
 
@@ -57,7 +58,7 @@ verificar.
 ## Orden de trabajo (las dependencias importan)
 
 ### 1. Ordenar la dependencia entre scripts — HECHO (30/12)
-Los archivos del menú ya no corren solos: se registran, y `menu/arranque.js`
+Los archivos del menú ya no corren solos: se registran, y `menu/nucleo/arranque.js`
 los ejecuta en un orden escrito. Si un paso falta o falla, lo dice la consola.
 El `fetch` del paso 3 va ahí, antes del bucle. Se prueba con
 `node menu/verificacion/orden.js`.
@@ -70,31 +71,33 @@ cocina). La carta aprobada no lo muestra: **preguntarle a Lucía si lleva**.
 y el combo desde `contenido-chalu.json`. Se puede correr de nuevo: agrega lo
 que falta y no pisa lo editado. Todo precio entra sin confirmar.
 
-### 3. Enchufar el menú a la API
-Reemplazar los datos escritos a mano por `fetch('/menu?negocio=chalu&sucursal=...')`.
-Son 9 costuras, ordenadas de simple a compleja en `analisis/mapa-datos.md`.
-Verificar con las capturas de `referencia-visual/` después de cada una.
+### 3. Enchufar el menú a la API — HECHO (30/12)
+Toda la carta sale de `/menu`. La parte reutilizable está en `menu/nucleo/`;
+cómo hacer otra carta, en `docs/otra-carta.md`. Verificado contra el diseño
+aprobado: 0 píxeles y 0 diferencias de estilo.
 
-### 4. Estado "no disponible"
-La regla CSS ya queda creada en `patrones/lista-productos.css`. Falta
-conectarla al campo `disponible` que ya manda la API.
+### 4. Estado "no disponible" — HECHO (30/12)
+Variante B: donde iba el precio, "se acabó" a mano sobre un trazo de
+marcador. Lo que sale ciertos días dice "vuelve el jueves".
 
 ### 5. Dashboard — HECHO (30/12)
 Rehecho sobre el modelo nuevo: disponibilidad (la pantalla de la tablet),
 productos, aumento masivo con simulación obligatoria, combos, categorías,
 locales y accesos. Falta la carga de fotos, que depende del paso 6.
 
-### 6. Carga de fotos
-Necesita una decisión previa: dónde se alojan. **Ojo**: el presupuesto
-vendió el alojamiento como "inicialmente sin abono, dentro de los límites
-de los servicios gratuitos", y las imágenes son justo lo que revienta esos
-límites.
+### 6. Carga de fotos — falta decidir
+Propuesta de alojamiento en `docs/fotos.md`.
 
-### 7. El arco de tazas de café — al final
-`carta.js` ata los gradientes a la **posición en el array**, con
-aritmética `%7` y dos casos especiales por índice. Si la API devuelve otra
-cantidad u otro orden, la escena se rompe entera y en silencio. Es la
-costura más cara y la más fácil de romper: va última y con cuidado.
+### 7. El arco de tazas de café — HECHO (30/12)
+Cada taza va por la clave del producto y no por su posición: anda con
+cualquier cantidad de cafés y en cualquier orden.
+
+## Esperando a Lucía (no resolver por ella)
+
+- ¿El Super Bowl de cocina lleva rúcula? La carta no la nombra.
+- ¿A qué tamaño corresponden los $4.300 y $4.800 del Espresso? La carta
+  muestra los dos con "consultá tamaño".
+- Precio de las 6 tortas. La carta dice "Precio pendiente".
 
 ## Antes de entregar
 

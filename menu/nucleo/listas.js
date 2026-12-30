@@ -58,7 +58,6 @@
   function fila(p, claseDetalle) {
     const li = nodo('li');
     li.dataset.product = p.clave;
-    li.toggleAttribute('data-no-disponible', !p.disponible);
     li.append(nodo('span', p.nombre), ponerPrecio(nodo('strong'), p));
     for (const texto of [p.descripcion, p.notaDisponibilidad]) if (texto) li.append(nodo('p', texto, claseDetalle));
     productoDeFila.set(li, p);

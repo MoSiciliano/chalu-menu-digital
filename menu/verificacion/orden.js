@@ -26,8 +26,10 @@ const comprobar = (que, ok, detalle = '') => { console.log(`  ${ok ? 'OK   ' : '
     const errores = [];
     pagina.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
     pagina.on('pageerror', (e) => errores.push(String(e)));
+    await pagina.route('**/menu?*', (r) => r.fulfill({ path: path.join(__dirname, 'carta-aprobada.json'), headers: { 'access-control-allow-origin': '*' } }));
     if (sin) await pagina.route(`**/${sin}`, (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
     await pagina.goto(url, { waitUntil: 'load' });
+    await pagina.waitForSelector('html[data-carta="lista"]');
     return { pagina, errores };
   };
 
