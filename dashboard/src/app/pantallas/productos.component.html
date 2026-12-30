@@ -1,0 +1,127 @@
+<div class="pantalla">
+  <div class="cabecera">
+    <div>
+      <h1>Productos</h1>
+      <p class="nota">La carta es la misma en todos los locales: lo que cambies acá se ve en todos.</p>
+    </div>
+    <button class="boton fuerte" (click)="abrir()" [disabled]="!categorias().length">Agregar producto</button>
+  </div>
+
+  @if (abierto() === 'nuevo') { <ng-container [ngTemplateOutlet]="formulario" [ngTemplateOutletContext]="{}" /> }
+
+  @if (productos()) {
+    <div>
+      <div class="filtros">
+        <label class="campo">Buscar <input type="search" [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" /></label>
+        <label class="campo">Categoría
+          <select [ngModel]="categoria()" (ngModelChange)="categoria.set($event)">
+            <option value="">Todas</option>
+            @for (c of categorias(); track c.id) { <option [value]="c.id">{{ c.nombre }}</option> }
+          </select>
+        </label>
+      </div>
+      @if (sinConfirmar()) {
+        <label class="tilde"><input type="checkbox" [ngModel]="soloSinConfirmar()" (ngModelChange)="soloSinConfirmar.set($event)" />Ver solo los {{ sinConfirmar() }} con precio sin confirmar</label>
+      }
+    </div>
+
+    @for (c of grupos(); track c.id) {
+      <section>
+        <h2>{{ c.nombre }}</h2>
+        <ul class="lista">
+          @for (p of c.filas; track p.id) {
+            <li [class.apagado]="!p.activo">
+              <div class="renglon">
+                <div class="datos">
+                  <strong>{{ p.nombre }}</strong>
+                  @if (!p.activo) { <span class="marca gris">No se muestra</span> }
+                  @if (p.descripcion) { <p>{{ p.descripcion }}</p> }
+                </div>
+                <div class="precio">
+                  @if (tienePrecio(p) && !p.precioPendiente) { <div>{{ precioEnTexto(p) }}</div> } @else { <span class="marca">Precio pendiente</span> }
+                  @if (tienePrecio(p) && !p.precioConfirmado) { <span class="marca">Sin confirmar</span> }
+                </div>
+                @if (tienePrecio(p) && !p.precioConfirmado && !p.preciosSinEtiquetar?.length) {
+                  <button class="boton" (click)="confirmar(p)" [attr.aria-label]="'Confirmar precio de ' + p.nombre">Está bien</button>
+                }
+                <button class="boton" (click)="abierto() === p.id ? abierto.set(null) : abrir(p)" [attr.aria-expanded]="abierto() === p.id" [attr.aria-label]="'Editar ' + p.nombre">Editar</button>
+              </div>
+              @if (abierto() === p.id) { <ng-container [ngTemplateOutlet]="formulario" [ngTemplateOutletContext]="{ $implicit: p }" /> }
+            </li>
+          }
+        </ul>
+      </section>
+    } @empty {
+      <p class="vacio">{{ categorias().length ? 'No hay productos que coincidan.' : 'Primero creá una categoría.' }}</p>
+    }
+  } @else if (error()) {
+    <div class="vacio"><p class="error">{{ error() }}</p><br /><button class="boton" (click)="cargar()">Probar de nuevo</button></div>
+  } @else {
+    <p class="vacio">Cargando…</p>
+  }
+</div>
+
+<ng-template #formulario let-p>
+  <form class="formulario" (ngSubmit)="guardar(p)">
+    <div class="fila">
+      <label class="campo">Nombre <input name="nombre" maxlength="120" [(ngModel)]="borrador.nombre" /></label>
+      <label class="campo">Categoría
+        <select name="categoriaId" [(ngModel)]="borrador.categoriaId">
+          @for (c of categorias(); track c.id) { <option [value]="c.id">{{ c.nombre }}</option> }
+        </select>
+      </label>
+    </div>
+    <label class="campo">Descripción <textarea name="descripcion" maxlength="1000" rows="2" [(ngModel)]="borrador.descripcion"></textarea></label>
+
+    <fieldset>
+      <legend>Cómo se cobra</legend>
+      <div class="opciones">
+        <label class="tilde"><input type="radio" name="porTamano" [value]="false" [(ngModel)]="borrador.porTamano" />Un precio</label>
+        <label class="tilde"><input type="radio" name="porTamano" [value]="true" [(ngModel)]="borrador.porTamano" />Por tamaño</label>
+      </div>
+      <div class="fila">
+        @if (borrador.porTamano) {
+          <label class="campo">S <input name="precioS" inputmode="decimal" autocomplete="off" [(ngModel)]="borrador.importes.precioS" /></label>
+          <label class="campo">M <input name="precioM" inputmode="decimal" autocomplete="off" [(ngModel)]="borrador.importes.precioM" /></label>
+          <label class="campo">L <input name="precioL" inputmode="decimal" autocomplete="off" [(ngModel)]="borrador.importes.precioL" /></label>
+        } @else {
+          <label class="campo">Precio <input name="precio" inputmode="decimal" autocomplete="off" [(ngModel)]="borrador.importes.precio" /></label>
+        }
+      </div>
+      @if (p?.preciosSinEtiquetar?.length) {
+        <p class="nota">Hoy tiene dos precios sin aclarar a qué corresponde cada uno: {{ precioEnTexto(p) }}. Al cargar un precio nuevo, estos se reemplazan.</p>
+      } @else {
+        <p class="nota">Si lo dejás vacío, la carta dice "Precio pendiente".</p>
+      }
+    </fieldset>
+
+    <div class="fila">
+      <label class="campo">Cuándo hay
+        <select name="disponibilidad" [(ngModel)]="borrador.disponibilidad">
+          <option value="siempre">Siempre</option>
+          <option value="variable_stock">Según lo que se hornee</option>
+          <option value="dias_especificos">Solo algunos días</option>
+        </select>
+      </label>
+      <label class="campo">Nota en la carta <input name="nota" maxlength="300" [(ngModel)]="borrador.notaDisponibilidad" /></label>
+    </div>
+    @if (borrador.disponibilidad === 'dias_especificos') {
+      <fieldset>
+        <legend>Qué días</legend>
+        <div class="opciones">
+          @for (d of dias; track d.valor) {
+            <label class="tilde"><input type="checkbox" [name]="d.valor" [(ngModel)]="borrador.dias[d.valor]" />{{ d.nombre }}</label>
+          }
+        </div>
+      </fieldset>
+    }
+    <label class="tilde"><input type="checkbox" name="activo" [(ngModel)]="borrador.activo" />Se muestra en la carta</label>
+
+    @if (errorFormulario()) { <p class="error" role="alert">{{ errorFormulario() }}</p> }
+    <div class="acciones">
+      <button class="boton fuerte" [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</button>
+      <button type="button" class="boton" (click)="abierto.set(null)">Cancelar</button>
+      @if (p) { <button type="button" class="boton peligro al-final" (click)="borrar(p)">Borrar</button> }
+    </div>
+  </form>
+</ng-template>

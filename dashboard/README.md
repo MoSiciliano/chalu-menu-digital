@@ -1,27 +1,28 @@
-# Dashboard
+# Panel de Chálu
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+Angular 18. Usa la API de `../backend`.
 
-## Development server
+```bash
+npm install
+npm start        # http://localhost:4200, contra la API en :3000
+npm run e2e      # navegador real contra la API real, con un negocio descartable
+npm run build    # producción
+```
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+`npm run e2e` necesita el backend compilado (`cd ../backend && npm run build`),
+la base andando y Playwright instalado.
 
-## Code scaffolding
+| Pantalla | Quién la ve |
+|---|---|
+| Disponibilidad | todos. Para la tablet es la única, y solo de su local |
+| Productos, Combos, Categorías, Locales | dueña y encargada |
+| Aumentar precios, Accesos | dueña |
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Ocultar una pantalla es comodidad: el permiso lo revisa la API en cada pedido.
 
-## Build
+**Antes de publicar:** poner la dirección de la API en
+`src/environments/environment.prod.ts` y el dominio del panel en
+`ORIGENES_PERMITIDOS` del backend.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Instalarlo en la tablet:** abrir el panel en Chrome, menú, "Agregar a la
+pantalla principal". Necesita https.

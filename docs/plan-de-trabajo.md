@@ -14,7 +14,7 @@ Actualizado el 2026-12-28. Leer junto con `docs/README.md` y
 | Restablecimiento diario configurable | **hecho** |
 | Seed del contenido real de Chálu | **hecho** — `npm run seed` |
 | Reconstrucción del menú v35.2 con CSS en capas | **hecho** |
-| Dashboard actualizado al modelo nuevo | **pendiente** |
+| Dashboard actualizado al modelo nuevo | **hecho** — ver `dashboard/README.md` |
 | Carga de fotos | **pendiente** — falta decidir dónde se alojan |
 | Migraciones (reemplazar `synchronize`) | **pendiente**, antes de producción |
 
@@ -79,12 +79,10 @@ Verificar con las capturas de `referencia-visual/` después de cada una.
 La regla CSS ya queda creada en `patrones/lista-productos.css`. Falta
 conectarla al campo `disponible` que ya manda la API.
 
-### 5. Dashboard
-Actualizarlo al modelo nuevo: el token ahora trae rol y sucursal.
-Pantallas nuevas: sucursales, combos, accesos, aumento masivo (con el
-botón de simular primero), y la vista de disponibilidad por sucursal —
-esa es la que se instala como PWA en la tablet de cada local y es lo
-único que ve una moza.
+### 5. Dashboard — HECHO (30/12)
+Rehecho sobre el modelo nuevo: disponibilidad (la pantalla de la tablet),
+productos, aumento masivo con simulación obligatoria, combos, categorías,
+locales y accesos. Falta la carga de fotos, que depende del paso 6.
 
 ### 6. Carga de fotos
 Necesita una decisión previa: dónde se alojan. **Ojo**: el presupuesto
