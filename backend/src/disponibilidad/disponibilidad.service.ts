@@ -1,9 +1,10 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { DisponibilidadSucursal } from '../productos/disponibilidad-sucursal.entity';
 import { UsuarioActual, mandaEnTodoElNegocio } from '../common/tenant/usuario-actual';
 import { Sucursal } from '../sucursales/sucursal.entity';
+import { Producto } from '../productos/producto.entity';
 
 @Injectable()
 export class DisponibilidadService {
@@ -12,6 +13,8 @@ export class DisponibilidadService {
     private readonly repo: Repository<DisponibilidadSucursal>,
     @InjectRepository(Sucursal)
     private readonly sucursales: Repository<Sucursal>,
+    @InjectRepository(Producto)
+    private readonly productos: Repository<Producto>,
   ) {}
 
   /**
@@ -38,7 +41,11 @@ export class DisponibilidadService {
   async estadoDeSucursal(u: UsuarioActual, sucursalPedida?: string) {
     const sucursalId = await this.sucursalPermitida(u, sucursalPedida);
     const filas = await this.repo.find({
-      where: { sucursal: { id: sucursalId }, agotado: true },
+      where: {
+        sucursal: { id: sucursalId },
+        producto: { categoria: { negocio: { id: u.negocioId } } },
+        agotado: true,
+      },
       relations: { producto: true },
     });
     return {
@@ -61,6 +68,12 @@ export class DisponibilidadService {
     datos: { productoId: string; agotado: boolean; sucursalId?: string; notaLocal?: string },
   ) {
     const sucursalId = await this.sucursalPermitida(u, datos.sucursalId);
+
+    const esPropio = await this.productos.existsBy({
+      id: datos.productoId,
+      categoria: { negocio: { id: u.negocioId } },
+    });
+    if (!esPropio) throw new NotFoundException('Producto no encontrado');
 
     let fila = await this.repo.findOne({
       where: { producto: { id: datos.productoId }, sucursal: { id: sucursalId } },

@@ -3,15 +3,17 @@ import {
   IsIn,
   IsInt,
   IsOptional,
-  IsString,
+  Max,
+  Min,
 } from 'class-validator';
+import { Slug, Texto, TextoLibre } from '../../common/validacion/campos';
 import { Recorrido } from '../categoria.entity';
 
 export class CreateCategoriaDto {
-  @IsString()
+  @Texto(120)
   nombre: string;
 
-  @IsString()
+  @Slug()
   slug: string;
 
   // El negocio NO viaja en el payload: sale del token del usuario.
@@ -22,15 +24,17 @@ export class CreateCategoriaDto {
   recorrido?: Recorrido;
 
   @IsOptional()
-  @IsString()
+  @TextoLibre(120)
   grupo?: string;
 
   @IsOptional()
   @IsInt()
+  @Min(0)
+  @Max(9999)
   orden?: number;
 
   @IsOptional()
-  @IsString()
+  @TextoLibre(500)
   avisoDisponibilidad?: string;
 
   @IsOptional()

@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, Unique } from 'typeorm';
 import { Negocio } from '../negocios/negocio.entity';
 import { ComboItem } from './combo-item.entity';
 import { DiaSemana } from '../common/dias-semana';
@@ -12,6 +12,7 @@ import { DiaSemana } from '../common/dias-semana';
  * En Chálu: Desayunos (7:30-11) y Brunch para dos.
  */
 @Entity()
+@Unique(['negocio', 'slug'])
 export class Combo {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -19,7 +20,8 @@ export class Combo {
   @Column()
   nombre: string;
 
-  @Column({ unique: true })
+  /** Único dentro del negocio: dos clientes pueden tener el mismo. */
+  @Column()
   slug: string;
 
   @Column({ nullable: true })

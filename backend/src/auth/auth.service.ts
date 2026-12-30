@@ -4,6 +4,8 @@ import * as bcrypt from 'bcrypt';
 import { UsuariosService } from '../usuarios/usuarios.service';
 import { UsuarioActual } from '../common/tenant/usuario-actual';
 
+const HASH_DE_NADIE = bcrypt.hashSync('nadie', 10);
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -15,7 +17,9 @@ export class AuthService {
     const usuario = await this.usuarios.porEmail(email);
     // Mismo mensaje para email inexistente y password mala: no le decimos a
     // nadie qué emails existen.
-    if (!usuario || !(await bcrypt.compare(password, usuario.passwordHash))) {
+    // Se compara siempre contra un hash, así tampoco los delata la demora.
+    const claveOk = await bcrypt.compare(password, usuario?.passwordHash ?? HASH_DE_NADIE);
+    if (!usuario || !claveOk) {
       throw new UnauthorizedException('Email o contraseña incorrectos');
     }
 

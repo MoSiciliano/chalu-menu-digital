@@ -1,15 +1,18 @@
-import { IsEmail, IsIn, IsOptional, IsString, IsUUID, MinLength } from 'class-validator';
+import { IsEmail, IsIn, IsOptional, IsString, IsUUID, MaxLength, MinLength } from 'class-validator';
+import { TextoLibre } from '../../common/validacion/campos';
 
 export class CrearUsuarioDto {
   @IsEmail()
+  @MaxLength(254)
   email: string;
 
   @IsString()
+  @MaxLength(72) // bcrypt ignora lo que pase de ahí
   @MinLength(8, { message: 'La contraseña tiene que tener al menos 8 caracteres' })
   password: string;
 
   @IsOptional()
-  @IsString()
+  @TextoLibre(120)
   nombre?: string;
 
   @IsIn(['duena', 'encargada', 'tablet'])
@@ -23,6 +26,7 @@ export class CrearUsuarioDto {
 
 export class CambiarPasswordDto {
   @IsString()
-  @MinLength(8)
+  @MaxLength(72)
+  @MinLength(8, { message: 'La contraseña tiene que tener al menos 8 caracteres' })
   password: string;
 }

@@ -62,4 +62,6 @@ p_st, p_wi = buscar(m_st), buscar(m_wi)
 print(f"  San Telmo -> presente={p_st is not None} disponible={p_st and p_st['disponible']} motivo={p_st and p_st['motivoNoDisponible']}")
 print(f"  Wilde     -> presente={p_wi is not None} disponible={p_wi and p_wi['disponible']} motivo={p_wi and p_wi['motivoNoDisponible']}")
 PY
+curl -sS -o /dev/null -X DELETE $API/categorias/$CAT -H "Authorization: Bearer $DUENA"   # si no, la próxima corrida choca
 echo ""; echo "RESULTADO: $pass OK, $fail fallas"
+[ "$fail" -eq 0 ]

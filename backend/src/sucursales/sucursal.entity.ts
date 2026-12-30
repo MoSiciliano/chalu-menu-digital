@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, Unique } from 'typeorm';
 import { Negocio } from '../negocios/negocio.entity';
 import { DisponibilidadSucursal } from '../productos/disponibilidad-sucursal.entity';
 
@@ -8,6 +8,7 @@ import { DisponibilidadSucursal } from '../productos/disponibilidad-sucursal.ent
  * El QR de cada mesa apunta a /menu?sucursal=<slug>.
  */
 @Entity()
+@Unique(['negocio', 'slug'])
 export class Sucursal {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -15,8 +16,8 @@ export class Sucursal {
   @Column()
   nombre: string;
 
-  /** Va en la URL del QR: san-telmo, wilde */
-  @Column({ unique: true })
+  /** Va en la URL del QR: san-telmo, wilde. Único dentro del negocio. */
+  @Column()
   slug: string;
 
   @Column({ nullable: true })

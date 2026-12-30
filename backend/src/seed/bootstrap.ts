@@ -52,7 +52,7 @@ async function main() {
   ];
   const creadas: Sucursal[] = [];
   for (const d of datosSucursales) {
-    let s = await sucursales.findOne({ where: { slug: d.slug } });
+    let s = await sucursales.findOne({ where: { slug: d.slug, negocio: { id: negocio.id } } });
     if (!s) {
       s = await sucursales.save(sucursales.create({
         ...d,

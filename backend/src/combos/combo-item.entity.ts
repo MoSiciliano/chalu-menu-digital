@@ -13,7 +13,7 @@ export class ComboItem {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @ManyToOne(() => Combo, (c) => c.items, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Combo, (c) => c.items, { onDelete: 'CASCADE', orphanedRowAction: 'delete' })
   combo: Combo;
 
   @ManyToOne(() => Producto, { nullable: true, onDelete: 'SET NULL' })

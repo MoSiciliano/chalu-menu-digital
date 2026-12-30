@@ -1,4 +1,5 @@
-import { IsBoolean, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsBoolean, IsOptional, IsUUID } from 'class-validator';
+import { TextoLibre } from '../../common/validacion/campos';
 
 export class MarcarDisponibilidadDto {
   @IsUUID()
@@ -13,6 +14,6 @@ export class MarcarDisponibilidadDto {
   sucursalId?: string;
 
   @IsOptional()
-  @IsString()
+  @TextoLibre(140)
   notaLocal?: string;
 }

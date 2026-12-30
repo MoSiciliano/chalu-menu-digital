@@ -1,35 +1,37 @@
 import { PartialType } from '@nestjs/mapped-types';
 import { Type } from 'class-transformer';
 import {
-  IsArray, IsBoolean, IsInt, IsNumber, IsOptional, IsString, IsUUID, Matches, Min, ValidateNested,
+  IsArray, ArrayMaxSize, IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsUUID, Max, Min, ValidateNested,
 } from 'class-validator';
+import { DIAS_SEMANA, DiaSemana } from '../../common/dias-semana';
+import { Hora, Slug, Texto, TextoLibre } from '../../common/validacion/campos';
 
 export class ComboItemDto {
   @IsOptional() @IsUUID() productoId?: string;
-  @IsOptional() @IsString() textoLibre?: string;
-  @IsOptional() @IsInt() @Min(1) cantidad?: number;
-  @IsOptional() @IsInt() @Min(0) orden?: number;
+  @IsOptional() @TextoLibre(120) textoLibre?: string;
+  @IsOptional() @IsInt() @Min(1) @Max(99) cantidad?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(9999) orden?: number;
 }
 
 export class CrearComboDto {
-  @IsString() nombre: string;
-  @IsString() slug: string;
-  @IsOptional() @IsString() descripcion?: string;
+  @Texto(120) nombre: string;
+  @Slug() slug: string;
+  @IsOptional() @TextoLibre(1000) descripcion?: string;
 
-  @IsOptional() @IsNumber() precio?: number;
+  @IsOptional() @IsNumber({ maxDecimalPlaces: 2 }) @Min(0) @Max(99999999) precio?: number;
   @IsOptional() @IsBoolean() precioPendiente?: boolean;
 
-  @IsOptional() @Matches(/^\d{2}:\d{2}$/, { message: 'La hora va como HH:MM' })
+  @IsOptional() @Hora()
   desdeHora?: string;
 
-  @IsOptional() @Matches(/^\d{2}:\d{2}$/, { message: 'La hora va como HH:MM' })
+  @IsOptional() @Hora()
   hastaHora?: string;
 
-  @IsOptional() @IsArray() diasDisponibles?: string[];
-  @IsOptional() @IsInt() @Min(0) orden?: number;
+  @IsOptional() @IsArray() @IsIn(DIAS_SEMANA, { each: true }) diasDisponibles?: DiaSemana[];
+  @IsOptional() @IsInt() @Min(0) @Max(9999) orden?: number;
   @IsOptional() @IsBoolean() activo?: boolean;
 
-  @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => ComboItemDto)
+  @IsOptional() @IsArray() @ArrayMaxSize(50) @ValidateNested({ each: true }) @Type(() => ComboItemDto)
   items?: ComboItemDto[];
 }
 

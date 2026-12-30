@@ -1,9 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { UsuarioActual } from '../common/tenant/usuario-actual';
 import { UpdateNegocioDto } from './dto/update-negocio.dto';
 import { Negocio } from './negocio.entity';
 
+/** Cada usuario ve y edita SU negocio. No hay forma de nombrar otro. */
 @Injectable()
 export class NegociosService {
   constructor(
@@ -11,20 +13,13 @@ export class NegociosService {
     private readonly negociosRepo: Repository<Negocio>,
   ) {}
 
-  findAll(): Promise<Negocio[]> {
-    return this.negociosRepo.find();
+  findAll(u: UsuarioActual): Promise<Negocio[]> {
+    return this.negociosRepo.find({ where: { id: u.negocioId } });
   }
 
-  async findOne(id: string): Promise<Negocio> {
-    const negocio = await this.negociosRepo.findOne({ where: { id } });
-    if (!negocio) {
-      throw new NotFoundException(`No existe el negocio ${id}`);
-    }
-    return negocio;
-  }
-
-  async update(id: string, dto: UpdateNegocioDto): Promise<Negocio> {
-    const negocio = await this.findOne(id);
+  async update(u: UsuarioActual, id: string, dto: UpdateNegocioDto): Promise<Negocio> {
+    const negocio = id === u.negocioId ? await this.negociosRepo.findOne({ where: { id } }) : null;
+    if (!negocio) throw new NotFoundException('Negocio no encontrado');
     Object.assign(negocio, dto);
     return this.negociosRepo.save(negocio);
   }

@@ -5,6 +5,7 @@ import {
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
+  Unique,
 } from 'typeorm';
 import { Negocio } from '../negocios/negocio.entity';
 import { Producto } from '../productos/producto.entity';
@@ -12,6 +13,7 @@ import { Producto } from '../productos/producto.entity';
 export type Recorrido = 'para_comer' | 'para_tomar_algo';
 
 @Entity('categorias')
+@Unique(['negocio', 'slug'])
 export class Categoria {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -19,7 +21,8 @@ export class Categoria {
   @Column()
   nombre: string;
 
-  @Column({ unique: true })
+  /** Único dentro del negocio: dos clientes pueden tener su "cafe". */
+  @Column()
   slug: string;
 
   /**

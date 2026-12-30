@@ -1,12 +1,13 @@
 import { PartialType } from '@nestjs/mapped-types';
-import { IsBoolean, IsInt, IsOptional, IsString, Min } from 'class-validator';
+import { IsBoolean, IsInt, IsOptional, Max, Min } from 'class-validator';
+import { Slug, Texto, TextoLibre } from '../../common/validacion/campos';
 
 export class CrearSucursalDto {
-  @IsString() nombre: string;
-  @IsString() slug: string;
-  @IsOptional() @IsString() direccion?: string;
-  @IsOptional() @IsString() horario?: string;
-  @IsOptional() @IsInt() @Min(0) orden?: number;
+  @Texto(120) nombre: string;
+  @Slug() slug: string;
+  @IsOptional() @TextoLibre(200) direccion?: string;
+  @IsOptional() @TextoLibre(200) horario?: string;
+  @IsOptional() @IsInt() @Min(0) @Max(9999) orden?: number;
   @IsOptional() @IsBoolean() activa?: boolean;
 }
 

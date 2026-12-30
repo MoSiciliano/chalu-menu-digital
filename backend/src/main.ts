@@ -1,9 +1,10 @@
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { NestFactory } from '@nestjs/core';
+import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import helmet from 'helmet';
 import 'reflect-metadata';
 import { AppModule } from './app.module';
+import { ErroresDeBaseFilter } from './common/filtros/errores-de-base.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -47,6 +48,8 @@ async function bootstrap() {
       forbidNonWhitelisted: true,   // y si mandan de más, rechaza
     }),
   );
+
+  app.useGlobalFilters(new ErroresDeBaseFilter(app.get(HttpAdapterHost).httpAdapter));
 
   const port = config.get<number>('PORT', 3000);
   await app.listen(port);

@@ -4,20 +4,23 @@ import {
   IsBoolean,
   IsIn,
   IsInt,
-  IsNumberString,
   IsOptional,
-  IsString,
   IsUUID,
+  Matches,
+  Max,
+  MaxLength,
+  Min,
 } from 'class-validator';
+import { Precio, Texto, TextoLibre } from '../../common/validacion/campos';
 import { DIAS_SEMANA, DiaSemana } from '../../common/dias-semana';
 import { Disponibilidad } from '../producto.entity';
 
 export class CreateProductoDto {
-  @IsString()
+  @Texto(120)
   nombre: string;
 
   @IsOptional()
-  @IsString()
+  @TextoLibre(1000)
   descripcion?: string;
 
   @IsUUID()
@@ -25,22 +28,24 @@ export class CreateProductoDto {
 
   @IsOptional()
   @IsInt()
+  @Min(0)
+  @Max(9999)
   orden?: number;
 
   @IsOptional()
-  @IsNumberString()
+  @Precio()
   precio?: string;
 
   @IsOptional()
-  @IsNumberString()
+  @Precio()
   precioS?: string;
 
   @IsOptional()
-  @IsNumberString()
+  @Precio()
   precioM?: string;
 
   @IsOptional()
-  @IsNumberString()
+  @Precio()
   precioL?: string;
 
   @IsOptional()
@@ -58,11 +63,13 @@ export class CreateProductoDto {
   diasDisponibles?: DiaSemana[];
 
   @IsOptional()
-  @IsString()
+  @TextoLibre(300)
   notaDisponibilidad?: string;
 
   @IsOptional()
-  @IsString()
+  // https o un archivo del propio menú. Nada de javascript: ni data:
+  @MaxLength(500)
+  @Matches(/^(https:\/\/|assets\/)[^\s"'<>\\]+$/, { message: 'La foto tiene que ser un enlace https' })
   fotoUrl?: string;
 
   @IsOptional()

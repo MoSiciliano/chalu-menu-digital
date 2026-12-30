@@ -1,4 +1,4 @@
-import { IsArray, IsIn, IsNumber, IsOptional, IsUUID, Max, Min } from 'class-validator';
+import { IsArray, IsBoolean, IsIn, IsNumber, IsOptional, IsUUID, Max, Min } from 'class-validator';
 
 /**
  * "Subir todos los cafés un 12%". Con la inflación argentina esta es LA
@@ -25,5 +25,6 @@ export class AumentoMasivoDto {
 
   /** true = solo devuelve qué pasaría, sin guardar. */
   @IsOptional()
+  @IsBoolean()
   simular?: boolean;
 }

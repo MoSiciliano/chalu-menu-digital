@@ -58,7 +58,8 @@ export class ProductosService {
   async update(u: UsuarioActual, id: string, dto: any): Promise<Producto> {
     const p = await this.findOne(u, id);
     if (dto.categoriaId && dto.categoriaId !== p.categoriaId) {
-      await this.categoriaDelNegocio(u, dto.categoriaId);
+      // La relación cargada le gana al id suelto: hay que cambiar las dos.
+      p.categoria = await this.categoriaDelNegocio(u, dto.categoriaId);
     }
     if (this.tocaPrecio(dto)) {
       dto.precioActualizadoEn = new Date();

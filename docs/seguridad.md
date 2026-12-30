@@ -26,34 +26,45 @@ romperlo**, aunque sea por curiosidad.
    ciegas: `npm audit fix --force` y verificar.
    **Ojo:** `npm audit fix --omit=dev` poda las dependencias de
    desarrollo y deja el proyecto sin arrancar. Si pasa, `npm install`.
-2. **Probar el aislamiento entre negocios de verdad.** Hoy hay un solo
-   negocio en la base, así que esa separación está escrita pero no
-   probada. Sembrar un segundo negocio y verificar que su usuario no
-   pueda leer ni escribir nada del primero. **Esta es la prueba más
-   importante de todas**: si falla, se filtran datos entre clientes.
-3. **Carga de fotos** (cuando se construya): validar tipo real de
+2. **Carga de fotos** (cuando se construya): validar tipo real de
    archivo y no la extensión, tamaño máximo, nombre saneado contra
    path traversal, y nunca servir lo subido desde el mismo origen que
    el panel.
-4. **Rotar las claves del seed** antes de entregar. Las de desarrollo
+3. **Rotar las claves del seed** antes de entregar. Las de desarrollo
    están en texto plano en el comando.
-5. **Postgres**: usuario con permisos mínimos (no `postgres`), no
+4. **Postgres**: usuario con permisos mínimos (no `postgres`), no
    expuesto a internet, y backup andando antes de cargar datos reales.
-6. **Migraciones**: sacar `synchronize: true` antes de que haya datos
+5. **Migraciones**: sacar `synchronize: true` antes de que haya datos
    reales. Un cambio de esquema puede llevarse algo que no se recupera.
+
+6. **Proxy en producción**: el límite de intentos del login cuenta por IP.
+   Detrás de un proxy (Render, Railway, nginx) todas las visitas comparten
+   IP y el sexto intento de cualquiera bloquea a todos. Al desplegar hay
+   que configurar `trust proxy` según el alojamiento que se elija.
+
+## La prueba del segundo negocio (30/12)
+
+Se sembraron dos negocios y se atacó al primero con el usuario del
+segundo. **El aislamiento tenía agujeros.** Todos cerrados y con prueba:
+
+| Qué se podía hacer | Arreglo |
+|---|---|
+| Listar todos los negocios y editar los datos de otro (hasta una tablet) | `/negocios` acotado al token y con `@Roles` |
+| Crear una tablet atada a la sucursal de otro negocio, y desde ahí operar su disponibilidad | la sucursal se verifica contra el negocio |
+| Marcar un producto ajeno en la sucursal propia y así leerle el nombre | el producto se verifica contra el negocio |
+| Armar un combo con un producto ajeno (el combo además perdía sus productos en silencio) | ídem, y ahora los guarda |
+| Bloquearle a otro cliente un slug como `cafe`: eran únicos en toda la base | únicos por negocio |
+| Leer el hash de las contraseñas en `/usuarios` | nunca sale de la API |
+| Seguir entrando 12 h con un acceso desactivado | rol y estado se leen de la base en cada request |
+| Provocar un 500 con ids, textos o parámetros rotos | 4xx sin detalles internos |
 
 ## Cómo se prueba
 
-`backend/test/roles.sh` es la base. Lo que conviene sumarle, pensado
-como ataque y no como test feliz:
+```bash
+cd backend
+npm test             # aislamiento y ataques. Levanta su propia API y limpia lo que siembra
+bash test/roles.sh   # roles, contra la API en :3000
+```
 
-- un usuario del negocio A pidiendo recursos del negocio B, por id directo
-- una tablet mandando el `sucursalId` de la otra sucursal (ya cubierto)
-- una tablet llamando a `/productos/aumento-masivo` (ya cubierto)
-- un token vencido, un token firmado con otra clave, un token con el
-  `rol` editado a mano
-- payloads con campos de más, tipos equivocados, strings larguísimos
-- intentos de inyección en todos los campos de texto que terminan en
-  una consulta
-- el endpoint público `/menu`: que no devuelva nada que no sea del
-  menú (ni usuarios, ni ids internos que no hagan falta)
+Todo endpoint nuevo entra en `test/aislamiento.test.js` antes de escribirse:
+un usuario del segundo negocio pidiéndolo con ids del primero.
