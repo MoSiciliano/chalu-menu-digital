@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <!-- Si alguien lograra inyectar algo, no corre ni puede mandar datos afuera.
        Al publicar: si la API va en otro dominio, se agrega en connect-src. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://localhost:3000; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' http://localhost:3000; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
   <title>Chálu · Panel</title>
   <base href="/">

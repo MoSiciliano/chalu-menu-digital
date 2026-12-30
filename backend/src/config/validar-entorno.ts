@@ -11,5 +11,8 @@ export function validarEntorno(env: Record<string, unknown>): Record<string, unk
   if (!esDesarrollo(env.NODE_ENV) && (secreto.length < 32 || secreto.startsWith('cambiar_esto'))) {
     throw new Error('JWT_SECRET es el de ejemplo o es muy corto. Generá uno con: openssl rand -hex 32');
   }
+  const nube = ['CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'];
+  const faltan = nube.filter((k) => !env[k]);
+  if (faltan.length && faltan.length < nube.length) throw new Error(`Falta ${faltan.join(' y ')}: van las tres de CLOUDINARY o ninguna`);
   return env;
 }

@@ -55,6 +55,23 @@
     return lugar;
   }
 
+  /**
+   * Pone la foto en un <img>: el celu elige la medida que le sirve y la baja
+   * recién cuando está por verse. `ancho` es lo que ocupa en pantalla.
+   */
+  function ponerFoto(img, foto, ancho = '100vw') {
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.alt = foto.alt;
+    img.style.objectPosition = foto.posicion ?? 'center';
+    // Antes que src: si no, algunos navegadores bajan dos.
+    if (foto.srcset) {
+      img.sizes = `auto, ${ancho}`;
+      img.srcset = foto.srcset;
+    }
+    img.src = foto.url;
+  }
+
   function fila(p, claseDetalle) {
     const li = nodo('li');
     li.dataset.product = p.clave;
@@ -134,5 +151,5 @@
     for (const n of todas('[data-bloque]')) n.hidden = !n.querySelector('[data-categoria]:not([hidden])');
   });
 
-  Object.assign(Carta, { pesos, precio, ponerPrecio, dia, producto: (li) => productoDeFila.get(li) });
+  Object.assign(Carta, { pesos, precio, ponerPrecio, ponerFoto, dia, producto: (li) => productoDeFila.get(li) });
 })();

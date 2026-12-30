@@ -4,6 +4,7 @@ import { In, Repository } from 'typeorm';
 import { Producto } from './producto.entity';
 import { Categoria } from '../categorias/categoria.entity';
 import { aSlug } from '../common/slug';
+import { CloudinaryService } from '../fotos/cloudinary.service';
 import { UsuarioActual } from '../common/tenant/usuario-actual';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
@@ -19,6 +20,7 @@ export class ProductosService {
   constructor(
     @InjectRepository(Producto) private readonly repo: Repository<Producto>,
     @InjectRepository(Categoria) private readonly categorias: Repository<Categoria>,
+    private readonly nube: CloudinaryService,
   ) {}
 
   /** Verifica que la categoría sea de ESTE negocio antes de tocar nada. */
@@ -100,7 +102,9 @@ export class ProductosService {
 
   async remove(u: UsuarioActual, id: string): Promise<void> {
     const p = await this.findOne(u, id);
+    const { fotoPublicId } = p;
     await this.repo.remove(p);
+    await this.nube.borrar([fotoPublicId]);
   }
 
   private tocaPrecio(dto: UpdateProductoDto): boolean {

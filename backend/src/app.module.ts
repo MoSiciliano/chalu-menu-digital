@@ -15,6 +15,7 @@ import { ProductosModule } from './productos/productos.module';
 import { CombosModule } from './combos/combos.module';
 import { DisponibilidadModule } from './disponibilidad/disponibilidad.module';
 import { MenuModule } from './menu/menu.module';
+import { FotosModule } from './fotos/fotos.module';
 import { TareasModule } from './tareas/tareas.module';
 
 @Module({
@@ -36,6 +37,7 @@ import { TareasModule } from './tareas/tareas.module';
     SucursalesModule,
     CategoriasModule,
     ProductosModule,
+    FotosModule,
     CombosModule,
     DisponibilidadModule,
     MenuModule,

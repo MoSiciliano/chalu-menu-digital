@@ -16,7 +16,7 @@ Actualizado el 2026-12-30. Leer junto con `docs/README.md` y
 | Reconstrucción del menú v35.2 con CSS en capas | **hecho** |
 | Dashboard actualizado al modelo nuevo | **hecho** — ver `dashboard/README.md` |
 | Menú público conectado a la API | **hecho** |
-| Carga de fotos | **pendiente** — falta decidir dónde se alojan |
+| Carga de fotos | **hecho** — faltan las claves de Cloudinary, ver `docs/fotos.md` |
 | Migraciones (reemplazar `synchronize`) | **pendiente**, antes de producción |
 
 ## Cómo levantarlo
@@ -83,10 +83,10 @@ marcador. Lo que sale ciertos días dice "vuelve el jueves".
 ### 5. Dashboard — HECHO (30/12)
 Rehecho sobre el modelo nuevo: disponibilidad (la pantalla de la tablet),
 productos, aumento masivo con simulación obligatoria, combos, categorías,
-locales y accesos. Falta la carga de fotos, que depende del paso 6.
+locales y accesos.
 
-### 6. Carga de fotos — falta decidir
-Propuesta de alojamiento en `docs/fotos.md`.
+### 6. Carga de fotos — HECHO (30/12), sin fotos cargadas
+Cloudinary, plan gratis. Cómo activarlo, en `docs/fotos.md`.
 
 ### 7. El arco de tazas de café — HECHO (30/12)
 Cada taza va por la clave del producto y no por su posición: anda con

@@ -106,6 +106,7 @@
      },
      "foto": {
       "url": "assets/cappuccino.webp",
+      "srcset": null,
       "alt": "Cappuccino de Chálu en taza roja",
       "posicion": null,
       "ilustrativa": true
@@ -934,6 +935,7 @@
      },
      "foto": {
       "url": "assets/editorial/tortas-capas-cacao.webp",
+      "srcset": null,
       "alt": "Porción de torta con capas oscuras y relleno cremoso",
       "posicion": "50% 77%",
       "ilustrativa": true
@@ -958,6 +960,7 @@
      },
      "foto": {
       "url": "assets/matilda.webp",
+      "srcset": null,
       "alt": "Matilda, porción de chocolate en capas sobre un plato azul",
       "posicion": "53% 76%",
       "ilustrativa": false
@@ -982,6 +985,7 @@
      },
      "foto": {
       "url": "assets/editorial/tortas-frutos-rojos.webp",
+      "srcset": null,
       "alt": "Porción de cheesecake con cubierta de frutos rojos",
       "posicion": "48% 53%",
       "ilustrativa": true
@@ -1006,6 +1010,7 @@
      },
      "foto": {
       "url": "assets/torta-frutos.webp",
+      "srcset": null,
       "alt": "Porción de cheesecake con frutos rojos en un plato",
       "posicion": "55% 59%",
       "ilustrativa": true
@@ -1030,6 +1035,7 @@
      },
      "foto": {
       "url": "assets/editorial/tortas-capas-cacao.webp",
+      "srcset": null,
       "alt": "Porción de torta con capas oscuras y relleno cremoso",
       "posicion": "50% 77%",
       "ilustrativa": true
@@ -1054,6 +1060,7 @@
      },
      "foto": {
       "url": "assets/editorial/tortas-frutos-rojos.webp",
+      "srcset": null,
       "alt": "Porción de cheesecake con cubierta de frutos rojos",
       "posicion": "54% 53%",
       "ilustrativa": true
@@ -1087,6 +1094,7 @@
      },
      "foto": {
       "url": "assets/medialunas.webp",
+      "srcset": null,
       "alt": "Vitrina de croissants dorados de Chálu",
       "posicion": "center",
       "ilustrativa": true
@@ -1111,6 +1119,7 @@
      },
      "foto": {
       "url": "assets/medialunas.webp",
+      "srcset": null,
       "alt": "Vitrina de croissants dorados de Chálu",
       "posicion": "center",
       "ilustrativa": true
@@ -1135,6 +1144,7 @@
      },
      "foto": {
       "url": "assets/v5/laminado_01_trenza_pastelera_y_ddl_ref.webp",
+      "srcset": null,
       "alt": "Trenza con crema pastelera y dulce de leche",
       "posicion": "center 57%",
       "ilustrativa": true
@@ -1159,6 +1169,7 @@
      },
      "foto": {
       "url": "assets/v5/laminado_06_croissants_colores.webp",
+      "srcset": null,
       "alt": "Croissants de colores en una bandeja",
       "posicion": "center 47%",
       "ilustrativa": true
@@ -1183,6 +1194,7 @@
      },
      "foto": {
       "url": "assets/v5/laminado_02_roll_pistacho.webp",
+      "srcset": null,
       "alt": "Rolls de pistacho de Chálu sobre una tabla de madera",
       "posicion": "center 45%",
       "ilustrativa": false
@@ -1207,6 +1219,7 @@
      },
      "foto": {
       "url": "assets/v5/laminado_06_croissants_colores.webp",
+      "srcset": null,
       "alt": "Croissants de colores en una bandeja",
       "posicion": "center 47%",
       "ilustrativa": true
@@ -1231,6 +1244,7 @@
      },
      "foto": {
       "url": "assets/v5/laminado_01_trenza_pastelera_y_ddl_ref.webp",
+      "srcset": null,
       "alt": "Trenza con crema pastelera y dulce de leche",
       "posicion": "center 57%",
       "ilustrativa": true
@@ -1255,6 +1269,7 @@
      },
      "foto": {
       "url": "assets/v5/laminado_01_trenza_pastelera_y_ddl_ref.webp",
+      "srcset": null,
       "alt": "Trenza con crema pastelera y dulce de leche",
       "posicion": "center 57%",
       "ilustrativa": true
@@ -1279,6 +1294,7 @@
      },
      "foto": {
       "url": "assets/medialunas.webp",
+      "srcset": null,
       "alt": "Vitrina de croissants dorados de Chálu",
       "posicion": "center",
       "ilustrativa": true
@@ -1312,6 +1328,7 @@
      },
      "foto": {
       "url": "assets/editorial/tostado-mesa.webp",
+      "srcset": null,
       "alt": "Sándwich tostado servido en un plato",
       "posicion": "center 69%",
       "ilustrativa": true
@@ -1336,6 +1353,7 @@
      },
      "foto": {
       "url": "assets/editorial/dulce-frutos-mesa.webp",
+      "srcset": null,
       "alt": "Plato dulce con frutos rojos y helado",
       "posicion": "center 53%",
       "ilustrativa": true
@@ -1369,6 +1387,7 @@
      },
      "foto": {
       "url": "assets/editorial/dulce-frutos-mesa.webp",
+      "srcset": null,
       "alt": "Plato dulce con frutos rojos y helado",
       "posicion": "center 53%",
       "ilustrativa": true
@@ -1393,6 +1412,7 @@
      },
      "foto": {
       "url": "assets/editorial/dulce-frutos-mesa.webp",
+      "srcset": null,
       "alt": "Plato dulce con frutos rojos y helado",
       "posicion": "center 53%",
       "ilustrativa": true
@@ -1426,6 +1446,7 @@
      },
      "foto": {
       "url": "assets/editorial/tostado-mesa.webp",
+      "srcset": null,
       "alt": "Sándwich tostado servido en un plato",
       "posicion": "center 69%",
       "ilustrativa": true
@@ -1450,6 +1471,7 @@
      },
      "foto": {
       "url": "assets/editorial/mostrador-fosforitos.webp",
+      "srcset": null,
       "alt": "Fosforitos hojaldrados con jamón y queso",
       "posicion": "center 82%",
       "ilustrativa": true
@@ -1474,6 +1496,7 @@
      },
      "foto": {
       "url": "assets/editorial/mostrador-fosforitos.webp",
+      "srcset": null,
       "alt": "Fosforitos hojaldrados con jamón y queso",
       "posicion": "center 82%",
       "ilustrativa": false
@@ -1498,6 +1521,7 @@
      },
      "foto": {
       "url": "assets/editorial/tostado-mesa.webp",
+      "srcset": null,
       "alt": "Sándwich tostado servido en un plato",
       "posicion": "center 69%",
       "ilustrativa": true
@@ -1522,6 +1546,7 @@
      },
      "foto": {
       "url": "assets/v5/laminado_03_croissant_jyq.webp",
+      "srcset": null,
       "alt": "Croissant de jamón y queso de Chálu en un plato",
       "posicion": "center 84%",
       "ilustrativa": false
@@ -1604,6 +1629,7 @@
      },
      "foto": {
       "url": "assets/editorial/sandwich-caprese.webp",
+      "srcset": null,
       "alt": "Detalle de un sándwich con tomates y pesto",
       "posicion": "center 55%",
       "ilustrativa": true
@@ -1628,6 +1654,7 @@
      },
      "foto": {
       "url": "assets/editorial/sandwich-caprese.webp",
+      "srcset": null,
       "alt": "Detalle de un sándwich con tomates y pesto",
       "posicion": "center 55%",
       "ilustrativa": true
@@ -1652,6 +1679,7 @@
      },
      "foto": {
       "url": "assets/editorial/mesa-almuerzos.webp",
+      "srcset": null,
       "alt": "Plato de Chálu con hojas verdes y huevo",
       "posicion": "center 46%",
       "ilustrativa": true
@@ -1676,6 +1704,7 @@
      },
      "foto": {
       "url": "assets/editorial/mesa-almuerzos.webp",
+      "srcset": null,
       "alt": "Plato de Chálu con hojas verdes y huevo",
       "posicion": "center 46%",
       "ilustrativa": true
@@ -1700,6 +1729,7 @@
      },
      "foto": {
       "url": "assets/editorial/tostado-mesa.webp",
+      "srcset": null,
       "alt": "Sándwich tostado servido en un plato",
       "posicion": "center 69%",
       "ilustrativa": true
@@ -1733,6 +1763,7 @@
      },
      "foto": {
       "url": "assets/editorial/tostado-mesa.webp",
+      "srcset": null,
       "alt": "Sándwich tostado servido en un plato",
       "posicion": "center 69%",
       "ilustrativa": true
@@ -1757,6 +1788,7 @@
      },
      "foto": {
       "url": "assets/editorial/medialuna-prensada.webp",
+      "srcset": null,
       "alt": "Medialuna prensada de Chálu",
       "posicion": "center 38%",
       "ilustrativa": true
@@ -1781,6 +1813,7 @@
      },
      "foto": {
       "url": "assets/editorial/tostado-mesa.webp",
+      "srcset": null,
       "alt": "Sándwich tostado servido en un plato",
       "posicion": "center 69%",
       "ilustrativa": true
@@ -1814,6 +1847,7 @@
      },
      "foto": {
       "url": "assets/editorial/tostado-mesa.webp",
+      "srcset": null,
       "alt": "Sándwich tostado servido en un plato",
       "posicion": "center 69%",
       "ilustrativa": true
@@ -1838,6 +1872,7 @@
      },
      "foto": {
       "url": "assets/v5/salado_03_tostado_jyq_con_exprimido.webp",
+      "srcset": null,
       "alt": "Tostado servido con exprimido",
       "posicion": "center 75%",
       "ilustrativa": true
@@ -1862,6 +1897,7 @@
      },
      "foto": {
       "url": "assets/editorial/sandwich-caprese.webp",
+      "srcset": null,
       "alt": "Detalle de un sándwich con tomates y pesto",
       "posicion": "center 55%",
       "ilustrativa": true
@@ -1886,6 +1922,7 @@
      },
      "foto": {
       "url": "assets/editorial/sandwich-caprese.webp",
+      "srcset": null,
       "alt": "Detalle de un sándwich con tomates y pesto",
       "posicion": "center 55%",
       "ilustrativa": true
@@ -1919,6 +1956,7 @@
      },
      "foto": {
       "url": "assets/editorial/toston-palta.webp",
+      "srcset": null,
       "alt": "Tostón de Chálu con palta",
       "posicion": "center 60%",
       "ilustrativa": true
@@ -1943,6 +1981,7 @@
      },
      "foto": {
       "url": "assets/editorial/toston-palta.webp",
+      "srcset": null,
       "alt": "Tostón de Chálu con palta",
       "posicion": "center 60%",
       "ilustrativa": true
@@ -1967,6 +2006,7 @@
      },
      "foto": {
       "url": "assets/editorial/mesa-almuerzos.webp",
+      "srcset": null,
       "alt": "Plato de Chálu con hojas verdes y huevo",
       "posicion": "center 46%",
       "ilustrativa": true

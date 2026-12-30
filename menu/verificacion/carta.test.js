@@ -13,10 +13,12 @@ const { prepararEntorno } = require(path.join(BACKEND, 'test/apoyo/entorno'));
 
 const RAIZ = path.join(__dirname, '..');
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp' };
-let e, a, b, servidor, sitio, navegador;
+const { cloudinaryFalso, PNG } = require(path.join(BACKEND, 'test/apoyo/cloudinary-falso'));
+let nube, e, a, b, servidor, sitio, navegador;
 
 before(async () => {
-  e = await prepararEntorno(); ({ a, b } = e);
+  nube = await cloudinaryFalso();
+  e = await prepararEntorno(nube.env); ({ a, b } = e);
   // El primero lleva la carta de Chálu; el segundo queda con lo suyo.
   await e.db.query('delete from categorias where "negocioId"=$1', [a.id]);
   await e.db.query('delete from combo where "negocioId"=$1', [a.id]);
@@ -37,7 +39,7 @@ before(async () => {
   sitio = `http://127.0.0.1:${servidor.address().port}`;
   navegador = await chromium.launch();
 });
-after(async () => { await navegador?.close(); servidor?.close(); await e?.cerrar(); });
+after(async () => { await navegador?.close(); servidor?.close(); await e?.cerrar(); nube?.cerrar(); });
 
 async function abrir(ruta = '/index.html', antes) {
   const contexto = await navegador.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
@@ -138,6 +140,30 @@ test('un combo nuevo aparece con su horario y su precio', async () => {
   await cambiar('POST', '/combos', { nombre: 'Merienda', slug: 'merienda', precio: 12000, desdeHora: '16:00', hastaHora: '19:30', diasDisponibles: ['sabado'], items: [{ textoLibre: 'medialunas', cantidad: 2 }] });
   const p = await abrir(); await lista(p);
   assert.equal(await p.locator('#combo-merienda').textContent(), 'MeriendaSábado · 16 a 19:30 hs.$12.0002 medialunas');
+});
+test('una foto subida reemplaza a la ilustrativa, baja una sola medida y recién cuando hace falta', async () => {
+  for (const id of [await idDe('croissant', 'laminados'), await idDe('banoffee', 'tortas')]) {
+    const datos = new FormData(); datos.append('foto', new Blob([PNG]), 'x.png');
+    assert.equal((await fetch(`${e.api.base}/productos/${id}/foto`, { method: 'POST', body: datos, headers: { Authorization: `Bearer ${a.usuarios.duena.token}` } })).status, 201);
+  }
+  const pedidas = [];
+  const p = await abrir('/index.html', (x) => x.route('https://res.cloudinary.com/**', (r) => { pedidas.push(r.request().url()); return r.fulfill({ contentType: 'image/png', body: PNG }); }));
+  await lista(p);
+  await p.waitForTimeout(300);
+  assert.deepEqual(pedidas, [], 'nada se baja en la primera pantalla');
+  const img = p.locator('#laminados-foto-croissant img');
+  await img.scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => ((i) => i.complete && i.currentSrc.includes('cloudinary'))(document.querySelector('#laminados-foto-croissant img')));
+  const suya = (await img.getAttribute('src')).split('/v1/')[1];
+  const bajadas = pedidas.filter((u) => u.endsWith(suya));
+  assert.equal(bajadas.length, 1);
+  assert.match(bajadas[0], /f_auto,q_auto,w_400/); // 342 px a densidad 1
+  assert.equal(await p.locator('#laminados-foto-croissant figcaption').isVisible(), false);
+  // La primera del carrusel es una real: Matilda y Banoffee pasan adelante.
+  assert.match(await p.locator('.tortas-track img').nth(1).getAttribute('src'), /res\.cloudinary\.com/);
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+  for (const [clave, slug] of [['croissant', 'laminados'], ['banoffee', 'tortas']]) await cambiar('DELETE', `/productos/${await idDe(clave, slug)}/foto`);
 });
 test('seguridad: HTML en un nombre, una descripción o un combo se ve como texto', async () => {
   const veneno = '<img src=x onerror="window.hackeado=1">';

@@ -47,6 +47,12 @@ export interface Categoria {
   productos?: Producto[];
 }
 
+export interface Foto {
+  url: string;
+  /** Vino con el diseño y no es de este producto. */
+  ilustrativa: boolean;
+}
+
 /** Los importes viajan como string decimal: "7600.00". */
 export interface Producto {
   id: string;
@@ -65,6 +71,7 @@ export interface Producto {
   notaDisponibilidad: string | null;
   activo: boolean;
   categoriaId: string;
+  foto: Foto | null;
 }
 
 export interface ComboItem {

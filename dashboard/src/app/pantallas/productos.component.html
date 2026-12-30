@@ -74,6 +74,24 @@
     <label class="campo">Descripción <textarea name="descripcion" maxlength="1000" rows="2" [(ngModel)]="borrador.descripcion"></textarea></label>
 
     <fieldset>
+      <legend>Foto</legend>
+      @if (p) {
+        <div class="foto">
+          @if (tieneFotoSubida(p)) { <img [src]="p.foto.url" [alt]="'Foto de ' + p.nombre" /> }
+          <label class="boton" [class.ocupado]="subiendo()">
+            {{ subiendo() ? 'Subiendo…' : tieneFotoSubida(p) ? 'Cambiar foto' : 'Subir foto' }}
+            <input class="oculto-visual" type="file" accept="image/jpeg,image/png,image/webp" [disabled]="subiendo()" #campo (change)="subirFoto(p, campo)" />
+          </label>
+          @if (tieneFotoSubida(p)) { <button type="button" class="boton peligro" [disabled]="subiendo()" (click)="quitarFoto(p)">Quitar foto</button> }
+        </div>
+        @if (p.foto?.ilustrativa) { <p class="nota">Hoy la carta muestra una foto ilustrativa. La que subas la reemplaza.</p> }
+        @if (errorFoto()) { <p class="error" role="alert">{{ errorFoto() }}</p> }
+      } @else {
+        <p class="nota">Guardá el producto primero y después sumale la foto desde "Editar".</p>
+      }
+    </fieldset>
+
+    <fieldset>
       <legend>Cómo se cobra</legend>
       <div class="opciones">
         <label class="tilde"><input type="radio" name="porTamano" [value]="false" [(ngModel)]="borrador.porTamano" />Un precio</label>

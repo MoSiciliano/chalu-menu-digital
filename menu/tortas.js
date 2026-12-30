@@ -17,10 +17,7 @@ Carta.paso('tortas', () => {
   const slides = shown.map(({ foto }) => {
     const slide = document.createElement('li');
     const image = document.createElement('img');
-    image.loading = 'lazy';
-    image.alt = foto.alt;
-    image.style.objectPosition = foto.posicion ?? 'center';
-    image.src = foto.url;
+    Carta.ponerFoto(image, foto, '90vw');
     slide.append(image);
     track.append(slide);
     return slide;

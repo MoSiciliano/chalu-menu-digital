@@ -24,10 +24,10 @@ romperlo**, aunque sea por curiosidad.
    `minimatch` adentro de TypeORM y del CLI de Nest; buscan archivos por
    nombre y acá no les llega nada de afuera. Se van con TypeORM 1.x, junto con
    las migraciones. Panel: 0, tras pasar de Angular 18 (sin parches) a 22.
-2. **Carga de fotos** (cuando se construya): validar tipo real de
-   archivo y no la extensión, tamaño máximo, nombre saneado contra
-   path traversal, y nunca servir lo subido desde el mismo origen que
-   el panel.
+2. **Carga de fotos: hecha y atacada** (`backend/test/fotos.test.js`): otro
+   negocio, la tablet, archivos disfrazados, HTML y SVG, peso, carpeta
+   elegida desde afuera, claves filtradas. Falta activar *Strict
+   transformations* en Cloudinary (`docs/fotos.md`).
 3. **Rotar las claves del seed** antes de entregar. Las de desarrollo
    están en texto plano en el comando.
 4. **Postgres**: usuario con permisos mínimos (no `postgres`), no

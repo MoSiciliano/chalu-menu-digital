@@ -7,6 +7,7 @@ import { Combo } from '../combos/combo.entity';
 import { DisponibilidadSucursal } from '../productos/disponibilidad-sucursal.entity';
 import { Producto } from '../productos/producto.entity';
 import { Sucursal } from '../sucursales/sucursal.entity';
+import { FotosService } from '../fotos/fotos.service';
 import { aSlug } from '../common/slug';
 import { DIAS_SEMANA, DiaSemana } from '../common/dias-semana';
 import {
@@ -28,6 +29,7 @@ export class MenuService {
     @InjectRepository(Combo) private readonly combos: Repository<Combo>,
     @InjectRepository(Sucursal) private readonly sucursales: Repository<Sucursal>,
     @InjectRepository(DisponibilidadSucursal) private readonly disponibilidad: Repository<DisponibilidadSucursal>,
+    private readonly fotos: FotosService,
   ) {}
 
   async getMenu(slugNegocio: string, slugSucursal?: string): Promise<MenuPublico> {
@@ -104,9 +106,7 @@ export class MenuService {
         sinEtiquetar: p.preciosSinEtiquetar?.length ? p.preciosSinEtiquetar.map((v) => Math.round(Number(v) * 100)) : null,
         pendiente: p.precioPendiente || this.sinNingunPrecio(p),
       },
-      foto: p.fotoUrl
-        ? { url: p.fotoUrl, alt: p.fotoAlt ?? p.nombre, posicion: p.fotoPosicion ?? null, ilustrativa: !p.tieneFotoReal }
-        : null,
+      foto: this.fotos.publica(p),
       disponible: motivo === null,
       motivoNoDisponible: motivo,
       vuelve: motivo === 'otro_dia' ? this.proximoDia(p.diasDisponibles ?? [], hoy) : null,

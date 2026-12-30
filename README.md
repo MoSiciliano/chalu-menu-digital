@@ -63,14 +63,11 @@ en `menu/index.html` antes de cargar `script.js`.
 ## Qué falta (a propósito, es un esqueleto)
 
 - **Fotos reales**: todo producto sin foto muestra un placeholder de marca
-  (nunca un ícono roto). En el dashboard, el campo "Foto URL" + el tilde
-  "¿Foto?" activan la foto real cuando la tengas.
+  (nunca un ícono roto). Se suben desde el panel: Productos → Editar → Foto.
 - **Precios pendientes** (Sin café, Té, la mayoría de los cafés S/M/L, la
   mayoría de "De temporada", Tortas): ver `docs/contexto-chalu.md` §9.
   Están marcados como "Precio pendiente" a propósito, no inventados.
-- **Subida de imágenes** desde el dashboard (hoy es un campo de URL —
-  falta decidir dónde se alojan las fotos: S3, Cloudinary, o el mismo
-  backend sirviendo estáticos).
+- **Claves de Cloudinary** para poder subir fotos: ver `docs/fotos.md`.
 - **Estilo/coreografía visual completa** (la del Site de ChatGPT): este
   esqueleto lleva el brand kit pero no el movimiento por scroll completo
   a propósito, para no trabar el avance de fondo. Ver sección de diseño

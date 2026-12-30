@@ -16,8 +16,8 @@ export class Api {
   cambiar<T>(ruta: string, datos: object = {}): Promise<T> {
     return firstValueFrom(this.http.patch<T>(environment.apiBase + ruta, datos));
   }
-  borrar(ruta: string): Promise<void> {
-    return firstValueFrom(this.http.delete<void>(environment.apiBase + ruta));
+  borrar<T = void>(ruta: string): Promise<T> {
+    return firstValueFrom(this.http.delete<T>(environment.apiBase + ruta));
   }
 }
 
@@ -26,6 +26,9 @@ export function explicar(error: unknown): string {
   if (!(error instanceof HttpErrorResponse)) return 'Algo falló. Probá de nuevo.';
   if (error.status === 0) return 'No hay conexión. Revisá internet y probá de nuevo.';
   if (error.status === 429) return 'Demasiados intentos. Esperá un minuto.';
+  if (error.status === 413) return 'La foto pesa demasiado. Probá con otra.';
+  // Estos dos los escribe nuestra API para que se lean.
+  if ((error.status === 502 || error.status === 503) && typeof error.error?.message === 'string') return error.error.message;
   if (error.status >= 500) return 'El sistema tuvo un problema. Probá de nuevo en un rato.';
   const mensaje: unknown = error.error?.message;
   return Array.isArray(mensaje) ? mensaje.join('. ') : typeof mensaje === 'string' ? mensaje : 'No se pudo hacer.';

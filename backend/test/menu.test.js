@@ -39,9 +39,9 @@ test('la clave no se puede mandar desde afuera', async () => {
   assert.equal((await e.pedir('POST', '/productos', { token: T, body: { nombre: 'X', categoriaId: b.categoria, clave: 'x' } })).status, 400);
 });
 test('la foto viaja con su recorte y avisa si es ilustrativa', async () => {
-  const id = await crear({ nombre: 'Con foto', fotoUrl: 'assets/x.webp' });
-  await e.db.query(`update productos set "fotoPosicion"='center 47%', "fotoAlt"='Una foto' where id=$1`, [id]);
-  assert.deepEqual(producto(await carta(b), id).foto, { url: 'assets/x.webp', alt: 'Una foto', posicion: 'center 47%', ilustrativa: true });
+  const id = await crear({ nombre: 'Con foto' });
+  await e.db.query(`update productos set "fotoUrl"='assets/x.webp', "fotoPosicion"='center 47%', "fotoAlt"='Una foto' where id=$1`, [id]);
+  assert.deepEqual(producto(await carta(b), id).foto, { url: 'assets/x.webp', srcset: null, alt: 'Una foto', posicion: 'center 47%', ilustrativa: true });
 });
 test('dos precios sin tamaño confirmado viajan tal cual, no como pendiente', async () => {
   const id = await crear({ nombre: 'Espresso' });

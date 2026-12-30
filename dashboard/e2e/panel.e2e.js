@@ -15,9 +15,12 @@ const DIST = path.join(__dirname, '../dist/dashboard/browser');
 const CAPTURAS = process.env.CAPTURAS;
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
 
-let e, a, servidor, base, navegador;
+const { cloudinaryFalso } = require('../../backend/test/apoyo/cloudinary-falso');
+
+let nube, e, a, servidor, base, navegador;
 before(async () => {
-  e = await prepararEntorno();
+  nube = await cloudinaryFalso();
+  e = await prepararEntorno(nube.env);
   a = e.a;
   servidor = http.createServer((q, r) => {
     let archivo = path.join(DIST, path.normalize(new URL(q.url, 'http://x').pathname));
@@ -29,7 +32,7 @@ before(async () => {
   base = `http://127.0.0.1:${servidor.address().port}`;
   navegador = await chromium.launch();
 });
-after(async () => { await navegador?.close(); servidor?.close(); await e?.cerrar(); });
+after(async () => { await navegador?.close(); servidor?.close(); await e?.cerrar(); nube?.cerrar(); });
 
 /** Página nueva con sesión propia. La API de desarrollo se redirige a la de prueba. */
 async function pagina(rol, viewport = { width: 1280, height: 860 }) {
@@ -257,6 +260,43 @@ test('en el celular nada se sale de ancho', async () => {
     assert.ok(ancho <= 390, `${seccion} mide ${ancho}`);
     await foto(p, `cel-${seccion}`);
   }
+  assert.deepEqual(p.errores, []);
+});
+
+test('fotos: se achica en el celu, se ve al toque, se cambia y se quita', async () => {
+  const p = await pagina('encargada', { width: 390, height: 844 });
+  await p.route('https://res.cloudinary.com/**', (r) => r.fulfill({ contentType: 'image/jpeg', body: nube.fotos.get(new URL(r.request().url()).pathname.split('/v1/')[1]) }));
+  await ir(p, 'Productos');
+  await p.getByRole('button', { name: 'Editar Otro primero' }).click();
+  // Una foto grande, como la de un celu, hecha en el momento.
+  const grande = Buffer.from(await p.evaluate(async () => {
+    const c = document.createElement('canvas'); c.width = 4000; c.height = 3000;
+    const x = c.getContext('2d'); x.fillStyle = '#a33'; x.fillRect(0, 0, 4000, 3000);
+    const b = await new Promise((ok) => c.toBlob(ok, 'image/png'));
+    return [...new Uint8Array(await b.arrayBuffer())];
+  }));
+  await p.getByLabel('Subir foto').setInputFiles({ name: 'IMG_1.png', mimeType: 'image/png', buffer: grande });
+  await p.getByText('Foto guardada').waitFor();
+  const img = p.getByRole('img', { name: 'Foto de Otro primero' });
+  await img.evaluate((i) => i.decode());
+  assert.deepEqual(await img.evaluate((i) => [i.naturalWidth, i.naturalHeight]), [1600, 1200]);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390, 'nada se sale del celu');
+  await foto(p, '09-foto');
+  const { fotoPublicId } = await fila('select "fotoPublicId" from productos where id=$1', [a.producto2]);
+  assert.deepEqual([...nube.fotos.keys()], [fotoPublicId]);
+
+  await p.getByLabel('Cambiar foto').setInputFiles({ name: 'x.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('no soy una foto') });
+  await p.getByText('No pudimos leer esa foto').waitFor();
+  nube.roto = true;
+  await p.getByLabel('Cambiar foto').setInputFiles({ name: 'IMG_2.png', mimeType: 'image/png', buffer: grande });
+  await p.getByText('Cloudinary no respondió bien').waitFor();
+  nube.roto = false;
+
+  p.once('dialog', (d) => d.accept());
+  await p.getByRole('button', { name: 'Quitar foto' }).click();
+  await p.getByText('Foto quitada').waitFor();
+  await p.getByLabel('Subir foto').waitFor();
+  assert.equal(nube.fotos.size, 0);
   assert.deepEqual(p.errores, []);
 });
 

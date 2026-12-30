@@ -1,27 +1,41 @@
-# Dónde alojar las fotos — propuesta, sin decidir (30/12)
+# Fotos — Cloudinary, plan gratis (decidido el 30/12)
 
-**Recomendación: Cloudflare R2 con dominio propio, y las medidas generadas al
-subir la foto.** Nada de esto está construido.
+Está todo construido y sin ninguna foto cargada. Faltan solo las claves.
 
-| | Gratis | Problema |
-|---|---|---|
-| **Cloudflare R2** | 10 GB, 10 millones de lecturas/mes, sin cobro por transferencia | hay que cargar un medio de pago y tener el dominio en Cloudflare |
-| Cloudinary | 25 créditos/mes, compartidos entre espacio, tráfico y conversiones | el tráfico gasta el cupo: un mes bueno puede cortar las fotos. Lo pago arranca cerca de USD 100/mes |
-| Supabase Storage | 1 GB y 5 GB de tráfico/mes | un proyecto gratis se pausa tras una semana sin uso |
-| Junto al menú (como hoy) | sí | cada foto nueva exige publicar el sitio: Lucía no puede subirlas |
+## Activarlo
 
-Precios tomados de sitios de terceros, no de las páginas oficiales:
-confirmarlos antes de contratar.
+1. Crear la cuenta en cloudinary.com.
+2. Copiar de *Settings → API Keys* las tres `CLOUDINARY_*` de
+   `backend/.env.example` al `backend/.env` (y, al publicar, a las variables del
+   alojamiento). **No van por chat, ni al repo, ni al panel.**
+3. `cd backend && npm run probar-fotos`: sube un punto, lo pide y lo borra.
+4. En *Settings → Security*, activar **Strict transformations**. La carta usa
+   direcciones firmadas y sigue andando; un extraño ya no puede gastar el cupo
+   pidiendo otras medidas. Repetir el paso 3.
 
-## Por qué es lo más rápido
+## Cómo funciona
 
-1. Al subir, el backend la convierte **una sola vez** a WebP en dos anchos
-   (480 y 960 px). El celu baja unos 30–60 KB (estimado) y nadie espera una conversión.
-2. El nombre sale del contenido (`a1b2c3-480.webp`): se guarda para siempre en
-   el celu y en la red de Cloudflare. Una foto cambiada tiene nombre nuevo.
-3. La carta ya pide cada foto recién cuando hace falta.
+- **Subir:** Productos → Editar → Foto. El panel la achica a 1600 px y le saca
+  los datos ocultos (la ubicación, por ejemplo). El backend controla permiso,
+  peso (8 MB) y que sea de verdad JPG, PNG o WebP; firma y la manda a Cloudinary.
+- **Quién:** dueña y encargada, solo en productos de su negocio. La tablet, no.
+- **Dónde:** una carpeta por negocio, `<slug>/<id al azar>`. La base guarda solo
+  esa referencia (`productos.fotoPublicId`).
+- **Ver:** `f_auto`, `q_auto` y tres anchos (400, 700 y 1000). El celu baja uno
+  solo, y recién cuando la foto está por verse.
+- **Borrar o cambiar** la foto, el producto o la categoría la borra también de
+  Cloudinary. Al quitarla vuelve la ilustrativa, si había.
 
-Cuenta: 85 productos × 2 medidas × 60 KB ≈ 10 MB por cliente. El límite
-gratis alcanza para cientos de cartas.
+## Dónde se ven en la carta de Chálu
 
-Seguridad de la carga: ver el punto "Carga de fotos" en `seguridad.md`.
+El diseño aprobado muestra foto por producto en Tortas, Laminados, Dulce de
+cocina, De mostrador, Almuerzos y De cocina. En bebidas, cookies, pan y
+desayunos se guarda, pero la carta no tiene dónde ponerla.
+
+## Cupo
+
+25 créditos por mes, compartidos: 1 crédito = 1 GB de tráfico, 1 GB guardado o
+1.000 conversiones (según sitios de terceros; confirmarlo en la cuenta).
+Estimado: 85 fotos × 3 anchos × 2 o 3 formatos son menos de un crédito, una
+sola vez. El tráfico es lo que hay que mirar: a unos 50 KB por foto, 1 GB son
+unas 20.000 fotos vistas. El cupo es **uno solo para todos los negocios**.

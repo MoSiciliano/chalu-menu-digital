@@ -2,9 +2,10 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Api, explicar } from '../core/api';
+import { achicarFoto } from '../core/achicar-foto';
 import { Avisos } from '../core/avisos';
 import { escribirImporte, leerImporte, pesos } from '../core/importes';
-import { Categoria, DIAS, Producto, ReglaDisponibilidad } from '../core/models';
+import { Categoria, DIAS, Foto, Producto, ReglaDisponibilidad } from '../core/models';
 
 const CAMPOS_PRECIO = ['precio', 'precioS', 'precioM', 'precioL'] as const;
 type CampoPrecio = (typeof CAMPOS_PRECIO)[number];
@@ -28,6 +29,12 @@ interface Borrador {
   styles: `
     .filtros { display: grid; gap: 12px 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: end; }
     section { display: grid; gap: 8px; }
+    .foto { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+    .foto img { width: 112px; height: 84px; object-fit: cover; border-radius: 6px; background: var(--linea); }
+    .foto label { position: relative; overflow: hidden; }
+    .foto label input { inset: 0; width: 1px; min-width: 0; padding: 0; }
+    .foto label:focus-within { outline: 2px solid var(--wine); outline-offset: 2px; }
+    .foto label.ocupado { opacity: .55; pointer-events: none; }
     .precio { flex: none; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
     .precio .marca { font-weight: 600; }
     @media (max-width: 600px) {
@@ -52,6 +59,8 @@ export class ProductosComponent implements OnInit {
   /** null = nada abierto. 'nuevo' = alta. */
   readonly abierto = signal<string | null>(null);
   readonly guardando = signal(false);
+  readonly subiendo = signal(false);
+  readonly errorFoto = signal('');
   readonly errorFormulario = signal('');
   borrador!: Borrador;
 
@@ -87,6 +96,10 @@ export class ProductosComponent implements OnInit {
     return CAMPOS_PRECIO.some((c) => p[c] !== null) || !!p.preciosSinEtiquetar?.length;
   }
 
+  tieneFotoSubida(p: Producto): boolean {
+    return !!p.foto?.url.startsWith('https://');
+  }
+
   precioEnTexto(p: Producto): string {
     if (p.precio !== null) return pesos(p.precio);
     const tamanos = (['S', 'M', 'L'] as const).flatMap((t) => { const v = p[`precio${t}`]; return v === null ? [] : [`${t}\u00a0${pesos(v)}`]; });
@@ -94,6 +107,7 @@ export class ProductosComponent implements OnInit {
   }
 
   abrir(p?: Producto) {
+    this.errorFoto.set('');
     this.errorFormulario.set('');
     this.borrador = {
       nombre: p?.nombre ?? '',
@@ -155,6 +169,43 @@ export class ProductosComponent implements OnInit {
       this.errorFormulario.set(explicar(e));
     } finally {
       this.guardando.set(false);
+    }
+  }
+
+  /** Se guarda sola, sin tocar "Guardar". */
+  async subirFoto(p: Producto, campo: HTMLInputElement) {
+    const archivo = campo.files?.[0];
+    campo.value = ''; // para poder elegir la misma de nuevo
+    if (!archivo) return;
+    await this.cambiarFoto(p, 'Foto guardada', async () => {
+      const foto = await achicarFoto(archivo);
+      if (!foto) {
+        this.errorFoto.set('No pudimos leer esa foto. Probá con una JPG o PNG.');
+        return null;
+      }
+      const datos = new FormData();
+      datos.append('foto', foto, 'foto.jpg');
+      return this.api.crear<{ foto: Foto | null }>(`/productos/${p.id}/foto`, datos);
+    });
+  }
+
+  async quitarFoto(p: Producto) {
+    if (!confirm(`¿Quitar la foto de "${p.nombre}"?`)) return;
+    await this.cambiarFoto(p, 'Foto quitada', () => this.api.borrar<{ foto: Foto | null }>(`/productos/${p.id}/foto`));
+  }
+
+  private async cambiarFoto(p: Producto, aviso: string, hacer: () => Promise<{ foto: Foto | null } | null>) {
+    this.subiendo.set(true);
+    this.errorFoto.set('');
+    try {
+      const r = await hacer();
+      if (!r) return;
+      this.productos.update((l) => l && l.map((x) => (x.id === p.id ? { ...x, foto: r.foto } : x)));
+      this.avisos.bien(aviso);
+    } catch (e) {
+      this.errorFoto.set(explicar(e));
+    } finally {
+      this.subiendo.set(false);
     }
   }
 

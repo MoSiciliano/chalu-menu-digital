@@ -87,10 +87,15 @@ export class Producto {
   notaDisponibilidad?: string;
 
   // --- Foto ---
+  // fotoUrl y las que siguen son las que vinieron con el diseño.
   // Con tieneFotoReal en false, la carta la muestra como ilustrativa.
   // Sin fotoUrl, el producto va sin foto.
   @Column({ nullable: true })
   fotoUrl?: string;
+
+  /** La foto subida desde el panel: su nombre en Cloudinary, "negocio/id". El archivo nunca está acá. */
+  @Column({ type: 'varchar', nullable: true })
+  fotoPublicId?: string | null;
 
   @Column({ type: 'text', nullable: true })
   fotoAlt?: string;

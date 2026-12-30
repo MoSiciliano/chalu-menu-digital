@@ -15,9 +15,6 @@ Carta.paso('explorador', () => {
     panel.id = section.id + '-foto-' + row.dataset.product;
     panel.className = 'product-inline-panel';
     panel.hidden = true;
-    image.alt = photo.alt;
-    image.decoding = 'async';
-    image.style.objectPosition = photo.posicion ?? 'center';
     note.textContent = 'Foto ilustrativa.';
     note.hidden = !photo.ilustrativa;
     image.addEventListener('error', () => {
@@ -45,7 +42,7 @@ Carta.paso('explorador', () => {
       setOpen(open) {
         panel.hidden = !open;
         button.setAttribute('aria-expanded', String(open));
-        if (open && !image.hasAttribute('src')) image.src = photo.url;
+        if (open && !image.hasAttribute('src')) Carta.ponerFoto(image, photo, '90vw');
       },
     };
   }

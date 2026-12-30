@@ -20,6 +20,9 @@ backend y el panel no se tocan.
 5. Si hay dibujos propios, engancharlos a la **clave** del producto, que no
    cambia nunca, y no al nombre, que se edita desde el panel.
 
+   Para las fotos, `Carta.ponerFoto(img, producto.foto)`, y
+   `https://res.cloudinary.com` en `img-src`.
+
 El QR de cada mesa abre la página con `?sucursal=<slug>`. El negocio **no** se
 puede cambiar desde la dirección, a propósito.
 

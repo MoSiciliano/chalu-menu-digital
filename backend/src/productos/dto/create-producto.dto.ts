@@ -6,9 +6,7 @@ import {
   IsInt,
   IsOptional,
   IsUUID,
-  Matches,
   Max,
-  MaxLength,
   Min,
 } from 'class-validator';
 import { Precio, Texto, TextoLibre } from '../../common/validacion/campos';
@@ -65,16 +63,6 @@ export class CreateProductoDto {
   @IsOptional()
   @TextoLibre(300)
   notaDisponibilidad?: string;
-
-  @IsOptional()
-  // https o un archivo del propio menú. Nada de javascript: ni data:
-  @MaxLength(500)
-  @Matches(/^(https:\/\/|assets\/)[^\s"'<>\\]+$/, { message: 'La foto tiene que ser un enlace https' })
-  fotoUrl?: string;
-
-  @IsOptional()
-  @IsBoolean()
-  tieneFotoReal?: boolean;
 
   @IsOptional()
   @IsBoolean()

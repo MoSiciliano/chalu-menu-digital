@@ -1,3 +1,4 @@
+import { FotoPublica } from '../fotos/fotos.service';
 import { DiaSemana } from '../common/dias-semana';
 
 /** Por qué algo no está hoy. El front lo usa para el texto del cartelito. */
@@ -22,7 +23,7 @@ export interface ProductoPublico {
   nombre: string;
   descripcion: string | null;
   precios: PreciosPublicos;
-  foto: { url: string; alt: string; posicion: string | null; ilustrativa: boolean } | null;
+  foto: FotoPublica | null;
   /**
    * REGLA DEL PRODUCTO: un producto no disponible NO se saca de la carta.
    * Viaja igual, con disponible=false, y el front lo marca. El cliente

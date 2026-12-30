@@ -4,6 +4,7 @@ import { RolesGuard } from '../common/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
 import { UsuarioDelRequest } from '../common/decorators/usuario-actual.decorator';
 import { UsuarioActual } from '../common/tenant/usuario-actual';
+import { FotosService } from '../fotos/fotos.service';
 import { ProductosService } from './productos.service';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
@@ -13,10 +14,14 @@ import { AumentoMasivoDto } from './dto/aumento-masivo.dto';
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('duena', 'encargada')
 export class ProductosController {
-  constructor(private readonly servicio: ProductosService) {}
+  constructor(
+    private readonly servicio: ProductosService,
+    private readonly fotos: FotosService,
+  ) {}
 
-  @Get() listar(@UsuarioDelRequest() u: UsuarioActual, @Query('categoriaId') categoriaId?: string) {
-    return this.servicio.findAll(u, categoriaId);
+  @Get() async listar(@UsuarioDelRequest() u: UsuarioActual, @Query('categoriaId') categoriaId?: string) {
+    const productos = await this.servicio.findAll(u, categoriaId);
+    return productos.map((p) => ({ ...p, foto: this.fotos.publica(p) }));
   }
 
   /** "Estos N precios no se tocan desde hace rato." */

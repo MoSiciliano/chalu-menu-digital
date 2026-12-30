@@ -40,7 +40,8 @@ async function arrancar(env) {
   const puerto = await puertoLibre();
   const proceso = spawn(process.execPath, ['dist/main'], {
     cwd: path.join(__dirname, '../..'),
-    env: { ...process.env, PORT: String(puerto), ...env },
+    // Nunca contra el Cloudinary de verdad, aunque el .env tenga las claves.
+    env: { ...process.env, CLOUDINARY_CLOUD_NAME: '', CLOUDINARY_API_KEY: '', CLOUDINARY_API_SECRET: '', PORT: String(puerto), ...env },
   });
   let salida = '';
   proceso.stdout.on('data', (d) => { salida += d; });
@@ -100,9 +101,9 @@ async function foto(db, n) {
   };
 }
 
-async function prepararEntorno() {
+async function prepararEntorno(env) {
   if (process.env.NODE_ENV === 'production') throw new Error('Estas pruebas no se corren contra producción.');
-  const api = await levantarApi();
+  const api = await levantarApi(env);
   const db = await conectar();
   const hash = await bcrypt.hash(CLAVE, 4);
   const a = await sembrarNegocio(db, 'primero', hash);
