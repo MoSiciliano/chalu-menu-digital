@@ -56,6 +56,7 @@ export class ProductosService {
   }
 
   async update(u: UsuarioActual, id: string, dto: UpdateProductoDto): Promise<Producto> {
+    if (dto.categoriaId === null) throw new BadRequestException('El producto tiene que estar en una categoría');
     const p = await this.findOne(u, id);
     if (dto.categoriaId && dto.categoriaId !== p.categoriaId) {
       // La relación cargada le gana al id suelto: hay que cambiar las dos.
@@ -171,7 +172,7 @@ export class ProductosService {
   }
 
   private redondear(valor: number, a: number): number {
-    if (!a) return Math.round(valor * 100) / 100;
-    return Math.round(valor / a) * a;
+    // Un precio barato bajado y redondeado "a $ 1000" daría $ 0: ahí no se redondea.
+    return (a && Math.round(valor / a) * a) || Math.round(valor * 100) / 100;
   }
 }

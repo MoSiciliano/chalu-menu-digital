@@ -6,6 +6,7 @@
  */
 import 'reflect-metadata';
 import * as bcrypt from 'bcrypt';
+import { esDesarrollo } from '../config/validar-entorno';
 import { fuenteDeDatos } from '../config/fuente-de-datos';
 import { Negocio } from '../negocios/negocio.entity';
 import { Sucursal } from '../sucursales/sucursal.entity';
@@ -13,6 +14,8 @@ import { Usuario } from '../usuarios/usuario.entity';
 
 async function main() {
   const ds = fuenteDeDatos();
+  const passwordDev = process.env.SEED_PASSWORD || (esDesarrollo() ? 'cambiar-esta-clave' : '');
+  if (passwordDev.length < 8) throw new Error('Falta SEED_PASSWORD (8 caracteres o más): fuera de desarrollo no hay clave por defecto.');
   await ds.initialize();
 
   const negocios = ds.getRepository(Negocio);
@@ -57,7 +60,6 @@ async function main() {
     { email: 'tablet.santelmo@chalu.local', rol: 'tablet' as const, nombre: 'Tablet San Telmo', sucursal: creadas[0] },
     { email: 'tablet.wilde@chalu.local', rol: 'tablet' as const, nombre: 'Tablet Wilde', sucursal: creadas[1] },
   ];
-  const passwordDev = process.env.SEED_PASSWORD ?? 'cambiar-esta-clave';
   for (const a of accesos) {
     if (await usuarios.findOne({ where: { email: a.email } })) continue;
     await usuarios.save(usuarios.create({

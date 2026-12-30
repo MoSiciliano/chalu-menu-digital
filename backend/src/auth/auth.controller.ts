@@ -1,15 +1,15 @@
-import { ThrottlerGuard } from '@nestjs/throttler';
-import { UseGuards } from '@nestjs/common';
 import { Body, Controller, Post } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { AuthService } from './auth.service';
 import { LoginDto } from './login.dto';
 
 @Controller('auth')
-@UseGuards(ThrottlerGuard)
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  /** 5 por minuto por IP. Por cuenta, ver IntentosService. */
   @Post('login')
+  @Throttle({ default: { ttl: 60_000, limit: 5 } })
   login(@Body() dto: LoginDto) {
     return this.authService.login(dto.email, dto.password);
   }

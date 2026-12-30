@@ -1,9 +1,10 @@
 import * as dotenv from 'dotenv';
 import { DataSource } from 'typeorm';
+import { esDesarrollo } from './validar-entorno';
 import { ENTIDADES } from './typeorm.config';
 
 /** Conexión para lo que corre fuera de Nest: las cargas iniciales. */
-export function fuenteDeDatos({ synchronize = process.env.NODE_ENV !== 'production' } = {}): DataSource {
+export function fuenteDeDatos(opciones: { synchronize?: boolean } = {}): DataSource {
   dotenv.config();
   return new DataSource({
     type: 'postgres',
@@ -13,6 +14,6 @@ export function fuenteDeDatos({ synchronize = process.env.NODE_ENV !== 'producti
     password: process.env.DB_PASSWORD ?? '',
     database: process.env.DB_NAME ?? 'chalu',
     entities: ENTIDADES,
-    synchronize,
+    synchronize: opciones.synchronize ?? esDesarrollo(),
   });
 }

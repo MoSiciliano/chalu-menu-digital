@@ -79,6 +79,7 @@ export class UsuariosService {
     const usuario = await this.repo.findOne({ where: { id, negocio: { id: u.negocioId } } });
     if (!usuario) throw new NotFoundException('Usuario no encontrado');
     usuario.passwordHash = await bcrypt.hash(password, 10);
+    usuario.sesionesDesde = new Date();
     await this.repo.save(usuario);
   }
 

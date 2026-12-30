@@ -1,44 +1,50 @@
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { HttpAdapterHost, NestFactory } from '@nestjs/core';
+import type { CorsOptions } from '@nestjs/common/interfaces/external/cors-options.interface';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import type { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
 import 'reflect-metadata';
 import { AppModule } from './app.module';
+import { esDesarrollo } from './config/validar-entorno';
 import { ErroresDeBaseFilter } from './common/filtros/errores-de-base.filter';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const config = app.get(ConfigService);
 
-  // Cabeceras de seguridad por defecto.
+  // De cuántos proxies propios fiarse para saber la IP real. 0 = la API está
+  // expuesta directo. Si se pone de más, cualquiera se inventa la IP.
+  app.set('trust proxy', Number(config.get('PROXIES_DE_CONFIANZA')) || 0);
+
   app.use(helmet({
-    // El menú se sirve aparte; acá solo viaja JSON, así que la CSP de
-    // helmet no aplica y molesta en desarrollo.
+    // Acá solo viaja JSON: la CSP de las páginas va en cada página.
     contentSecurityPolicy: false,
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   }));
 
+  // Nada de lo privado se guarda por el camino. /menu pone la suya.
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
+
   /*
-   * CORS: antes esto era un `enableCors()` pelado, o sea cualquier origen
-   * podía pegarle a la API autenticada. El menú público SÍ tiene que ser
-   * abierto (lo abre cualquier celular desde el QR), pero el dashboard no.
+   * CORS. La carta es pública: la lee cualquier sitio, sin credenciales. Es
+   * lo que deja que otra carta, en otro dominio, use esta misma API.
    *
-   * ORIGENES_PERMITIDOS es una lista separada por comas en el .env.
-   * Si está vacía, en desarrollo se permite todo y en producción nada:
-   * que falle ruidoso es mejor que quedar abierto sin que nadie se entere.
+   * Todo lo demás es del panel: solo los orígenes de ORIGENES_PERMITIDOS. Si
+   * la lista está vacía, en desarrollo entra cualquiera y afuera, nadie.
    */
-  const enProduccion = config.get<string>('NODE_ENV') === 'production';
+  const desarrollo = esDesarrollo(config.get('NODE_ENV'));
   const permitidos = (config.get<string>('ORIGENES_PERMITIDOS') ?? '')
     .split(',').map((o) => o.trim()).filter(Boolean);
 
-  app.enableCors({
-    origin: (origin, cb) => {
-      if (!origin) return cb(null, true);           // curl, apps nativas, same-origin
-      if (permitidos.length === 0) return cb(null, !enProduccion);
-      return cb(null, permitidos.includes(origin));
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+  app.enableCors((req: Request, cb: (error: Error | null, opciones: CorsOptions) => void) => {
+    if (req.path === '/menu') return cb(null, { origin: '*', methods: ['GET'] });
+    const abierto = desarrollo && permitidos.length === 0;
+    cb(null, { origin: abierto || permitidos, methods: ['GET', 'POST', 'PATCH', 'DELETE'] });
   });
 
   app.useGlobalPipes(
@@ -55,7 +61,7 @@ async function bootstrap() {
   await app.listen(port);
   // eslint-disable-next-line no-console
   console.log(`Backend de Chálu en http://localhost:${port}`);
-  if (!enProduccion && permitidos.length === 0) {
+  if (desarrollo && permitidos.length === 0) {
     // eslint-disable-next-line no-console
     console.warn('CORS abierto porque no hay ORIGENES_PERMITIDOS. En producción hay que cargarlos.');
   }

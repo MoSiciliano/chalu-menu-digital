@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
-import { ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthService } from './auth.service';
+import { IntentosService } from './intentos.service';
 import { AuthController } from './auth.controller';
 import { JwtStrategy } from './jwt.strategy';
 import { UsuariosModule } from '../usuarios/usuarios.module';
@@ -13,8 +13,6 @@ type JwtExpira = NonNullable<JwtModuleOptions['signOptions']>['expiresIn'];
 
 @Module({
   imports: [
-    // Freno al fuerza bruta: 5 intentos de login por minuto por IP.
-    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 5 }]),
     UsuariosModule,
     PassportModule,
     JwtModule.registerAsync({
@@ -26,7 +24,7 @@ type JwtExpira = NonNullable<JwtModuleOptions['signOptions']>['expiresIn'];
       }),
     }),
   ],
-  providers: [AuthService, JwtStrategy],
+  providers: [AuthService, IntentosService, JwtStrategy],
   controllers: [AuthController],
 })
 export class AuthModule {}

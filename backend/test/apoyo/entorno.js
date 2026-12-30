@@ -20,7 +20,23 @@ const puertoLibre = () => new Promise((ok) => {
   });
 });
 
+const conectar = async () => {
+  const db = new Client({
+    host: process.env.DB_HOST, port: Number(process.env.DB_PORT), user: process.env.DB_USERNAME,
+    password: process.env.DB_PASSWORD, database: process.env.DB_NAME,
+  });
+  await db.connect();
+  return db;
+};
+
+/** De a una: `synchronize` ajusta tablas al arrancar y dos a la vez se pisan. */
 async function levantarApi(env = {}) {
+  const candado = await conectar();
+  await candado.query('select pg_advisory_lock(10482)');
+  try { return await arrancar(env); } finally { await candado.end(); }
+}
+
+async function arrancar(env) {
   const puerto = await puertoLibre();
   const proceso = spawn(process.execPath, ['dist/main'], {
     cwd: path.join(__dirname, '../..'),
@@ -86,14 +102,8 @@ async function foto(db, n) {
 
 async function prepararEntorno() {
   if (process.env.NODE_ENV === 'production') throw new Error('Estas pruebas no se corren contra producción.');
-  const db = new Client({
-    host: process.env.DB_HOST, port: Number(process.env.DB_PORT), user: process.env.DB_USERNAME,
-    password: process.env.DB_PASSWORD, database: process.env.DB_NAME,
-  });
-  await db.connect();
-  // De a uno: `synchronize` ajusta tablas al arrancar y dos a la vez se pisan.
-  await db.query('select pg_advisory_lock(10482)');
-  const api = await levantarApi().finally(() => db.query('select pg_advisory_unlock(10482)'));
+  const api = await levantarApi();
+  const db = await conectar();
   const hash = await bcrypt.hash(CLAVE, 4);
   const a = await sembrarNegocio(db, 'primero', hash);
   const b = await sembrarNegocio(db, 'segundo', hash);

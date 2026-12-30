@@ -37,6 +37,10 @@ export class Usuario {
   @ManyToOne(() => Negocio, { onDelete: 'CASCADE' })
   negocio: Negocio;
 
+  /** Los tokens firmados antes de esto ya no sirven. Se mueve al cambiar la contraseña. */
+  @Column({ type: 'timestamptz', nullable: true })
+  sesionesDesde?: Date | null;
+
   @Column({ default: true })
   activo: boolean;
 }

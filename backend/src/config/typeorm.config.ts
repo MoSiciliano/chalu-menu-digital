@@ -1,6 +1,7 @@
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModuleAsyncOptions, TypeOrmModuleOptions } from '@nestjs/typeorm';
 
+import { esDesarrollo } from './validar-entorno';
 import { Negocio } from '../negocios/negocio.entity';
 import { Sucursal } from '../sucursales/sucursal.entity';
 import { Categoria } from '../categorias/categoria.entity';
@@ -33,7 +34,7 @@ export const construirOpcionesTypeOrm = (config: ConfigService): TypeOrmModuleOp
   // Cómodo en desarrollo: crea y ajusta las tablas solo. Antes de que haya
   // datos reales de Chálu en producción hay que pasar a migraciones, o un
   // ajuste de esquema se puede llevar puesto algo que no se recupera.
-  synchronize: config.get<string>('NODE_ENV') !== 'production',
+  synchronize: esDesarrollo(config.get('NODE_ENV')),
 });
 
 export const typeOrmConfig: TypeOrmModuleAsyncOptions = {

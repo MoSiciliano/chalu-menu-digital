@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { typeOrmConfig } from './config/typeorm.config';
 import { validarEntorno } from './config/validar-entorno';
@@ -19,6 +21,15 @@ import { TareasModule } from './tareas/tareas.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validarEntorno }),
     TypeOrmModule.forRootAsync(typeOrmConfig),
+    // Tope por IP y por ruta. Es alto a propósito: todo un local lleno sale
+    // a internet por la misma IP. El del login es mucho más bajo.
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        throttlers: [{ ttl: 60_000, limit: Number(config.get('LIMITE_POR_MINUTO')) || 600 }],
+        errorMessage: 'Demasiados pedidos. Esperá un minuto.',
+      }),
+    }),
     AuthModule,
     UsuariosModule,
     NegociosModule,
@@ -30,5 +41,6 @@ import { TareasModule } from './tareas/tareas.module';
     MenuModule,
     TareasModule,
   ],
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}
