@@ -1,6 +1,6 @@
 'use strict';
 
-(() => {
+Carta.paso('narrativa', () => {
   if (!('IntersectionObserver' in window)) return;
 
   const home = document.getElementById('inicio');
@@ -30,4 +30,4 @@
   for (const actor of document.querySelectorAll('[data-narrative]:not([data-narrative="welcome"])')) {
     observer.observe(actor);
   }
-})();
+});

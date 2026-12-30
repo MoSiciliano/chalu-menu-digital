@@ -1,4 +1,6 @@
 'use strict';
+
+Carta.paso('carta', () => {
 const $=s=>document.querySelector(s);const reduced=matchMedia('(prefers-reduced-motion: reduce)');const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));const range=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t);};
 $('#quick-list').innerHTML='<table><caption class="sr-only">Cafés y precios por tamaño</caption><thead><tr><th scope="col">Café</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th></tr></thead><tbody>'+cafe.map(([name,,price])=>{if(name==='Espresso')return `<tr><th scope="row">Espresso</th><td colspan="3">${price}<small class="espresso-note">Dos opciones · consultá tamaño</small></td></tr>`;const values=Object.fromEntries([...price.matchAll(/([SML]) (\$[\d.]+)/g)].map(m=>[m[1],m[2]]));return `<tr><th scope="row">${name==='Flat white'?'Flat White':name==='Capuccino'?'Cappuccino':name}</th>${['S','M','L'].map(size=>`<td>${values[size]||'—'}</td>`).join('')}</tr>`;}).join('')+'</tbody></table>';
 function list(items){return '<ul class="menu-list">'+items.map(([name,description,price])=>`<li><h4>${name}</h4><span class="price">${price}</span>${description?`<p>${description}</p>`:''}</li>`).join('')+'</ul>';}
@@ -97,3 +99,7 @@ addEventListener('popstate', event => {
   navigate(location.hash.slice(1) || 'inicio', false, false);
 });
 if (location.hash) requestAnimationFrame(() => navigate(location.hash.slice(1), false, false));
+
+// Lo único que usan los demás pasos.
+Carta.navegar = navigate;
+});

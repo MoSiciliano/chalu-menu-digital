@@ -54,13 +54,14 @@ verificar.
 
 ## Orden de trabajo (las dependencias importan)
 
-### 1. Ordenar la dependencia entre scripts — ANTES de tocar datos
-Hoy `chalu-editorial.js` da por hecho que `carta.js` ya escribió el DOM.
-Ya hay un bug activo por esto (un parche de descripción que nunca se
-aplica, en silencio). **Al meter `fetch` eso se vuelve asíncrono y las
-descripciones de bebidas van a desaparecer sin un solo error en consola.**
-Resolver el orden primero: una sola función que dibuje, o eventos
-explícitos. No empezar la migración de datos sin esto.
+### 1. Ordenar la dependencia entre scripts — HECHO (30/12)
+Los archivos del menú ya no corren solos: se registran, y `menu/arranque.js`
+los ejecuta en un orden escrito. Si un paso falta o falla, lo dice la consola.
+El `fetch` del paso 3 va ahí, antes del bucle. Se prueba con
+`node menu/verificacion/orden.js`.
+
+Se sacó el parche que nunca se aplicaba (sumaba "rúcula" al Super Bowl de
+cocina). La carta aprobada no lo muestra: **preguntarle a Lucía si lleva**.
 
 ### 2. Cargar el contenido real
 Tomar el JSON del extractor y escribir el seed de categorías, productos y

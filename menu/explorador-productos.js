@@ -1,6 +1,6 @@
 'use strict';
 
-(() => {
+Carta.paso('explorador', () => {
   const topbar = document.querySelector('.topbar');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -97,4 +97,4 @@
       });
     }
   }
-})();
+});

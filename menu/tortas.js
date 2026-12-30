@@ -1,6 +1,6 @@
 'use strict';
 
-(() => {
+Carta.paso('tortas', () => {
   const gallery = document.querySelector('#tortas .tortas-gallery');
   const track = gallery.querySelector('.tortas-track');
   const positions = gallery.querySelector('.tortas-positions');
@@ -183,4 +183,4 @@
   syncAutoplay();
   updatePosition();
   updateCaption();
-})();
+});

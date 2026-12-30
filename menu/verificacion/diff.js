@@ -2,9 +2,8 @@
 // Uso: node diff.js <dirA-baseline> <dirB-candidato> [--json salida.json]
 const fs = require('fs');
 const path = require('path');
-const { PNG } = require('/home/claude/difftools/node_modules/pngjs');
-const pixelmatch = require('/home/claude/difftools/node_modules/pixelmatch').default
-  || require('/home/claude/difftools/node_modules/pixelmatch');
+const { PNG } = require('pngjs');
+const pixelmatch = require('pixelmatch');
 
 const A = process.argv[2], B = process.argv[3];
 const jsonIdx = process.argv.indexOf('--json');

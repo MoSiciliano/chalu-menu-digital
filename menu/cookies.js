@@ -1,6 +1,6 @@
 'use strict';
 
-(() => {
+Carta.paso('cookies', () => {
   const scene = document.querySelector('#cookies .cookie-scene');
   if (!scene) return;
 
@@ -32,4 +32,4 @@
 
   scene.querySelector('.cookie-guide').hidden = false;
   scene.querySelector('.cookie-hotspots').hidden = false;
-})();
+});

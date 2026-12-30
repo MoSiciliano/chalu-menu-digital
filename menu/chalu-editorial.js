@@ -1,4 +1,4 @@
-(() => {
+Carta.paso('editorial', () => {
   const route = document.querySelector('#route-content');
   const drinks = document.querySelector('#drinks-route');
   const combos = document.querySelector('#combos-route');
@@ -10,7 +10,7 @@
   const savory = food?.querySelector('#salado');
   const coffee = drinks?.querySelector('#cafe');
   const season = drinks?.querySelector('#season-host');
-  if (![route, drinks, combos, food, closing, breakfast, pastry, sweet, savory, coffee, season].every(Boolean)) return;
+  if (![route, drinks, combos, food, closing, breakfast, pastry, sweet, savory, coffee, season].every(Boolean)) throw new Error('falta una sección del HTML');
   if (route.dataset.editorialReady) return;
 
   const index = document.querySelector('#indice');
@@ -44,7 +44,8 @@
 
   function addDescription(list, name, description) {
     const row = [...list.querySelectorAll('li')].find(item => item.querySelector('span')?.textContent.trim() === name);
-    if (row && !row.querySelector('.chalu-description')) row.append(element('p', 'chalu-description', description));
+    if (!row) return Carta.avisar(`no está "${name}" para ponerle su descripción`);
+    if (!row.querySelector('.chalu-description')) row.append(element('p', 'chalu-description', description));
   }
 
   function portrait(src, className) {
@@ -90,11 +91,6 @@
   pastry.querySelector('#tortas h3').textContent = 'Tortas';
   savory.classList.add('chalu-savory');
   savory.querySelector('.food-continuation62')?.remove();
-  const kitchenBowl = [...savory.querySelectorAll('#de-cocina li')].find(row => row.querySelector('span')?.textContent.trim() === 'Super Bowl');
-  const kitchenBowlCopy = kitchenBowl?.querySelector('p');
-  if (kitchenBowlCopy && !kitchenBowlCopy.textContent.includes('rúcula')) {
-    kitchenBowlCopy.textContent = kitchenBowlCopy.textContent.replace(' y dip', ', rúcula y dip');
-  }
 
   const visualAnchors = [
     ['special', '#especiales ul', 'Dos bebidas de Chálu en tazas roja y azul', 'chalu-photo--drink'],
@@ -217,7 +213,7 @@
     const link = event.target.closest?.('a[data-editorial-jump]');
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    navigate(link.dataset.editorialJump, true);
+    Carta.navegar(link.dataset.editorialJump, true);
   });
 
   route.dataset.editorialReady = 'true';
@@ -226,4 +222,4 @@
   routeChanges.observe(route, { childList: true });
   routeChanges.observe(sweet.parentElement, { childList: true });
 
-})();
+});
