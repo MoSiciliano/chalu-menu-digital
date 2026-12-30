@@ -21,6 +21,10 @@ const PROPS = ['color','background-color','font-family','font-size','font-weight
   page.on('requestfailed', r => failedReqs.push(r.url()));
   page.on('response', r => { if (r.status() >= 400) failedReqs.push(r.status() + ' ' + r.url()); });
 
+  // Siempre la misma carta, la aprobada: lo que se compara es el dibujo, no los
+  // datos del día. La API que la genera se prueba en backend/test/menu.test.js.
+  await page.route('**/menu?*', r => r.fulfill({ path: path.join(__dirname, 'carta-aprobada.json'), headers: { 'access-control-allow-origin': '*' } }));
+
   await page.goto(URL, { waitUntil: 'networkidle', timeout: 60000 });
   await page.waitForTimeout(2500);
 

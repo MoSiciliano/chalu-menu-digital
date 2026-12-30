@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { DataSource } from 'typeorm';
 import { Categoria, Recorrido } from '../categorias/categoria.entity';
 import { Combo } from '../combos/combo.entity';
+import { aSlug } from '../common/slug';
 import { DiaSemana } from '../common/dias-semana';
 import { Disponibilidad, Producto } from '../productos/producto.entity';
 
@@ -17,7 +18,7 @@ interface ProductoJson {
   disponibilidad: Disponibilidad;
   diasDisponibles: DiaSemana[] | null;
   notaDisponibilidad: string | null;
-  foto: { archivo: string; esFotoReal: boolean | null; posicion: string | null } | null;
+  foto: { archivo: string; alt: string; esFotoReal: boolean | null; posicion: string | null } | null;
 }
 interface CategoriaJson {
   nombre: string;
@@ -79,6 +80,7 @@ export async function cargarContenido(ds: DataSource, negocioId: string): Promis
         nuevos.map((p) =>
           productos.create({
             nombre: p.nombre,
+            clave: aSlug(p.nombre),
             descripcion: p.descripcion ?? undefined,
             orden: p.orden,
             precio: aPesos(p.precios.unico),
@@ -92,6 +94,7 @@ export async function cargarContenido(ds: DataSource, negocioId: string): Promis
             diasDisponibles: p.diasDisponibles,
             notaDisponibilidad: p.notaDisponibilidad ?? undefined,
             fotoUrl: p.foto?.archivo,
+            fotoAlt: p.foto?.alt,
             fotoPosicion: p.foto?.posicion ?? undefined,
             tieneFotoReal: p.foto?.esFotoReal === true,
             categoriaId: categoria.id,

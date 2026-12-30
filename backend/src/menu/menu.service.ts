@@ -7,6 +7,7 @@ import { Combo } from '../combos/combo.entity';
 import { DisponibilidadSucursal } from '../productos/disponibilidad-sucursal.entity';
 import { Producto } from '../productos/producto.entity';
 import { Sucursal } from '../sucursales/sucursal.entity';
+import { aSlug } from '../common/slug';
 import { DIAS_SEMANA, DiaSemana } from '../common/dias-semana';
 import {
   CategoriaPublica, ComboPublico, MenuPublico, MotivoNoDisponible, ProductoPublico,
@@ -92,6 +93,7 @@ export class MenuService {
     const motivo = this.motivoNoDisponible(p, agotados, hoy);
     return {
       id: p.id,
+      clave: p.clave ?? aSlug(p.nombre),
       nombre: p.nombre,
       descripcion: p.descripcion ?? null,
       precios: {
@@ -99,13 +101,15 @@ export class MenuService {
         S: this.aCentavos(p.precioS),
         M: this.aCentavos(p.precioM),
         L: this.aCentavos(p.precioL),
+        sinEtiquetar: p.preciosSinEtiquetar?.length ? p.preciosSinEtiquetar.map((v) => Math.round(Number(v) * 100)) : null,
         pendiente: p.precioPendiente || this.sinNingunPrecio(p),
       },
-      // Sin foto real no mandamos URL: el front dibuja su placeholder de marca
-      // en vez de romper el layout esperando una imagen que no llegó.
-      foto: p.tieneFotoReal && p.fotoUrl ? { url: p.fotoUrl, alt: p.nombre } : null,
+      foto: p.fotoUrl
+        ? { url: p.fotoUrl, alt: p.fotoAlt ?? p.nombre, posicion: p.fotoPosicion ?? null, ilustrativa: !p.tieneFotoReal }
+        : null,
       disponible: motivo === null,
       motivoNoDisponible: motivo,
+      vuelve: motivo === 'otro_dia' ? this.proximoDia(p.diasDisponibles ?? [], hoy) : null,
       notaDisponibilidad: p.notaDisponibilidad ?? null,
       diasDisponibles: p.diasDisponibles ?? null,
     };
@@ -121,6 +125,12 @@ export class MenuService {
     return null;
   }
 
+  private proximoDia(dias: DiaSemana[], hoy: DiaSemana): DiaSemana | null {
+    const desde = DIAS_SEMANA.indexOf(hoy);
+    const semana = [1, 2, 3, 4, 5, 6].map((n) => DIAS_SEMANA[(desde + n) % 7]);
+    return semana.find((d) => dias.includes(d)) ?? null;
+  }
+
   private aComboPublico(c: Combo, hoy: DiaSemana, minutosAhora: number): ComboPublico {
     const franja = c.desdeHora && c.hastaHora ? { desde: c.desdeHora, hasta: c.hastaHora } : null;
     const diaOk = !c.diasDisponibles?.length || c.diasDisponibles.includes(hoy);
@@ -134,6 +144,7 @@ export class MenuService {
       precio: this.aCentavos(c.precio as any),
       precioPendiente: c.precioPendiente,
       franja,
+      diasDisponibles: c.diasDisponibles?.length ? c.diasDisponibles : null,
       enFranjaAhora: diaOk && horaOk,
       items: (c.items ?? [])
         .sort((a, b) => a.orden - b.orden)
@@ -155,7 +166,7 @@ export class MenuService {
   }
 
   private sinNingunPrecio(p: Producto): boolean {
-    return !p.precio && !p.precioS && !p.precioM && !p.precioL;
+    return !p.precio && !p.precioS && !p.precioM && !p.precioL && !p.preciosSinEtiquetar?.length;
   }
 
   private diaDeHoy(zona: string): DiaSemana {

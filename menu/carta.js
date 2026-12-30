@@ -2,10 +2,40 @@
 
 Carta.paso('carta', () => {
 const $=s=>document.querySelector(s);const reduced=matchMedia('(prefers-reduced-motion: reduce)');const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));const range=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t);};
-$('#quick-list').innerHTML='<table><caption class="sr-only">Cafés y precios por tamaño</caption><thead><tr><th scope="col">Café</th><th scope="col">S</th><th scope="col">M</th><th scope="col">L</th></tr></thead><tbody>'+cafe.map(([name,,price])=>{if(name==='Espresso')return `<tr><th scope="row">Espresso</th><td colspan="3">${price}<small class="espresso-note">Dos opciones · consultá tamaño</small></td></tr>`;const values=Object.fromEntries([...price.matchAll(/([SML]) (\$[\d.]+)/g)].map(m=>[m[1],m[2]]));return `<tr><th scope="row">${name==='Flat white'?'Flat White':name==='Capuccino'?'Cappuccino':name}</th>${['S','M','L'].map(size=>`<td>${values[size]||'—'}</td>`).join('')}</tr>`;}).join('')+'</tbody></table>';
-function list(items){return '<ul class="menu-list">'+items.map(([name,description,price])=>`<li><h4>${name}</h4><span class="price">${price}</span>${description?`<p>${description}</p>`:''}</li>`).join('')+'</ul>';}
-const pastryItems=[["Clásica", "", "$5.200"], ["Brownie", "", "$5.200"], ["Pistachos con centro de crema de pistachos", "", "$6.800"], ["Red velvet con centro de queso crema", "", "$6.300"], ["Húmeda de pistachos", "", "Precio pendiente"], ["Matilda", "", "Precio pendiente"], ["Carrot cake", "", "Precio pendiente"], ["Red velvet", "", "Precio pendiente"], ["Amanda", "", "Precio pendiente"], ["Banoffee", "", "Precio pendiente"], ["Croissant", "", "$5.500"], ["Medialuna XL", "", "$3.900"], ["Danesa con pastelera y frutas", "", "$7.300"], ["Pan de chocolate", "", "$7.300"], ["Roll de pistacho con pastelera", "", "$7.000"], ["Roll de frambuesa con pastelera", "", "$7.000"], ["Croissant con pastelera", "", "$7.800"], ["Croissant con dulce de leche", "", "$7.800"], ["Croissant con nutella", "", "$8.500"]];
-$('#full-menu').innerHTML=[['bebidas','Café',cafe,''],['especiales','Especiales',especiales,'Tamaño L'],['sin-cafe','Sin café',sinCafe,''],['te','Té',te,'Fríos o calientes'],['temporada','De temporada',temporada,'Tamaño L'],['pasteleria','Pastelería y laminados',pastryItems,''],['dulce','Dulce',dulce,'']].map(([id,title,items,note])=>`<details id="menu-${id}"><summary>${title}</summary>${note?`<p class="menu-note">${note}</p>`:''}${list(items)}</details>`).join('');
+const { categoria, precio } = Carta;
+const cafe = categoria('cafe').productos;
+// El diseño aprobado escribe "Flat White" en la tabla y "Flat white" en las tazas.
+for (const th of document.querySelectorAll('#quick-list tbody th')) if (th.textContent === 'Flat white') th.textContent = 'Flat White';
+
+const [, horario, incluye] = categoria('desayunos').avisoDisponibilidad?.match(/^(.*?\bhs\.)?\s*(.*)$/s) ?? [];
+$('.breakfast-time62').textContent = horario ?? '';
+$('.breakfast-includes62').replaceChildren(...(incluye ?? '').split(/(\([^)]*\))/).map(parte => {
+  if (!parte.startsWith('(')) return parte;
+  const fuerte = document.createElement('strong');
+  fuerte.textContent = parte;
+  return fuerte;
+}));
+
+// La carta corrida del índice. El paso editorial la esconde; queda por si ese paso falla.
+$('#full-menu').replaceChildren(...[
+  ['bebidas', 'Café', ['cafe'], ''], ['especiales', 'Especiales', ['especiales'], 'Tamaño L'], ['sin-cafe', 'Sin café', ['sin-cafe'], ''],
+  ['te', 'Té', ['te'], 'Fríos o calientes'], ['temporada', 'De temporada', ['temporada'], 'Tamaño L'],
+  ['pasteleria', 'Pastelería y laminados', ['cookies', 'tortas', 'laminados'], ''],
+  ['dulce', 'Dulce', ['dulce-de-cocina-para-empezar', 'dulce-de-cocina-algo-mas-dulce'], ''],
+].map(([id, titulo, slugs, nota]) => {
+  const nodo = (etiqueta, texto, clase = '') => Object.assign(document.createElement(etiqueta), { textContent: texto, className: clase });
+  const details = nodo('details', '');
+  details.id = 'menu-' + id;
+  const lista = nodo('ul', '', 'menu-list');
+  for (const p of slugs.flatMap(slug => categoria(slug).productos)) {
+    const li = nodo('li', '');
+    li.append(nodo('h4', p.nombre), nodo('span', precio(p), 'price'));
+    if (p.descripcion) li.append(nodo('p', p.descripcion));
+    lista.append(li);
+  }
+  details.append(nodo('summary', titulo), ...(nota ? [nodo('p', nota, 'menu-note')] : []), lista);
+  return details;
+}));
 const dialog=$('#indice');
 function openMenu(category){if(!dialog.open)dialog.showModal();document.body.classList.add('modal-open');$('#open-index').setAttribute('aria-expanded','true');if(category){const details=$('#menu-'+category);details.open=true;requestAnimationFrame(()=>details.scrollIntoView({block:'start'}));}}
 $('#open-index').addEventListener('click',()=>{openMenu();dialog.scrollTop=0;});
@@ -75,10 +105,56 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 function gesture(el,change){let start=null,suppress=false;el.addEventListener('pointerdown',e=>{suppress=false;start={x:e.clientX,y:e.clientY,id:e.pointerId};});el.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.25){suppress=true;change(dx<0?1:-1);}});el.addEventListener('pointercancel',()=>start=null);el.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopPropagation();suppress=false;}},true);el.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();change(e.key==='ArrowRight'?1:-1);}});}
 
 // The side-view illustrations are explanatory, never measured recipes.
-const cupLayers=[['café','#704637 0 100%','espresso'],['café + agua','#704637 0 35%,#c6d9db 35% 100%',''],['café + un toque de leche','#704637 0 72%,#f5dec2 72% 100%',''],['más café que leche','#704637 0 60%,#f5dec2 60% 100%',''],['café + leche, mitad y mitad','#704637 0 50%,#f5dec2 50% 100%',''],['más leche que café','#704637 0 25%,#f5dec2 25% 100%',''],['café + leche + chocolate','#50302e 0 18%,#704637 18% 58%,#f5dec2 58% 100%','']];
-let coffeeActive=0;
-const coffeeButtons=cafe.map((x,i)=>{const b=document.createElement('button');b.className='cup-option61';b.setAttribute('aria-label','Elegir '+(i===4?'Cappuccino':x[0]));b.innerHTML=`<span class="side-cup61 ${cupLayers[i][2]}" aria-hidden="true"><span class="liquid61" style="background:linear-gradient(to top,${cupLayers[i][1]})"></span></span><span class="cup-label61">${i===4?'Cappuccino':x[0]}</span>`;$('#coffee-options').append(b);b.addEventListener('click',()=>selectCoffee(i));return b;});
-function selectCoffee(i){coffeeActive=(i+7)%7;coffeeButtons.forEach((b,j)=>{let d=j-coffeeActive;if(d>3)d-=7;if(d< -3)d+=7;const wrap=Math.abs(Number(b.dataset.position??d)-d)>1;b.dataset.position=d;b.style.transition=wrap||reduced.matches?'none':'';b.style.visibility=Math.abs(d)>1?'hidden':'visible';b.tabIndex=Math.abs(d)>1?-1:0;b.setAttribute('aria-hidden',String(Math.abs(d)>1));b.setAttribute('aria-pressed',String(d===0));b.style.transform=`translate(calc(-50% + ${d*132}px),${Math.abs(d)*25}px) scale(${d===0?1:.76})`;b.style.zIndex=d===0?3:1;});const x=cafe[coffeeActive];$('#selected-coffee').textContent=coffeeActive===4?'Cappuccino':x[0];$('#selected-description').textContent=x[1];$('#selected-price').textContent=x[2];$('#cup-legend').textContent=cupLayers[coffeeActive][0];}
+// Cada taza va por la clave del producto, no por su lugar en la lista.
+const cupLayers = {
+  espresso: ['café', '#704637 0 100%', 'espresso'],
+  americano: ['café + agua', '#704637 0 35%,#c6d9db 35% 100%'],
+  cortado: ['café + un toque de leche', '#704637 0 72%,#f5dec2 72% 100%'],
+  'flat-white': ['más café que leche', '#704637 0 60%,#f5dec2 60% 100%'],
+  cappuccino: ['café + leche, mitad y mitad', '#704637 0 50%,#f5dec2 50% 100%'],
+  latte: ['más leche que café', '#704637 0 25%,#f5dec2 25% 100%'],
+  mocaccino: ['café + leche + chocolate', '#50302e 0 18%,#704637 18% 58%,#f5dec2 58% 100%'],
+};
+// Un café nuevo todavía no tiene dibujo: taza de café, sin inventar la receta.
+const cupOf = p => cupLayers[p.clave] ?? ['', '#704637 0 100%'];
+let coffeeActive = 0;
+const coffeeButtons = cafe.map((p, i) => {
+  const [, liquid, shape = ''] = cupOf(p);
+  const b = document.createElement('button');
+  b.className = 'cup-option61';
+  b.setAttribute('aria-label', 'Elegir ' + p.nombre);
+  b.innerHTML = `<span class="side-cup61 ${shape}" aria-hidden="true"><span class="liquid61" style="background:linear-gradient(to top,${liquid})"></span></span><span class="cup-label61"></span>`;
+  b.querySelector('.cup-label61').textContent = p.nombre;
+  $('#coffee-options').append(b);
+  b.addEventListener('click', () => selectCoffee(i));
+  return b;
+});
+function selectCoffee(i) {
+  const n = cafe.length;
+  if (!n) return;
+  coffeeActive = (i + n) % n;
+  coffeeButtons.forEach((b, j) => {
+    // Distancia más corta dando la vuelta.
+    let d = j - coffeeActive;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    const wrap = Math.abs(Number(b.dataset.position ?? d) - d) > 1;
+    const far = Math.abs(d) > 1;
+    b.dataset.position = d;
+    b.style.transition = wrap || reduced.matches ? 'none' : '';
+    b.style.visibility = far ? 'hidden' : 'visible';
+    b.tabIndex = far ? -1 : 0;
+    b.setAttribute('aria-hidden', String(far));
+    b.setAttribute('aria-pressed', String(d === 0));
+    b.style.transform = `translate(calc(-50% + ${d * 132}px),${Math.abs(d) * 25}px) scale(${d === 0 ? 1 : .76})`;
+    b.style.zIndex = d === 0 ? 3 : 1;
+  });
+  const p = cafe[coffeeActive];
+  $('#selected-coffee').textContent = p.nombre;
+  $('#selected-description').textContent = p.descripcion ?? '';
+  Carta.ponerPrecio($('#selected-price'), p);
+  $('#cup-legend').textContent = cupOf(p)[0];
+}
 gesture($('#coffee-arc'),d=>selectCoffee(coffeeActive+d));$('#previous-coffee').addEventListener('click',()=>selectCoffee(coffeeActive-1));$('#next-coffee').addEventListener('click',()=>selectCoffee(coffeeActive+1));selectCoffee(0);
 let pending=false;
 function render(){pending=false;const sr=$('#season-host').getBoundingClientRect();document.body.classList.toggle('on-wine',sr.top<60&&sr.bottom>60);const pr=$('#pasteleria').getBoundingClientRect();document.body.classList.toggle('on-pink',pr.top<60&&pr.bottom>60);$('.journey-progress').hidden=true;}

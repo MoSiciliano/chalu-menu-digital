@@ -17,9 +17,9 @@ Carta.paso('explorador', () => {
     panel.hidden = true;
     image.alt = photo.alt;
     image.decoding = 'async';
-    image.style.objectPosition = photo.position ?? 'center';
+    image.style.objectPosition = photo.posicion ?? 'center';
     note.textContent = 'Foto ilustrativa.';
-    note.hidden = !photo.illustrative;
+    note.hidden = !photo.ilustrativa;
     image.addEventListener('error', () => {
       image.hidden = true;
       note.hidden = false;
@@ -45,19 +45,17 @@ Carta.paso('explorador', () => {
       setOpen(open) {
         panel.hidden = !open;
         button.setAttribute('aria-expanded', String(open));
-        if (open && !image.hasAttribute('src')) image.src = photo.src;
+        if (open && !image.hasAttribute('src')) image.src = photo.url;
       },
     };
   }
 
-  for (const [id, photos] of Object.entries(productPhotos)) {
-    const section = document.getElementById(id);
-    if (!section) continue;
+  for (const section of document.querySelectorAll('[data-explorador]')) {
     const products = [];
     section.classList.add('product-explorer');
 
     for (const row of section.querySelectorAll('[data-product]')) {
-      const photo = photos[row.dataset.product];
+      const photo = Carta.producto(row)?.foto;
       if (photo) products.push(prepareProduct(section, row, photo));
     }
 

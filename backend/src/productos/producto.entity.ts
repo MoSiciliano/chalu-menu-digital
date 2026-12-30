@@ -27,6 +27,14 @@ export class Producto {
   @Column()
   nombre: string;
 
+  /**
+   * Nombre técnico, fijo desde que se crea y único en su categoría. Las
+   * cartas cuelgan de acá sus dibujos (la taza del latte, el puntero de cada
+   * cookie), así cambiar el nombre desde el panel no los rompe.
+   */
+  @Column({ type: 'varchar', nullable: true })
+  clave?: string | null;
+
   @Column({ type: 'text', nullable: true })
   descripcion?: string;
 
@@ -79,11 +87,13 @@ export class Producto {
   notaDisponibilidad?: string;
 
   // --- Foto ---
-  // Mientras tieneFotoReal sea false, el front muestra un placeholder
-  // prolijo (bloque con color de marca) en vez de romper el layout
-  // esperando una imagen que todavía no llegó.
+  // Con tieneFotoReal en false, la carta la muestra como ilustrativa.
+  // Sin fotoUrl, el producto va sin foto.
   @Column({ nullable: true })
   fotoUrl?: string;
+
+  @Column({ type: 'text', nullable: true })
+  fotoAlt?: string;
 
   @Column({ default: false })
   tieneFotoReal: boolean;

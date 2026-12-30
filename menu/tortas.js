@@ -7,7 +7,24 @@ Carta.paso('tortas', () => {
   const autoplay = gallery.querySelector('.tortas-autoplay');
   const caption = gallery.querySelector('[data-tortas-caption]');
   const credit = gallery.querySelector('[data-tortas-credit]');
-  const slides = [...track.children];
+  // Primero las fotos reales; después las ilustrativas, en el orden de la carta.
+  const shown = Carta.categoria('tortas').productos.filter(p => p.foto)
+    .sort((x, y) => x.foto.ilustrativa - y.foto.ilustrativa);
+  if (!shown.length) {
+    gallery.hidden = true;
+    return;
+  }
+  const slides = shown.map(({ foto }) => {
+    const slide = document.createElement('li');
+    const image = document.createElement('img');
+    image.loading = 'lazy';
+    image.alt = foto.alt;
+    image.style.objectPosition = foto.posicion ?? 'center';
+    image.src = foto.url;
+    slide.append(image);
+    track.append(slide);
+    return slide;
+  });
   const buttons = slides.map((slide, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -18,10 +35,9 @@ Carta.paso('tortas', () => {
     return button;
   });
   const varietyButtons = new Map();
-  for (const row of gallery.closest('#tortas').querySelectorAll('[data-tortas-variety]')) {
+  for (const row of gallery.closest('#tortas').querySelectorAll('li[data-product]')) {
     const label = row.querySelector('span');
-    const name = row.dataset.tortasVariety;
-    const index = slides.findIndex(slide => slide.dataset.variety === name);
+    const index = shown.indexOf(Carta.producto(row));
     if (index < 0) continue;
     const button = document.createElement('button');
     button.type = 'button';
@@ -76,9 +92,8 @@ Carta.paso('tortas', () => {
   }
 
   function updateCaption() {
-    const name = slides[current].dataset.variety;
-    caption.textContent = name ?? 'Foto de referencia';
-    credit.hidden = !slides[current].hasAttribute('data-illustrative');
+    caption.textContent = shown[current].nombre;
+    credit.hidden = !shown[current].foto.ilustrativa;
     for (const [index, button] of varietyButtons) {
       button.setAttribute('aria-pressed', String(index === current));
     }

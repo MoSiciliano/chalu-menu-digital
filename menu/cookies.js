@@ -4,7 +4,16 @@ Carta.paso('cookies', () => {
   const scene = document.querySelector('#cookies .cookie-scene');
   if (!scene) return;
 
-  const buttons = [...scene.querySelectorAll('[data-cookie]')];
+  // Los punteros señalan cookies de esta foto: si una ya no está en la carta, no se ofrece.
+  const buttons = [...scene.querySelectorAll('[data-cookie]')].filter(button => {
+    const row = document.querySelector(`#cookies li[data-product="${button.dataset.clave}"]`);
+    button.hidden = !row;
+    if (!row) return false;
+    row.id = 'cookie-' + button.dataset.cookie;
+    button.setAttribute('aria-labelledby', row.id);
+    return true;
+  });
+  if (!buttons.length) return;
   const annotation = scene.querySelector('.cookie-annotation');
   const name = annotation.querySelector('span');
   const price = annotation.querySelector('strong');
@@ -15,7 +24,7 @@ Carta.paso('cookies', () => {
     button.addEventListener('click', () => {
       const row = document.getElementById(button.getAttribute('aria-labelledby'));
       name.textContent = row.querySelector('span').textContent;
-      price.textContent = row.querySelector('strong').textContent;
+      Carta.ponerPrecio(price, Carta.producto(row));
       scene.dataset.selected = button.dataset.cookie;
       ink?.cancel();
       if (!reducedMotion.matches) {

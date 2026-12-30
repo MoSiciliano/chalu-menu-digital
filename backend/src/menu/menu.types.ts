@@ -1,7 +1,7 @@
 import { DiaSemana } from '../common/dias-semana';
 
 /** Por qué algo no está hoy. El front lo usa para el texto del cartelito. */
-export type MotivoNoDisponible = 'agotado_hoy' | 'otro_dia' | 'sin_stock';
+export type MotivoNoDisponible = 'agotado_hoy' | 'otro_dia';
 
 export interface PreciosPublicos {
   /** En centavos. null = no hay precio confirmado. */
@@ -9,16 +9,20 @@ export interface PreciosPublicos {
   S: number | null;
   M: number | null;
   L: number | null;
+  /** Dos importes sin saber a qué tamaño corresponde cada uno. Se muestran así. */
+  sinEtiquetar: number[] | null;
   /** true = mostrar "Precio pendiente", nunca inventar un número. */
   pendiente: boolean;
 }
 
 export interface ProductoPublico {
   id: string;
+  /** Fija aunque cambie el nombre. Para colgarle dibujos desde la carta. */
+  clave: string;
   nombre: string;
   descripcion: string | null;
   precios: PreciosPublicos;
-  foto: { url: string; alt: string } | null;
+  foto: { url: string; alt: string; posicion: string | null; ilustrativa: boolean } | null;
   /**
    * REGLA DEL PRODUCTO: un producto no disponible NO se saca de la carta.
    * Viaja igual, con disponible=false, y el front lo marca. El cliente
@@ -26,6 +30,8 @@ export interface ProductoPublico {
    */
   disponible: boolean;
   motivoNoDisponible: MotivoNoDisponible | null;
+  /** Si hoy no toca, el próximo día que sí. */
+  vuelve: DiaSemana | null;
   notaDisponibilidad: string | null;
   diasDisponibles: DiaSemana[] | null;
 }
@@ -48,6 +54,7 @@ export interface ComboPublico {
   precio: number | null;
   precioPendiente: boolean;
   franja: { desde: string; hasta: string } | null;
+  diasDisponibles: DiaSemana[] | null;
   enFranjaAhora: boolean;
   items: { nombre: string; cantidad: number }[];
 }

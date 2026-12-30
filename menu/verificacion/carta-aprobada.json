@@ -1,0 +1,2017 @@
+{
+ "negocio": {
+  "nombre": "Chálu Pastelería y Café",
+  "slug": "chalu",
+  "instagram": null
+ },
+ "sucursal": null,
+ "categorias": [
+  {
+   "nombre": "Café",
+   "slug": "cafe",
+   "recorrido": "para_tomar_algo",
+   "grupo": null,
+   "avisoDisponibilidad": null,
+   "productos": [
+    {
+     "clave": "espresso",
+     "nombre": "Espresso",
+     "descripcion": "Un shot de café, corto e intenso.",
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": [
+       430000,
+       480000
+      ],
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "americano",
+     "nombre": "Americano",
+     "descripcion": "Solo café.",
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": 500000,
+      "L": 530000,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "cortado",
+     "nombre": "Cortado",
+     "descripcion": "Con leche texturizada.",
+     "precios": {
+      "unico": null,
+      "S": 490000,
+      "M": 600000,
+      "L": 620000,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "flat-white",
+     "nombre": "Flat white",
+     "descripcion": "Más café que leche.",
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": 600000,
+      "L": 620000,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "cappuccino",
+     "nombre": "Cappuccino",
+     "descripcion": "Mitad y mitad.",
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": 550000,
+      "L": 610000,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/cappuccino.webp",
+      "alt": "Cappuccino de Chálu en taza roja",
+      "posicion": null,
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "latte",
+     "nombre": "Latte",
+     "descripcion": "Más leche que café.",
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": null,
+      "L": 600000,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "mocaccino",
+     "nombre": "Mocaccino",
+     "descripcion": "Capu con ganache de chocolate.",
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": 560000,
+      "L": 620000,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Especiales",
+   "slug": "especiales",
+   "recorrido": "para_tomar_algo",
+   "grupo": "Más bebidas.",
+   "avisoDisponibilidad": "Tamaño L",
+   "productos": [
+    {
+     "clave": "caramel-latte",
+     "nombre": "Caramel Latte",
+     "descripcion": "Almíbar de caramelo casero y vainilla.",
+     "precios": {
+      "unico": 760000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "capu-de-avellanas",
+     "nombre": "Capu de Avellanas",
+     "descripcion": "Almíbar de avellanas casero y avellanas tostadas.",
+     "precios": {
+      "unico": 760000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "nutelatte",
+     "nombre": "Nutelatte",
+     "descripcion": "Nutella, almíbar de avellanas y crema.",
+     "precios": {
+      "unico": 760000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "latte-pistacho",
+     "nombre": "Latte Pistacho",
+     "descripcion": "Pasta de pistachos casera.",
+     "precios": {
+      "unico": 760000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Sin café",
+   "slug": "sin-cafe",
+   "recorrido": "para_tomar_algo",
+   "grupo": "Más bebidas.",
+   "avisoDisponibilidad": "Chocochalu: fría o caliente.",
+   "productos": [
+    {
+     "clave": "chocochalu",
+     "nombre": "Chocochalu",
+     "descripcion": "Fría o caliente, con ganache de chocolate.",
+     "precios": {
+      "unico": 750000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "limonada",
+     "nombre": "Limonada",
+     "descripcion": "Limón y menta.",
+     "precios": {
+      "unico": 600000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "pink-limonada",
+     "nombre": "Pink Limonada",
+     "descripcion": "Limón, menta y flor de jamaica.",
+     "precios": {
+      "unico": 600000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "limonada-de-frutos-rojos",
+     "nombre": "Limonada de Frutos Rojos",
+     "descripcion": "Limón, menta y frutos rojos.",
+     "precios": {
+      "unico": 600000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "exprimido-de-naranjas",
+     "nombre": "Exprimido de Naranjas",
+     "descripcion": "Fruta natural, exprimida todos los días.",
+     "precios": {
+      "unico": 600000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "smoothie-maracuya",
+     "nombre": "Smoothie Maracuyá",
+     "descripcion": "Naranja, mango y maracuyá.",
+     "precios": {
+      "unico": 800000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "smoothie-frutos-rojos",
+     "nombre": "Smoothie Frutos Rojos",
+     "descripcion": "Naranja, frutos rojos y banana.",
+     "precios": {
+      "unico": 800000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "licuados",
+     "nombre": "Licuados",
+     "descripcion": "Banana, durazno o frutilla, con agua, leche o jugo de naranjas.",
+     "precios": {
+      "unico": 800000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "agua-o-gaseosa",
+     "nombre": "Agua o Gaseosa",
+     "descripcion": null,
+     "precios": {
+      "unico": 430000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Té",
+   "slug": "te",
+   "recorrido": "para_tomar_algo",
+   "grupo": "Más bebidas.",
+   "avisoDisponibilidad": "Puede ser frío o caliente.",
+   "productos": [
+    {
+     "clave": "matcha-latte",
+     "nombre": "Matcha Latte",
+     "descripcion": "Matcha japonés de grado ceremonial con leche texturizada.",
+     "precios": {
+      "unico": 750000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "frutas-de-la-patagonia",
+     "nombre": "Frutas de la Patagonia",
+     "descripcion": "Té negro, rosa mosqueta, frutos rojos y cascaritas de naranja.",
+     "precios": {
+      "unico": 500000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "chai-latte",
+     "nombre": "Chai Latte",
+     "descripcion": "Té negro especiado con leche texturizada.",
+     "precios": {
+      "unico": 500000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "blend-de-chocolate-y-naranja",
+     "nombre": "Blend de Chocolate y Naranja",
+     "descripcion": "Té negro, chocolate, naranja y miel.",
+     "precios": {
+      "unico": 500000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "anana-y-coco",
+     "nombre": "Ananá y Coco",
+     "descripcion": "Té verde con ananá y coco.",
+     "precios": {
+      "unico": 500000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "te-verde",
+     "nombre": "Té Verde",
+     "descripcion": null,
+     "precios": {
+      "unico": 500000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "te-negro",
+     "nombre": "Té Negro",
+     "descripcion": null,
+     "precios": {
+      "unico": 500000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "te-hibiscus",
+     "nombre": "Té Hibiscus",
+     "descripcion": null,
+     "precios": {
+      "unico": 500000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "De temporada.",
+   "slug": "temporada",
+   "recorrido": "para_tomar_algo",
+   "grupo": null,
+   "avisoDisponibilidad": "Tamaño L",
+   "productos": [
+    {
+     "clave": "latte-de-lavanda",
+     "nombre": "Latte de Lavanda",
+     "descripcion": "Almíbar de lavanda casero y cold foam de lavanda.",
+     "precios": {
+      "unico": 800000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "latte-de-chocotorta",
+     "nombre": "Latte de Chocotorta",
+     "descripcion": "Crema de chocotorta y Chocolina.",
+     "precios": {
+      "unico": 800000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "strawberry-matcha",
+     "nombre": "Strawberry Matcha",
+     "descripcion": "Matcha con reducción y cold foam de frutillas.",
+     "precios": {
+      "unico": 800000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "strawberry-milkshake",
+     "nombre": "Strawberry Milkshake",
+     "descripcion": "Batido de frutillas con helado y crema.",
+     "precios": {
+      "unico": 900000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "dulce-de-leche-milkshake",
+     "nombre": "Dulce de Leche Milkshake",
+     "descripcion": "Batido de dulce de leche granizado con helado y crema.",
+     "precios": {
+      "unico": 900000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Combos / Desayunos",
+   "slug": "desayunos",
+   "recorrido": "combos",
+   "grupo": null,
+   "avisoDisponibilidad": "7:30 a 11 hs. Incluyen bebida (Latte, Capu o Chocochalu) + mini exprimido.",
+   "productos": [
+    {
+     "clave": "toston-de-palta",
+     "nombre": "Tostón de Palta",
+     "descripcion": null,
+     "precios": {
+      "unico": 1700000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "medialuna-xl",
+     "nombre": "Medialuna XL",
+     "descripcion": null,
+     "precios": {
+      "unico": 900000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "tostado-clasico",
+     "nombre": "Tostado Clásico",
+     "descripcion": null,
+     "precios": {
+      "unico": 1500000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "yogurt",
+     "nombre": "Yogurt",
+     "descripcion": "Con fruta de estación.",
+     "precios": {
+      "unico": 1400000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "super-bowl",
+     "nombre": "Super Bowl",
+     "descripcion": "Tostada de masa madre, huevos revueltos, tomates cherry, palta, panceta crocante y rúcula.",
+     "precios": {
+      "unico": 1900000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "chipa",
+     "nombre": "Chipá",
+     "descripcion": null,
+     "precios": {
+      "unico": 890000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "croissant-con-jyq",
+     "nombre": "Croissant con JYQ",
+     "descripcion": null,
+     "precios": {
+      "unico": 1150000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Cookies",
+   "slug": "cookies",
+   "recorrido": "para_comer",
+   "grupo": "Pastelería",
+   "avisoDisponibilidad": "La producción cambia todos los días. Consultá en la vitrina la selección de hoy y los especiales del fin de semana.",
+   "productos": [
+    {
+     "clave": "clasica",
+     "nombre": "Clásica",
+     "descripcion": null,
+     "precios": {
+      "unico": 520000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "brownie",
+     "nombre": "Brownie",
+     "descripcion": null,
+     "precios": {
+      "unico": 520000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "pistachos-con-centro-de-crema-de-pistachos",
+     "nombre": "Pistachos con centro de crema de pistachos",
+     "descripcion": null,
+     "precios": {
+      "unico": 680000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "red-velvet-con-centro-de-queso-crema",
+     "nombre": "Red velvet con centro de queso crema",
+     "descripcion": null,
+     "precios": {
+      "unico": 630000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Tortas",
+   "slug": "tortas",
+   "recorrido": "para_comer",
+   "grupo": "Pastelería",
+   "avisoDisponibilidad": "La selección cambia cada día; consultá la vitrina.",
+   "productos": [
+    {
+     "clave": "humeda-de-pistachos",
+     "nombre": "Húmeda de pistachos",
+     "descripcion": null,
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": true
+     },
+     "foto": {
+      "url": "assets/editorial/tortas-capas-cacao.webp",
+      "alt": "Porción de torta con capas oscuras y relleno cremoso",
+      "posicion": "50% 77%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "matilda",
+     "nombre": "Matilda",
+     "descripcion": null,
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": true
+     },
+     "foto": {
+      "url": "assets/matilda.webp",
+      "alt": "Matilda, porción de chocolate en capas sobre un plato azul",
+      "posicion": "53% 76%",
+      "ilustrativa": false
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "carrot-cake",
+     "nombre": "Carrot cake",
+     "descripcion": null,
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": true
+     },
+     "foto": {
+      "url": "assets/editorial/tortas-frutos-rojos.webp",
+      "alt": "Porción de cheesecake con cubierta de frutos rojos",
+      "posicion": "48% 53%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "red-velvet",
+     "nombre": "Red velvet",
+     "descripcion": null,
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": true
+     },
+     "foto": {
+      "url": "assets/torta-frutos.webp",
+      "alt": "Porción de cheesecake con frutos rojos en un plato",
+      "posicion": "55% 59%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "amanda",
+     "nombre": "Amanda",
+     "descripcion": null,
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": true
+     },
+     "foto": {
+      "url": "assets/editorial/tortas-capas-cacao.webp",
+      "alt": "Porción de torta con capas oscuras y relleno cremoso",
+      "posicion": "50% 77%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "banoffee",
+     "nombre": "Banoffee",
+     "descripcion": null,
+     "precios": {
+      "unico": null,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": true
+     },
+     "foto": {
+      "url": "assets/editorial/tortas-frutos-rojos.webp",
+      "alt": "Porción de cheesecake con cubierta de frutos rojos",
+      "posicion": "54% 53%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Laminados",
+   "slug": "laminados",
+   "recorrido": "para_comer",
+   "grupo": "Pastelería",
+   "avisoDisponibilidad": "Los fines de semana sacamos especiales — consultá y no te los pierdas.",
+   "productos": [
+    {
+     "clave": "croissant",
+     "nombre": "Croissant",
+     "descripcion": null,
+     "precios": {
+      "unico": 550000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/medialunas.webp",
+      "alt": "Vitrina de croissants dorados de Chálu",
+      "posicion": "center",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "medialuna-xl",
+     "nombre": "Medialuna XL",
+     "descripcion": null,
+     "precios": {
+      "unico": 390000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/medialunas.webp",
+      "alt": "Vitrina de croissants dorados de Chálu",
+      "posicion": "center",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "danesa-con-pastelera-y-frutas",
+     "nombre": "Danesa con pastelera y frutas",
+     "descripcion": null,
+     "precios": {
+      "unico": 730000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/v5/laminado_01_trenza_pastelera_y_ddl_ref.webp",
+      "alt": "Trenza con crema pastelera y dulce de leche",
+      "posicion": "center 57%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "pan-de-chocolate",
+     "nombre": "Pan de chocolate",
+     "descripcion": null,
+     "precios": {
+      "unico": 730000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/v5/laminado_06_croissants_colores.webp",
+      "alt": "Croissants de colores en una bandeja",
+      "posicion": "center 47%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "roll-de-pistacho-con-pastelera",
+     "nombre": "Roll de pistacho con pastelera",
+     "descripcion": null,
+     "precios": {
+      "unico": 700000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/v5/laminado_02_roll_pistacho.webp",
+      "alt": "Rolls de pistacho de Chálu sobre una tabla de madera",
+      "posicion": "center 45%",
+      "ilustrativa": false
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "roll-de-frambuesa-con-pastelera",
+     "nombre": "Roll de frambuesa con pastelera",
+     "descripcion": null,
+     "precios": {
+      "unico": 700000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/v5/laminado_06_croissants_colores.webp",
+      "alt": "Croissants de colores en una bandeja",
+      "posicion": "center 47%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "croissant-con-pastelera",
+     "nombre": "Croissant con pastelera",
+     "descripcion": null,
+     "precios": {
+      "unico": 780000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/v5/laminado_01_trenza_pastelera_y_ddl_ref.webp",
+      "alt": "Trenza con crema pastelera y dulce de leche",
+      "posicion": "center 57%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "croissant-con-dulce-de-leche",
+     "nombre": "Croissant con dulce de leche",
+     "descripcion": null,
+     "precios": {
+      "unico": 780000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/v5/laminado_01_trenza_pastelera_y_ddl_ref.webp",
+      "alt": "Trenza con crema pastelera y dulce de leche",
+      "posicion": "center 57%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "croissant-con-nutella",
+     "nombre": "Croissant con nutella",
+     "descripcion": null,
+     "precios": {
+      "unico": 850000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/medialunas.webp",
+      "alt": "Vitrina de croissants dorados de Chálu",
+      "posicion": "center",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Para empezar",
+   "slug": "dulce-de-cocina-para-empezar",
+   "recorrido": "para_comer",
+   "grupo": "Dulce de cocina",
+   "avisoDisponibilidad": null,
+   "productos": [
+    {
+     "clave": "tostadas",
+     "nombre": "Tostadas",
+     "descripcion": "Pan de masa madre o de molde con semillas, con dos dips a elección: queso, manteca, mermelada o dulce de leche.",
+     "precios": {
+      "unico": 790000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/tostado-mesa.webp",
+      "alt": "Sándwich tostado servido en un plato",
+      "posicion": "center 69%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "bowl-de-yogurt",
+     "nombre": "Bowl de yogurt",
+     "descripcion": "Yogurt natural de búfala, fruta de estación, granola casera, banana caramelizada y miel.",
+     "precios": {
+      "unico": 1100000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/dulce-frutos-mesa.webp",
+      "alt": "Plato dulce con frutos rojos y helado",
+      "posicion": "center 53%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Algo más dulce",
+   "slug": "dulce-de-cocina-algo-mas-dulce",
+   "recorrido": "para_comer",
+   "grupo": "Dulce de cocina",
+   "avisoDisponibilidad": null,
+   "productos": [
+    {
+     "clave": "french-toast",
+     "nombre": "French toast",
+     "descripcion": "Brioche pasado por huevos, leche y crema, dorado en manteca y caramelizado. Con fruta de estación, granola y helado.",
+     "precios": {
+      "unico": 1600000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/dulce-frutos-mesa.webp",
+      "alt": "Plato dulce con frutos rojos y helado",
+      "posicion": "center 53%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "cookie-con-helado",
+     "nombre": "Cookie con helado",
+     "descripcion": "Cookie brownie tibia, helado, salsa toffee y crocante de almendras.",
+     "precios": {
+      "unico": 1200000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/dulce-frutos-mesa.webp",
+      "alt": "Plato dulce con frutos rojos y helado",
+      "posicion": "center 53%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "De mostrador",
+   "slug": "salado-de-mostrador",
+   "recorrido": "para_comer",
+   "grupo": "Salado",
+   "avisoDisponibilidad": null,
+   "productos": [
+    {
+     "clave": "scon-de-queso",
+     "nombre": "Scón de queso",
+     "descripcion": null,
+     "precios": {
+      "unico": 720000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/tostado-mesa.webp",
+      "alt": "Sándwich tostado servido en un plato",
+      "posicion": "center 69%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "chipa",
+     "nombre": "Chipá",
+     "descripcion": null,
+     "precios": {
+      "unico": 520000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/mostrador-fosforitos.webp",
+      "alt": "Fosforitos hojaldrados con jamón y queso",
+      "posicion": "center 82%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "fosforito-con-jyq",
+     "nombre": "Fosforito con JYQ",
+     "descripcion": null,
+     "precios": {
+      "unico": 750000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/mostrador-fosforitos.webp",
+      "alt": "Fosforitos hojaldrados con jamón y queso",
+      "posicion": "center 82%",
+      "ilustrativa": false
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "scon-con-jyq",
+     "nombre": "Scón con JYQ",
+     "descripcion": null,
+     "precios": {
+      "unico": 780000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/tostado-mesa.webp",
+      "alt": "Sándwich tostado servido en un plato",
+      "posicion": "center 69%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "croissant-con-jyq",
+     "nombre": "Croissant con JYQ",
+     "descripcion": null,
+     "precios": {
+      "unico": 850000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/v5/laminado_03_croissant_jyq.webp",
+      "alt": "Croissant de jamón y queso de Chálu en un plato",
+      "posicion": "center 84%",
+      "ilustrativa": false
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Pan",
+   "slug": "pan",
+   "recorrido": "para_comer",
+   "grupo": "Salado",
+   "avisoDisponibilidad": "Con harinas orgánicas.",
+   "productos": [
+    {
+     "clave": "campo-de-masa-madre",
+     "nombre": "Campo de masa madre",
+     "descripcion": null,
+     "precios": {
+      "unico": 900000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": "Todos los días, hasta agotar stock.",
+     "diasDisponibles": null
+    },
+    {
+     "clave": "molde-integral-con-semillas",
+     "nombre": "Molde integral con semillas",
+     "descripcion": null,
+     "precios": {
+      "unico": 990000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": null,
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": "Solo los jueves, hasta agotar stock.",
+     "diasDisponibles": [
+      "jueves"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Almuerzos",
+   "slug": "almuerzos",
+   "recorrido": "para_comer",
+   "grupo": "Salado",
+   "avisoDisponibilidad": "12 a 16 hs.",
+   "productos": [
+    {
+     "clave": "wrap-caesar",
+     "nombre": "Wrap Caesar",
+     "descripcion": "Con papines horneados o mix de verdes. En tortilla integral, relleno de pollo horneado, queso sardo, lechuga, rúcula y croutones. Sale con dip de aderezo casero.",
+     "precios": {
+      "unico": 1700000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/sandwich-caprese.webp",
+      "alt": "Detalle de un sándwich con tomates y pesto",
+      "posicion": "center 55%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "wrap-veggie",
+     "nombre": "Wrap Veggie",
+     "descripcion": "Con papines horneados o mix de verdes. En tortilla integral, relleno de huevos revueltos, espinaca, cebolla asada y champignones. Sale con dip de lactonesa de ajo.",
+     "precios": {
+      "unico": 1700000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/sandwich-caprese.webp",
+      "alt": "Detalle de un sándwich con tomates y pesto",
+      "posicion": "center 55%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "ensalada-caesar",
+     "nombre": "Ensalada Caesar",
+     "descripcion": "Mix de verdes, croutones, pollo horneado, panceta crocante, queso sardo y aderezo casero.",
+     "precios": {
+      "unico": 1700000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/mesa-almuerzos.webp",
+      "alt": "Plato de Chálu con hojas verdes y huevo",
+      "posicion": "center 46%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "ensalada-tibia",
+     "nombre": "Ensalada tibia",
+     "descripcion": "Espinaca, coliflor, boniato, cebolla morada y garbanzos tostados, con palta, huevo soft, vinagreta, alioli de cilantro y hierbas.",
+     "precios": {
+      "unico": 1700000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/mesa-almuerzos.webp",
+      "alt": "Plato de Chálu con hojas verdes y huevo",
+      "posicion": "center 46%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "club-sandwich",
+     "nombre": "Club Sandwich",
+     "descripcion": "Con papines horneados o mix de verdes. En nuestro pan brioche, con pollo horneado, lechuga, tomate, panceta crocante, cheddar y aderezo de mostaza suave.",
+     "precios": {
+      "unico": 1990000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/tostado-mesa.webp",
+      "alt": "Sándwich tostado servido en un plato",
+      "posicion": "center 69%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Prensados",
+   "slug": "de-cocina-prensados",
+   "recorrido": "para_comer",
+   "grupo": "De cocina",
+   "avisoDisponibilidad": "Todo el día.",
+   "productos": [
+    {
+     "clave": "sandwich-prensado",
+     "nombre": "Sandwich prensado",
+     "descripcion": "En pan brioche, relleno de lomito y cheddar.",
+     "precios": {
+      "unico": 1200000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/tostado-mesa.webp",
+      "alt": "Sándwich tostado servido en un plato",
+      "posicion": "center 69%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "medialuna-prensada",
+     "nombre": "Medialuna prensada",
+     "descripcion": "Con jamón y queso.",
+     "precios": {
+      "unico": 870000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/medialuna-prensada.webp",
+      "alt": "Medialuna prensada de Chálu",
+      "posicion": "center 38%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "chipa-prensado",
+     "nombre": "Chipá prensado",
+     "descripcion": "Nuestro clásico chipá, relleno de lomito y queso cheddar.",
+     "precios": {
+      "unico": 880000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/tostado-mesa.webp",
+      "alt": "Sándwich tostado servido en un plato",
+      "posicion": "center 69%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Tostados y ciabatta",
+   "slug": "de-cocina-tostados-y-ciabatta",
+   "recorrido": "para_comer",
+   "grupo": "De cocina",
+   "avisoDisponibilidad": "Todo el día.",
+   "productos": [
+    {
+     "clave": "tostado-gratinado",
+     "nombre": "Tostado gratinado",
+     "descripcion": "En pan brioche, relleno con jamón y queso, y gratinado con queso arriba.",
+     "precios": {
+      "unico": 1200000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/tostado-mesa.webp",
+      "alt": "Sándwich tostado servido en un plato",
+      "posicion": "center 69%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "tostado-clasico",
+     "nombre": "Tostado clásico",
+     "descripcion": "En pan de masa madre, con jamón y queso.",
+     "precios": {
+      "unico": 1200000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/v5/salado_03_tostado_jyq_con_exprimido.webp",
+      "alt": "Tostado servido con exprimido",
+      "posicion": "center 75%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "tostado-caprese",
+     "nombre": "Tostado caprese",
+     "descripcion": "En pan semi integral, con queso, cherrys asados y pesto, sale gratinado con queso.",
+     "precios": {
+      "unico": 1400000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/sandwich-caprese.webp",
+      "alt": "Detalle de un sándwich con tomates y pesto",
+      "posicion": "center 55%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "ciabatta",
+     "nombre": "Ciabatta",
+     "descripcion": "Pan de larga fermentación, relleno de queso parmesano, rúcula selvática y jamón crudo.",
+     "precios": {
+      "unico": 1550000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/sandwich-caprese.webp",
+      "alt": "Detalle de un sándwich con tomates y pesto",
+      "posicion": "center 55%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  },
+  {
+   "nombre": "Tostones y bowl",
+   "slug": "de-cocina-tostones-y-bowl",
+   "recorrido": "para_comer",
+   "grupo": "De cocina",
+   "avisoDisponibilidad": "Todo el día.",
+   "productos": [
+    {
+     "clave": "toston-de-palta",
+     "nombre": "Tostón de palta",
+     "descripcion": "En pan de masa madre semi integral, con queso crema, huevos revueltos y palta.",
+     "precios": {
+      "unico": 1400000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/toston-palta.webp",
+      "alt": "Tostón de Chálu con palta",
+      "posicion": "center 60%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "toston-vegano",
+     "nombre": "Tostón vegano",
+     "descripcion": "En pan de masa madre semi integral, con humus de remolacha casero, palta, rúcula selvática, cherrys, rabanitos y oliva.",
+     "precios": {
+      "unico": 1400000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/toston-palta.webp",
+      "alt": "Tostón de Chálu con palta",
+      "posicion": "center 60%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    },
+    {
+     "clave": "super-bowl",
+     "nombre": "Super Bowl",
+     "descripcion": "Tostada de pan de masa madre, huevos revueltos, tomates cherrys, palta, panceta crocante y dip",
+     "precios": {
+      "unico": 1650000,
+      "S": null,
+      "M": null,
+      "L": null,
+      "sinEtiquetar": null,
+      "pendiente": false
+     },
+     "foto": {
+      "url": "assets/editorial/mesa-almuerzos.webp",
+      "alt": "Plato de Chálu con hojas verdes y huevo",
+      "posicion": "center 46%",
+      "ilustrativa": true
+     },
+     "disponible": true,
+     "motivoNoDisponible": null,
+     "vuelve": null,
+     "notaDisponibilidad": null,
+     "diasDisponibles": null
+    }
+   ]
+  }
+ ],
+ "combos": [
+  {
+   "nombre": "Brunch para dos",
+   "slug": "brunch-para-dos",
+   "descripcion": null,
+   "precio": 4900000,
+   "precioPendiente": false,
+   "franja": null,
+   "diasDisponibles": null,
+   "enFranjaAhora": true,
+   "items": [
+    {
+     "nombre": "bebidas a elección",
+     "cantidad": 2
+    },
+    {
+     "nombre": "porción de torta",
+     "cantidad": 1
+    },
+    {
+     "nombre": "laminado a elección",
+     "cantidad": 1
+    },
+    {
+     "nombre": "scón relleno",
+     "cantidad": 1
+    },
+    {
+     "nombre": "mini exprimidos",
+     "cantidad": 2
+    }
+   ]
+  }
+ ]
+}

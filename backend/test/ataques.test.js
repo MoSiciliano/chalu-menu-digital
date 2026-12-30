@@ -68,7 +68,7 @@ describe('fugas', () => {
     JSON.stringify(r.json, (k, v) => { if (k && !/^\d+$/.test(k)) claves.add(k); return v; });
     const permitidas = ['negocio', 'nombre', 'slug', 'instagram', 'sucursal', 'id', 'direccion', 'horario', 'generadoEn', 'categorias', 'recorrido', 'grupo',
       'avisoDisponibilidad', 'productos', 'descripcion', 'precios', 'unico', 'S', 'M', 'L', 'pendiente', 'foto', 'disponible', 'motivoNoDisponible',
-      'notaDisponibilidad', 'diasDisponibles', 'combos', 'precio', 'precioPendiente', 'franja', 'enFranjaAhora', 'items', 'cantidad'];
+      'notaDisponibilidad', 'diasDisponibles', 'combos', 'precio', 'precioPendiente', 'franja', 'enFranjaAhora', 'clave', 'sinEtiquetar', 'vuelve', 'url', 'alt', 'posicion', 'ilustrativa', 'items', 'cantidad'];
     assert.deepEqual([...claves].filter((k) => !permitidas.includes(k)), []);
     assert.ok(!r.texto.includes(a.id), 'el id interno del negocio no hace falta');
   });

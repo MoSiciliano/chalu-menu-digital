@@ -1,0 +1,32 @@
+/* patrones/cartel.css — avisos de carga y de error, y categorías nuevas. */
+[data-carta="cargando"] #route-content,
+[data-carta="error"] #route-content { display: none; }
+
+[data-cartel]:not([hidden]), .sin-js {
+  display: grid;
+  gap: .9rem;
+  justify-items: center;
+  padding: 1.6rem clamp(1.125rem, 6vw, 3rem);
+  background: var(--pink);
+  color: var(--wine);
+  text-align: center;
+  font: 600 1.05rem/1.4 var(--tipo-lista);
+}
+:is([data-cartel], .sin-js) p { margin: 0; text-wrap: balance; }
+[data-cartel] button {
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wine);
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.categoria-nueva {
+  padding: 1.6rem clamp(1.125rem, 6vw, 3rem);
+  background: var(--cream);
+  color: var(--wine);
+}
+.categoria-nueva h3 { font: 850 2.15rem/1.05 var(--tipo-titulo); letter-spacing: -.035em; margin: 0 0 .6rem; }

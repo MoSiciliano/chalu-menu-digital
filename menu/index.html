@@ -1,23 +1,32 @@
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" data-carta="cargando">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9ecdf"><meta name="description" content="Acompañá a Chálu. Café, sabores de temporada y un encuentro con nuestra pastelería.">
+<!-- La carta solo ejecuta sus propios archivos. Al publicar: la dirección de la API
+     va en connect-src y en data-api del body, las dos iguales. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' http://localhost:3000; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>¿Entramos? · Chálu</title>
 <link rel="icon" href="assets/explorador.webp" type="image/webp">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="patrones/topbar.css"><link rel="stylesheet" href="patrones/indice.css"><link rel="stylesheet" href="patrones/entrada.css"><link rel="stylesheet" href="patrones/orbita-cafe.css"><link rel="stylesheet" href="patrones/escena-tamanos.css"><link rel="stylesheet" href="patrones/lista-productos.css"><link rel="stylesheet" href="patrones/explorador-productos.css"><link rel="stylesheet" href="patrones/escena-cookies.css"><link rel="stylesheet" href="patrones/carrusel-tortas.css"><link rel="stylesheet" href="patrones/foto-editorial.css"><link rel="stylesheet" href="patrones/chapter-links.css"><link rel="stylesheet" href="patrones/puente-bebidas.css"><link rel="stylesheet" href="patrones/journey-progress.css"><link rel="stylesheet" href="patrones/narrativa.css"><link rel="stylesheet" href="chalu.css"><script src="arranque.js" defer></script><script src="exploradores-data.js" defer></script><script src="menu-data.js" defer></script><script src="carta.js" defer></script>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="patrones/topbar.css"><link rel="stylesheet" href="patrones/indice.css"><link rel="stylesheet" href="patrones/entrada.css"><link rel="stylesheet" href="patrones/orbita-cafe.css"><link rel="stylesheet" href="patrones/escena-tamanos.css"><link rel="stylesheet" href="patrones/lista-productos.css"><link rel="stylesheet" href="patrones/explorador-productos.css"><link rel="stylesheet" href="patrones/escena-cookies.css"><link rel="stylesheet" href="patrones/carrusel-tortas.css"><link rel="stylesheet" href="patrones/foto-editorial.css"><link rel="stylesheet" href="patrones/chapter-links.css"><link rel="stylesheet" href="patrones/puente-bebidas.css"><link rel="stylesheet" href="patrones/journey-progress.css"><link rel="stylesheet" href="patrones/narrativa.css"><link rel="stylesheet" href="chalu.css">
+<link rel="stylesheet" href="patrones/cartel.css">
+<script src="nucleo/arranque.js" defer></script>
+<script src="nucleo/datos.js" defer></script>
+<script src="nucleo/listas.js" defer></script>
+<script src="carta.js" defer></script>
 <script src="cookies.js" defer></script>
 <script src="tortas.js" defer></script>
-<script src="fotos-productos.js" defer></script>
 <script src="explorador-productos.js" defer></script>
+<script src="chalu-editorial.js" defer></script>
+<script src="gastronomia.js" defer></script>
 </head>
-<body>
+<body data-negocio="chalu" data-api="http://localhost:3000" data-pasos="listas carta cookies tortas explorador editorial narrativa">
 <a class="skip" href="#consulta">Saltar a los cafés y precios</a>
 <div class="experience">
 <header class="topbar"><a href="#inicio" class="wordmark" aria-label="Chálu, volver al comienzo">CHÁLU<span>PASTELERÍA Y CAFÉ</span></a><button id="open-index" aria-haspopup="dialog" aria-controls="indice" aria-expanded="false">Índice <span aria-hidden="true">—</span></button></header>
 <main id="recorrido"><section id="inicio" class="entry61"><div class="grid-paper" aria-hidden="true"></div><div class="entry-brand"><img src="assets/chico-saluda-entero.webp" alt="" width="181" height="420" class="entry-host" data-narrative="welcome"><h1>CHÁLU</h1><p>Un café. Algo rico. Un ratito.</p></div><h2>¿Por dónde<br>empezás?</h2><div class="entry-choices"><button type="button" data-route="food">Para comer <span aria-hidden="true">↗</span></button><button type="button" data-route="drinks">Para tomar algo <span aria-hidden="true">↗</span></button>
-<button type="button" data-route="combos">Combos <span aria-hidden="true">↗</span></button></div><p class="entry-note">Elegí por dónde empezar.<br>Después seguís con el resto de la carta.</p></section><div id="route-content"><div id="drinks-route"><section id="cafe" class="coffee61" aria-labelledby="coffee61-title"><p class="eyebrow61">CAFÉ · A TU MANERA</p><h2 id="coffee61-title">¿Cómo te<br>gusta el café?</h2><div id="coffee-arc" class="orbit61" role="group" aria-label="Explorar cafés: tocá una taza o deslizá horizontalmente"><div class="orbit-line61" aria-hidden="true"></div><div id="coffee-options"></div></div><div class="orbit-controls61"><button id="previous-coffee" aria-label="Café anterior">Anterior</button><span>Tocá o deslizá</span><button id="next-coffee" aria-label="Café siguiente">Siguiente</button></div><div class="selected61" aria-live="polite" aria-atomic="true">
+<button type="button" data-route="combos">Combos <span aria-hidden="true">↗</span></button></div><p class="entry-note">Elegí por dónde empezar.<br>Después seguís con el resto de la carta.</p></section><div data-cartel role="status" hidden></div><noscript><div class="sin-js"><p>Para ver la carta hace falta JavaScript.</p></div></noscript><div id="route-content"><div id="drinks-route"><section id="cafe" data-bloque class="coffee61" aria-labelledby="coffee61-title"><p class="eyebrow61">CAFÉ · A TU MANERA</p><h2 id="coffee61-title">¿Cómo te<br>gusta el café?</h2><div id="coffee-arc" class="orbit61" role="group" aria-label="Explorar cafés: tocá una taza o deslizá horizontalmente"><div class="orbit-line61" aria-hidden="true"></div><div id="coffee-options"></div></div><div class="orbit-controls61"><button id="previous-coffee" aria-label="Café anterior">Anterior</button><span>Tocá o deslizá</span><button id="next-coffee" aria-label="Café siguiente">Siguiente</button></div><div class="selected61" aria-live="polite" aria-atomic="true">
   <h3 id="selected-coffee"></h3>
   <p id="selected-description"></p>
   <div class="coffee-selection-meta">
@@ -39,7 +48,7 @@
   </div>
   <p class="scheme-note61">Tazas ilustrativas. Proporciones orientativas, sin medidas exactas.</p>
 </section>
-<div id="consulta" class="quick61"><h3>Los de siempre.<br>Bien hechos.</h3><p>Todos los cafés y tamaños, a la vista.</p><div id="quick-list"></div></div><div class="drinks-bridge"><p>¿Algo distinto?</p><button data-menu="especiales">Especiales <span aria-hidden="true">↗</span></button><button data-menu="sin-cafe">Sin café <span aria-hidden="true">↗</span></button><button data-menu="te">Té <span aria-hidden="true">↗</span></button></div></section><section class="more63" aria-labelledby="more63-title"><p class="beverage-kicker63">PARA TOMAR ALGO</p><h2 id="more63-title">Más bebidas.</h2><section id="especiales" class="beverage-group63" aria-labelledby="especiales-title63"><h3 id="especiales-title63">Especiales</h3><p class="beverage-note63">Tamaño L</p><ul class="beverage-list63"><li><span>Caramel Latte</span><strong>$7.600</strong></li><li><span>Capu de Avellanas</span><strong>$7.600</strong></li><li><span>Nutelatte</span><strong>$7.600</strong></li><li><span>Latte Pistacho</span><strong>$7.600</strong></li></ul></section><section id="sin-cafe" class="beverage-group63" aria-labelledby="sin-cafe-title63"><h3 id="sin-cafe-title63">Sin café</h3><p class="beverage-note63">Chocochalu: fría o caliente.</p><ul class="beverage-list63"><li><span>Chocochalu</span><strong>$7.500</strong></li><li><span>Limonada</span><strong>$6.000</strong></li><li><span>Pink Limonada</span><strong>$6.000</strong></li><li><span>Limonada de Frutos Rojos</span><strong>$6.000</strong></li><li><span>Exprimido de Naranjas</span><strong>$6.000</strong></li><li><span>Smoothie Maracuyá</span><strong>$8.000</strong></li><li><span>Smoothie Frutos Rojos</span><strong>$8.000</strong></li><li><span>Licuados</span><strong>$8.000</strong></li><li><span>Agua o Gaseosa</span><strong>$4.300</strong></li></ul></section><section id="te" class="beverage-group63" aria-labelledby="te-title63"><h3 id="te-title63">Té</h3><p class="beverage-note63">Fríos o calientes.</p><ul class="beverage-list63"><li><span>Matcha Latte</span><strong>$7.500</strong></li><li><span>Frutas de la Patagonia</span><strong>$5.000</strong></li><li><span>Chai Latte</span><strong>$5.000</strong></li><li><span>Blend de Chocolate y Naranja</span><strong>$5.000</strong></li><li><span>Ananá y Coco</span><strong>$5.000</strong></li><li><span>Té Verde</span><strong>$5.000</strong></li><li><span>Té Negro</span><strong>$5.000</strong></li><li><span>Té Hibiscus</span><strong>$5.000</strong></li></ul></section></section><section id="season-host" class="season63" aria-labelledby="season-title"><p class="beverage-kicker63">OTROS SABORES</p><h2 id="season-title">De temporada.</h2><div class="season-art63"><img class="season-girl63" src="assets/chica-asoma.webp" alt="La chica se asoma detrás de la fotografía"><figure><img src="assets/temporada.webp" alt="Bebidas frutales en una mesa de Chálu, referencia visual de la categoría" loading="lazy"></figure><img class="season-hands63" src="assets/chica-asoma.webp" alt="" aria-hidden="true"></div><p class="beverage-note63">Una imagen de nuestros sabores. Tamaño L.</p><ul class="beverage-list63"><li><span>Latte de Lavanda</span><strong>$8.000</strong></li><li><span>Latte de Chocotorta</span><strong>$8.000</strong></li><li><span>Strawbery Matcha</span><strong>$8.000</strong></li><li><span>Strawbery Milkshake</span><strong>$9.000</strong></li><li><span>Dulce de Leche Milkshake</span><strong>$9.000</strong></li></ul></section></div><div id="combos-route"><section id="desayunos" class="breakfast62" aria-labelledby="breakfast62-title" tabindex="-1"><p class="food-kicker62">EL RECORRIDO SIGUE</p><h2 id="breakfast62-title">Combos /<br>Desayunos</h2><p class="breakfast-time62">7:30 a 11 hs.</p><p class="breakfast-includes62">Incluyen bebida <strong>(Latte, Capu o Chocochalu)</strong> + mini exprimido.</p><ul class="food-list62"><li><span>Tostón de Palta</span><strong>$17.000</strong></li><li><span>Medialuna XL</span><strong>$9.000</strong></li><li><span>Tostado Clásico</span><strong>$15.000</strong></li><li><span>Yogurt</span><strong>$14.000</strong></li><li><span>Super Bowl</span><strong>$19.000</strong></li><li><span>Chipá</span><strong>$8.900</strong></li><li><span>Croissant con JYQ</span><strong>$11.500</strong></li></ul></section>
+<div id="consulta" class="quick61"><h3>Los de siempre.<br>Bien hechos.</h3><p>Todos los cafés y tamaños, a la vista.</p><div id="quick-list" data-categoria="cafe" data-forma="tamanos" data-titulo="Cafés y precios por tamaño"></div></div><div class="drinks-bridge"><p>¿Algo distinto?</p><button data-menu="especiales">Especiales <span aria-hidden="true">↗</span></button><button data-menu="sin-cafe">Sin café <span aria-hidden="true">↗</span></button><button data-menu="te">Té <span aria-hidden="true">↗</span></button></div></section><section class="more63" data-bloque aria-labelledby="more63-title"><p class="beverage-kicker63">PARA TOMAR ALGO</p><h2 id="more63-title">Más bebidas.</h2><section id="especiales" data-bloque class="beverage-group63" aria-labelledby="especiales-title63"><h3 id="especiales-title63" data-nombre="especiales">Especiales</h3><p class="beverage-note63" data-aviso="especiales"></p><ul class="beverage-list63" data-categoria="especiales" data-detalle="chalu-description"></ul></section><section id="sin-cafe" data-bloque class="beverage-group63" aria-labelledby="sin-cafe-title63"><h3 id="sin-cafe-title63" data-nombre="sin-cafe">Sin café</h3><p class="beverage-note63" data-aviso="sin-cafe"></p><ul class="beverage-list63" data-categoria="sin-cafe" data-detalle="chalu-description"></ul></section><section id="te" data-bloque class="beverage-group63" aria-labelledby="te-title63"><h3 id="te-title63" data-nombre="te">Té</h3><p class="beverage-note63" data-aviso="te"></p><ul class="beverage-list63" data-categoria="te" data-detalle="chalu-description"></ul></section></section><section id="season-host" data-bloque class="season63" aria-labelledby="season-title"><p class="beverage-kicker63">OTROS SABORES</p><h2 id="season-title" data-nombre="temporada">De temporada.</h2><div class="season-art63"><img class="season-girl63" src="assets/chica-asoma.webp" alt="La chica se asoma detrás de la fotografía"><figure><img src="assets/temporada.webp" alt="Bebidas frutales en una mesa de Chálu, referencia visual de la categoría" loading="lazy"></figure><img class="season-hands63" src="assets/chica-asoma.webp" alt="" aria-hidden="true"></div><p class="beverage-note63" data-aviso="temporada"></p><ul class="beverage-list63" data-categoria="temporada" data-detalle="chalu-description"></ul></section></div><div id="combos-route"><section id="desayunos" data-bloque class="breakfast62" aria-labelledby="breakfast62-title" tabindex="-1"><p class="food-kicker62">EL RECORRIDO SIGUE</p><h2 id="breakfast62-title">Combos /<br>Desayunos</h2><p class="breakfast-time62"></p><p class="breakfast-includes62"></p><ul class="food-list62" data-categoria="desayunos" data-detalle="chalu-description"></ul></section>
 </div>
 <div id="food-route">
   <section id="comida" class="food-choice" aria-labelledby="food-choice-title" tabindex="-1">
@@ -61,9 +70,9 @@
   </section>
   <div id="food-groups">
     <div id="dulce" aria-label="Dulce" role="region" tabindex="-1">
-<section id="pasteleria" class="pastry62" aria-labelledby="pastry62-title"><header class="food-entry62"><p class="food-kicker62">PARA COMER</p><h2 id="pastry62-title">Pastelería<br>y laminados.</h2><p>Entre capas, migas<br>y algo recién hecho.</p><p class="food-next62">Y después, desayunos de 7:30 a 11 hs.</p></header><aside class="availability62" aria-label="Disponibilidad de pastelería"><strong>Cada día, una selección.</strong><p>La producción cambia todos los días. Estas son algunas de las cosas que preparamos; consultá la vitrina para conocer la selección de hoy.</p><p>Las fotos son representativas.</p></aside>
-<article id="cookies" class="food-group62">
-  <div class="food-heading62"><h3 id="cookies-title">Cookies</h3></div>
+<section id="pasteleria" data-bloque class="pastry62" aria-labelledby="pastry62-title"><header class="food-entry62"><p class="food-kicker62">PARA COMER</p><h2 id="pastry62-title">Pastelería<br>y laminados.</h2><p>Entre capas, migas<br>y algo recién hecho.</p><p class="food-next62">Y después, desayunos de 7:30 a 11 hs.</p></header><aside class="availability62" aria-label="Disponibilidad de pastelería"><p data-aviso="cookies"></p></aside>
+<article id="cookies" data-bloque class="food-group62">
+  <div class="food-heading62"><h3 id="cookies-title" data-nombre="cookies">Cookies</h3></div>
   <div class="cookie-scene">
     <div class="cookie-guide" hidden>
       <img src="assets/chica-cookie.webp" alt="" width="560" height="700">
@@ -72,10 +81,10 @@
     <div class="cookie-photo">
       <img src="assets/editorial/cookies-vitrina.webp" alt="Cuatro cookies de Chálu en platos individuales" width="522" height="448" loading="lazy">
       <div class="cookie-hotspots" role="group" aria-labelledby="cookies-title" hidden>
-        <button type="button" data-cookie="red-velvet" aria-labelledby="cookie-red-velvet" aria-pressed="false"></button>
-        <button type="button" data-cookie="brownie" aria-labelledby="cookie-brownie" aria-pressed="false"></button>
-        <button type="button" data-cookie="pistachos" aria-labelledby="cookie-pistachos" aria-pressed="false"></button>
-        <button type="button" data-cookie="clasica" aria-labelledby="cookie-clasica" aria-pressed="false"></button>
+        <button type="button" data-cookie="red-velvet" data-clave="red-velvet-con-centro-de-queso-crema" aria-pressed="false"></button>
+        <button type="button" data-cookie="brownie" data-clave="brownie" aria-pressed="false"></button>
+        <button type="button" data-cookie="pistachos" data-clave="pistachos-con-centro-de-crema-de-pistachos" aria-pressed="false"></button>
+        <button type="button" data-cookie="clasica" data-clave="clasica" aria-pressed="false"></button>
       </div>
       <svg class="cookie-pointer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <path data-for="red-velvet" d="M29 23 Q21 26 19 34 M17 31 L19 34 L23 32"/>
@@ -86,19 +95,12 @@
       <p class="cookie-annotation ink-note" role="status" aria-atomic="true"><span></span><strong></strong></p>
     </div>
   </div>
-  <ul class="food-list62"><li id="cookie-clasica"><span>Clásica</span><strong>$5.200</strong></li><li id="cookie-brownie"><span>Brownie</span><strong>$5.200</strong></li><li id="cookie-pistachos"><span>Pistachos con centro de crema de pistachos</span><strong>$6.800</strong></li><li id="cookie-red-velvet"><span>Red velvet con centro de queso crema</span><strong>$6.300</strong></li></ul>
+  <ul class="food-list62" data-categoria="cookies"></ul>
 </article>
-<article id="tortas" class="food-group62"><h3>Tortas y porciones</h3><figure class="tortas-gallery">
-  <ul class="tortas-track" id="tortas-fotos" tabindex="0" aria-label="Fotos de tortas, deslizá para ver más">
-    <li data-variety="Matilda"><img src="assets/matilda.webp" alt="Matilda, porción de chocolate en capas sobre un plato azul" loading="lazy" width="516" height="490" style="object-position:53% 76%"></li>
-    <li data-variety="Húmeda de pistachos" data-illustrative><img src="assets/editorial/tortas-capas-cacao.webp" alt="Porción de torta con capas oscuras y relleno cremoso" loading="lazy" width="391" height="471" style="object-position:50% 77%"></li>
-    <li data-variety="Carrot cake" data-illustrative><img src="assets/editorial/tortas-frutos-rojos.webp" alt="Porción de cheesecake con cubierta de frutos rojos" loading="lazy" width="472" height="362" style="object-position:48% 53%"></li>
-    <li data-variety="Red velvet" data-illustrative><img src="assets/torta-frutos.webp" alt="Porción de cheesecake con frutos rojos en un plato" loading="lazy" width="491" height="453" style="object-position:55% 59%"></li>
-    <li data-variety="Amanda" data-illustrative><img src="assets/editorial/tortas-capas-cacao.webp" alt="Porción de torta con capas oscuras y relleno cremoso" loading="lazy" width="391" height="471" style="object-position:50% 77%"></li>
-    <li data-variety="Banoffee" data-illustrative><img src="assets/editorial/tortas-frutos-rojos.webp" alt="Porción de cheesecake con cubierta de frutos rojos" loading="lazy" width="472" height="362" style="object-position:54% 53%"></li>
-  </ul>
+<article id="tortas" data-bloque class="food-group62"><h3 data-nombre="tortas">Tortas</h3><figure class="tortas-gallery">
+  <ul class="tortas-track" id="tortas-fotos" tabindex="0" aria-label="Fotos de tortas, deslizá para ver más"></ul>
   <figcaption class="tortas-editorial-caption">
-    <p class="tortas-label"><span data-tortas-caption>Matilda</span><span data-tortas-credit hidden>Imagen ilustrativa del prototipo</span></p>
+    <p class="tortas-label"><span data-tortas-caption></span><span data-tortas-credit hidden>Imagen ilustrativa del prototipo</span></p>
     <div class="tortas-controls">
       <div class="tortas-positions" role="group" aria-label="Elegir foto de tortas" hidden></div>
       <button type="button" class="tortas-autoplay" aria-label="Pausar reproducción automática" aria-controls="tortas-fotos" hidden>
@@ -107,118 +109,58 @@
     </div>
     <span class="tortas-observer" data-narrative="discover" aria-hidden="true"><img src="assets/chica-asoma.webp" alt="" width="375" height="768"></span>
   </figcaption>
-</figure><p class="food-caption62">Algunas de las que preparamos.</p><p>La selección cambia cada día; consultá la vitrina.</p><ul class="food-list62"><li data-tortas-variety="Húmeda de pistachos"><span>Húmeda de pistachos</span><strong>Precio pendiente</strong></li><li data-tortas-variety="Matilda"><span>Matilda</span><strong>Precio pendiente</strong></li><li data-tortas-variety="Carrot cake"><span>Carrot cake</span><strong>Precio pendiente</strong></li><li data-tortas-variety="Red velvet"><span>Red velvet</span><strong>Precio pendiente</strong></li><li data-tortas-variety="Amanda"><span>Amanda</span><strong>Precio pendiente</strong></li><li data-tortas-variety="Banoffee"><span>Banoffee</span><strong>Precio pendiente</strong></li></ul></article>
-<article id="laminados" class="food-group62"><h3>Laminados</h3><p class="food-caption62">Capas de paciencia. Y de cosas ricas.</p><ul class="food-list62"><li data-product="croissant"><span>Croissant</span><strong>$5.500</strong></li><li data-product="medialuna-xl"><span>Medialuna XL</span><strong>$3.900</strong></li><li data-product="danesa-con-pastelera-y-frutas"><span>Danesa con pastelera y frutas</span><strong>$7.300</strong></li><li data-product="pan-de-chocolate"><span>Pan de chocolate</span><strong>$7.300</strong></li><li data-product="roll-de-pistacho-con-pastelera"><span>Roll de pistacho con pastelera</span><strong>$7.000</strong></li><li data-product="roll-de-frambuesa-con-pastelera"><span>Roll de frambuesa con pastelera</span><strong>$7.000</strong></li><li data-product="croissant-con-pastelera"><span>Croissant con pastelera</span><strong>$7.800</strong></li><li data-product="croissant-con-dulce-de-leche"><span>Croissant con dulce de leche</span><strong>$7.800</strong></li><li data-product="croissant-con-nutella"><span>Croissant con nutella</span><strong>$8.500</strong></li></ul><p class="food-caption62">Los fines de semana sacamos especiales — consultá y no te los pierdas.</p></article></section>
-      <section id="dulce-de-cocina" class="chalu-sweet-kitchen gastro" aria-labelledby="dulce-de-cocina-title">
+</figure><p class="food-caption62">Algunas de las que preparamos.</p><p>La selección cambia cada día; consultá la vitrina.</p><ul class="food-list62" data-categoria="tortas"></ul></article>
+<article id="laminados" data-bloque data-explorador class="food-group62"><h3 data-nombre="laminados">Laminados</h3><p class="food-caption62">Capas de paciencia. Y de cosas ricas.</p><ul class="food-list62" data-categoria="laminados"></ul><p class="food-caption62">Los fines de semana sacamos especiales — consultá y no te los pierdas.</p></article></section>
+      <section id="dulce-de-cocina" data-bloque data-explorador class="chalu-sweet-kitchen gastro" aria-labelledby="dulce-de-cocina-title">
         <header class="gastro-sweet-heading">
           <h2 id="dulce-de-cocina-title">Dulce<br>de cocina</h2>
         </header>
-        <h3 class="gastro-group-title">Para empezar</h3>
-        <ul class="food-list62 chalu-price-list">
-          <li data-product="tostadas"><span>Tostadas</span><strong>$7.900</strong><p class="chalu-description">Pan de masa madre o de molde con semillas, con dos dips a elección: queso, manteca, mermelada o dulce de leche.</p></li>
-          <li data-product="bowl-de-yogurt"><span>Bowl de yogurt</span><strong>$11.000</strong><p class="chalu-description">Yogurt natural de búfala, fruta de estación, granola casera, banana caramelizada y miel.</p></li>
-        </ul>
-        <h3 class="gastro-group-title">Algo más dulce</h3>
-        <ul class="food-list62 chalu-price-list">
-          <li data-product="french-toast"><span>French toast</span><strong>$16.000</strong><p class="chalu-description">Brioche pasado por huevos, leche y crema, dorado en manteca y caramelizado. Con fruta de estación, granola y helado.</p></li>
-          <li data-product="cookie-con-helado"><span>Cookie con helado</span><strong>$12.000</strong><p class="chalu-description">Cookie brownie tibia, helado, salsa toffee y crocante de almendras.</p></li>
-        </ul>
+        <h3 class="gastro-group-title" data-nombre="dulce-de-cocina-para-empezar">Para empezar</h3>
+        <ul class="food-list62 chalu-price-list" data-categoria="dulce-de-cocina-para-empezar" data-detalle="chalu-description"></ul>
+        <h3 class="gastro-group-title" data-nombre="dulce-de-cocina-algo-mas-dulce">Algo más dulce</h3>
+        <ul class="food-list62 chalu-price-list" data-categoria="dulce-de-cocina-algo-mas-dulce" data-detalle="chalu-description"></ul>
       </section>
     </div>
-    <section id="salado" class="chapter-links" aria-labelledby="salado-title" tabindex="-1">
+    <section id="salado" data-bloque class="chapter-links" aria-labelledby="salado-title" tabindex="-1">
       <h2 id="salado-title">Salado</h2>
-      <section id="salado-de-mostrador" class="food-group62 gastro" aria-labelledby="mostrador-title">
+      <section id="salado-de-mostrador" data-bloque data-explorador class="food-group62 gastro" aria-labelledby="mostrador-title">
         <header class="gastro-counter-heading">
-          <h3 id="mostrador-title">De mostrador</h3>
+          <h3 id="mostrador-title" data-nombre="salado-de-mostrador">De mostrador</h3>
         </header>
-        <ul class="food-list62">
-          <li data-product="scon-de-queso"><span>Scón de queso</span><strong>$7.200</strong>
-          </li>
-          <li data-product="chipa"><span>Chipá</span><strong>$5.200</strong>
-          </li>
-          <li data-product="fosforito-con-jyq"><span>Fosforito con JYQ</span><strong>$7.500</strong>
-          </li>
-          <li data-product="scon-con-jyq"><span>Scón con JYQ</span><strong>$7.800</strong>
-          </li>
-          <li data-product="croissant-con-jyq"><span>Croissant con JYQ</span><strong>$8.500</strong>
-          </li>
-        </ul>
+        <ul class="food-list62" data-categoria="salado-de-mostrador"></ul>
       </section>
-      <section id="pan" class="food-group62 gastro" aria-labelledby="pan-title">
+      <section id="pan" data-bloque class="food-group62 gastro" aria-labelledby="pan-title">
         <header class="gastro-bread-heading">
           <span class="grid-paper" aria-hidden="true"></span>
-          <h3 id="pan-title">Pan</h3>
-          <p>Con harinas orgánicas.</p>
+          <h3 id="pan-title" data-nombre="pan">Pan</h3>
+          <p data-aviso="pan"></p>
         </header>
         <figure class="gastro-photo gastro-bread-photo">
           <img src="assets/editorial/tostado-mesa.webp" alt="Detalle de pan tostado y corteza dorada en un sándwich de Chálu" width="452" height="551" loading="lazy">
           <figcaption>Detalle del pan tostado · imagen ilustrativa del prototipo.</figcaption>
         </figure>
-        <ul class="food-list62">
-          <li data-product="campo-de-masa-madre"><span>Campo de masa madre</span><strong>$9.000</strong>
-            <p>Todos los días, hasta agotar stock.</p>
-          </li>
-          <li data-product="molde-integral-con-semillas"><span>Molde integral con semillas</span><strong>$9.900</strong>
-            <p>Solo los jueves, hasta agotar stock.</p>
-          </li>
-        </ul>
+        <ul class="food-list62" data-categoria="pan"></ul>
         <div class="bread-passage" data-narrative="walk">
           <span class="grid-paper" aria-hidden="true"></span>
           <span class="bread-aside ink-note">¿Un pan para llevar?</span>
           <img src="assets/chica-caminando-bolsa.webp" alt="" width="780" height="520" loading="lazy">
         </div>
       </section>
-      <section id="almuerzos" class="food-group62 gastro" aria-labelledby="almuerzos-title">
+      <section id="almuerzos" data-bloque data-explorador class="food-group62 gastro" aria-labelledby="almuerzos-title">
         <header class="gastro-lunch-heading">
-          <h3 id="almuerzos-title">Almuerzos</h3>
-          <p class="gastro-hours">12 a 16 hs.</p>
+          <h3 id="almuerzos-title" data-nombre="almuerzos">Almuerzos</h3>
+          <p class="gastro-hours" data-aviso="almuerzos"></p>
         </header>
-        <ul class="food-list62">
-          <li data-product="wrap-caesar"><span>Wrap Caesar</span><strong>$17.000</strong>
-            <p>Con papines horneados o mix de verdes. En tortilla integral, relleno de pollo horneado, queso sardo, lechuga, rúcula y croutones. Sale con dip de aderezo casero.</p>
-          </li>
-          <li data-product="wrap-veggie"><span>Wrap Veggie</span><strong>$17.000</strong>
-            <p>Con papines horneados o mix de verdes. En tortilla integral, relleno de huevos revueltos, espinaca, cebolla asada y champignones. Sale con dip de lactonesa de ajo.</p>
-          </li>
-          <li data-product="ensalada-caesar"><span>Ensalada Caesar</span><strong>$17.000</strong>
-            <p>Mix de verdes, croutones, pollo horneado, panceta crocante, queso sardo y aderezo casero.</p>
-          </li>
-          <li data-product="ensalada-tibia"><span>Ensalada tibia</span><strong>$17.000</strong>
-            <p>Espinaca, coliflor, boniato, cebolla morada y garbanzos tostados, con palta, huevo soft, vinagreta, alioli de cilantro y hierbas.</p>
-          </li>
-          <li data-product="club-sandwich"><span>Club Sandwich</span><strong>$19.900</strong>
-            <p>Con papines horneados o mix de verdes. En nuestro pan brioche, con pollo horneado, lechuga, tomate, panceta crocante, cheddar y aderezo de mostaza suave.</p>
-          </li>
-        </ul>
+        <ul class="food-list62" data-categoria="almuerzos"></ul>
       </section>
-      <section id="de-cocina" class="food-group62 gastro" aria-labelledby="de-cocina-title">
+      <section id="de-cocina" data-bloque data-explorador class="food-group62 gastro" aria-labelledby="de-cocina-title">
         <header class="gastro-kitchen-heading">
           <h3 id="de-cocina-title">De cocina</h3>
-          <p class="gastro-hours">Todo el día.</p>
+          <p class="gastro-hours" data-aviso="de-cocina-prensados"></p>
         </header>
-        <div class="gastro-kitchen-group"><h4 class="gastro-group-title">Prensados</h4><ul class="food-list62"><li data-product="sandwich-prensado"><span>Sandwich prensado</span><strong>$12.000</strong>
-            <p>En pan brioche, relleno de lomito y cheddar.</p>
-          </li><li data-product="medialuna-prensada"><span>Medialuna prensada</span><strong>$8.700</strong>
-            <p>Con jamón y queso.</p>
-          </li><li data-product="chipa-prensado"><span>Chipá prensado</span><strong>$8.800</strong>
-            <p>Nuestro clásico chipá, relleno de lomito y queso cheddar.</p>
-          </li></ul></div>
-        <div class="gastro-kitchen-group"><h4 class="gastro-group-title">Tostados y ciabatta</h4><ul class="food-list62"><li data-product="tostado-gratinado"><span>Tostado gratinado</span><strong>$12.000</strong>
-            <p>En pan brioche, relleno con jamón y queso, y gratinado con queso arriba.</p>
-          </li><li data-product="tostado-clasico"><span>Tostado clásico</span><strong>$12.000</strong>
-            <p>En pan de masa madre, con jamón y queso.</p>
-          </li><li data-product="tostado-caprese"><span>Tostado caprese</span><strong>$14.000</strong>
-            <p>En pan semi integral, con queso, cherrys asados y pesto, sale gratinado con queso.</p>
-          </li><li data-product="ciabatta"><span>Ciabatta</span><strong>$15.500</strong>
-            <p>Pan de larga fermentación, relleno de queso parmesano, rúcula selvática y jamón crudo.</p>
-          </li></ul></div>
-        <div class="gastro-kitchen-group"><h4 class="gastro-group-title">Tostones y bowl</h4><ul class="food-list62"><li data-product="toston-de-palta"><span>Tostón de palta</span><strong>$14.000</strong>
-            <p>En pan de masa madre semi integral, con queso crema, huevos revueltos y palta.</p>
-          </li><li data-product="toston-vegano"><span>Tostón vegano</span><strong>$14.000</strong>
-            <p>En pan de masa madre semi integral, con humus de remolacha casero, palta, rúcula selvática, cherrys, rabanitos y oliva.</p>
-          </li><li data-product="super-bowl"><span>Super Bowl</span><strong>$16.500</strong>
-            <p>Tostada de pan de masa madre, huevos revueltos, tomates cherrys, palta, panceta crocante y dip</p>
-          </li></ul></div>
+        <div class="gastro-kitchen-group" data-bloque><h4 class="gastro-group-title" data-nombre="de-cocina-prensados">Prensados</h4><ul class="food-list62" data-categoria="de-cocina-prensados"></ul></div>
+        <div class="gastro-kitchen-group" data-bloque><h4 class="gastro-group-title" data-nombre="de-cocina-tostados-y-ciabatta">Tostados y ciabatta</h4><ul class="food-list62" data-categoria="de-cocina-tostados-y-ciabatta"></ul></div>
+        <div class="gastro-kitchen-group" data-bloque><h4 class="gastro-group-title" data-nombre="de-cocina-tostones-y-bowl">Tostones y bowl</h4><ul class="food-list62" data-categoria="de-cocina-tostones-y-bowl"></ul></div>
       </section>
       <a class="food-continuation62" href="#dulce" data-focus-target>Ver opciones dulces</a>
     </section>
@@ -238,7 +180,9 @@
 <nav class="journey-progress" aria-label="Navegación del recorrido"><span id="scene-number">01</span><span id="scene-label">Bienvenida</span><a id="next-scene" href="#cafe" aria-label="Ir a Cappuccino">↓</a><div class="progress-line"><i></i></div></nav>
 </div>
 <dialog id="indice" aria-labelledby="index-title"><div class="dialog-top"><span class="wordmark">CHÁLU</span><button data-close aria-label="Cerrar carta">×</button></div><div class="dialog-content"><p class="scene-kicker">VAMOS A LO RICO</p><h2 id="index-title">La carta.</h2><nav class="index-links" aria-label="Ir a una escena"><a href="#inicio">Bienvenida</a><a href="#cafe">Café · taza o tazón</a><a href="#consulta">Cafés y otras bebidas</a><a href="#temporada">De temporada</a><a href="#pasteleria">Pastelería y laminados</a><a href="#cookies">Cookies</a><a href="#tortas">Tortas y porciones</a><a href="#laminados">Laminados</a><a href="#desayunos">Combos / Desayunos</a><a href="#mesa">La mesa sigue</a></nav><button class="all-menu" data-menu="bebidas">Consultar la carta completa <span>↓</span></button><div id="full-menu"></div><a class="instagram" href="https://www.instagram.com/chalu.pasteleria/" target="_blank" rel="noopener">Encontranos en Instagram →</a></div></dialog>
-  <script id="chalu-editorial-media" type="application/json">{"brunch":"assets/editorial/mesa-cafe-dulces.webp","special":"assets/editorial/bebidas-tazas.webp"}</script>
-  <script defer src="chalu-editorial.js"></script>
-  <script src="gastronomia.js" defer></script>
+  <!-- Categorías que esta página no conoce: lo que se cree en el panel aparece igual. -->
+  <template data-nueva="para_comer" data-destino="#food-route"><section class="categoria-nueva"><div class="food-group62"><h3 data-nombre></h3><p data-aviso></p><ul class="food-list62" data-categoria data-detalle="chalu-description"></ul></div></section></template>
+  <template data-nueva="para_tomar_algo" data-destino="#drinks-route"><section class="categoria-nueva chalu-beverage"><h3 data-nombre></h3><p data-aviso></p><ul class="beverage-list63" data-categoria data-detalle="chalu-description"></ul></section></template>
+  <script id="chalu-editorial-media" type="application/json">{"brunch-para-dos":"assets/editorial/mesa-cafe-dulces.webp","special":"assets/editorial/bebidas-tazas.webp"}</script>
+  
 </body></html>

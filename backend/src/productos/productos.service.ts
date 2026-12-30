@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { Producto } from './producto.entity';
 import { Categoria } from '../categorias/categoria.entity';
+import { aSlug } from '../common/slug';
 import { UsuarioActual } from '../common/tenant/usuario-actual';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
@@ -51,6 +52,7 @@ export class ProductosService {
   async create(u: UsuarioActual, dto: CreateProductoDto): Promise<Producto> {
     await this.categoriaDelNegocio(u, dto.categoriaId);
     const p = this.repo.create(dto);
+    p.clave = await this.claveLibre(dto.categoriaId, aSlug(dto.nombre));
     this.ponerAlDiaElPrecio(p, dto);
     return this.repo.save(p);
   }
@@ -61,11 +63,19 @@ export class ProductosService {
     if (dto.categoriaId && dto.categoriaId !== p.categoriaId) {
       // La relación cargada le gana al id suelto: hay que cambiar las dos.
       p.categoria = await this.categoriaDelNegocio(u, dto.categoriaId);
+      p.clave = await this.claveLibre(dto.categoriaId, p.clave ?? aSlug(p.nombre));
     }
     Object.assign(p, dto);
     if (this.tocaPrecio(dto)) this.ponerAlDiaElPrecio(p, dto);
     if (!this.tienePrecio(p)) p.precioConfirmado = false;
     return this.repo.save(p);
+  }
+
+  private async claveLibre(categoriaId: string, base: string): Promise<string> {
+    const usadas = new Set((await this.repo.findBy({ categoriaId })).map((p) => p.clave ?? aSlug(p.nombre)));
+    let clave = base;
+    for (let n = 2; usadas.has(clave); n++) clave = `${base}-${n}`;
+    return clave;
   }
 
   /**

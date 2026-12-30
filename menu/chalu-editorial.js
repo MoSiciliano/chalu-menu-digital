@@ -42,12 +42,6 @@ Carta.paso('editorial', () => {
     return figure;
   }
 
-  function addDescription(list, name, description) {
-    const row = [...list.querySelectorAll('li')].find(item => item.querySelector('span')?.textContent.trim() === name);
-    if (!row) return Carta.avisar(`no está "${name}" para ponerle su descripción`);
-    if (!row.querySelector('.chalu-description')) row.append(element('p', 'chalu-description', description));
-  }
-
   function portrait(src, className) {
     const image = element('img', className);
     image.src = src;
@@ -57,38 +51,44 @@ Carta.paso('editorial', () => {
     return image;
   }
 
-  const brunch = element('section', 'chalu-brunch');
-  brunch.id = 'brunch';
-  brunch.setAttribute('aria-labelledby', 'brunch-title');
-  const brunchHeading = element('h3', '', 'Brunch para dos');
-  brunchHeading.id = 'brunch-title';
-  const brunchInclusions = element('ul', 'chalu-brunch-inclusions');
-  for (const inclusion of ['2 bebidas a elección', '1 porción de torta', '1 laminado a elección', '1 scón relleno', '2 mini exprimidos']) {
-    brunchInclusions.append(element('li', '', inclusion));
+  // Cada combo del panel es un bloque. El id "brunch" es el que usan los enlaces ya aprobados.
+  const comboId = combo => combo.slug === 'brunch-para-dos' ? 'brunch' : `combo-${combo.slug}`;
+  function comboHours({ franja, diasDisponibles }) {
+    const hour = value => value.replace(/^0/, '').replace(/:00$/, '');
+    const time = franja ? `${hour(franja.desde)} a ${hour(franja.hasta)} hs.` : 'Todo el día';
+    return diasDisponibles ? `${diasDisponibles.map(Carta.dia).join(', ')} · ${time}`.replace(/^./, c => c.toUpperCase()) : time;
   }
-  const brunchInfo = element('div', 'chalu-brunch-info');
-  brunchInfo.append(element('p', '', 'Todo el día'), element('strong', '', '$49.000'));
-  brunch.append(brunchHeading, brunchInfo, brunchInclusions);
-  if (media.brunch) {
-    const table = photo(media.brunch, 'Bandeja con dos cafés y pastelería', 'chalu-photo--brunch');
-    table.append(element('figcaption', '', 'Foto de referencia.'));
-    brunchInfo.before(table);
+  let lastCombo = breakfast;
+  for (const combo of Carta.combos) {
+    const block = element('section', 'chalu-brunch');
+    block.id = comboId(combo);
+    block.setAttribute('aria-labelledby', `${block.id}-title`);
+    const heading = element('h3', '', combo.nombre);
+    heading.id = `${block.id}-title`;
+    const inclusions = element('ul', 'chalu-brunch-inclusions');
+    for (const { cantidad, nombre } of combo.items) inclusions.append(element('li', '', `${cantidad} ${nombre}`));
+    const info = element('div', 'chalu-brunch-info');
+    info.append(element('p', '', comboHours(combo)), element('strong', '', combo.precio === null || combo.precioPendiente ? 'Precio pendiente' : Carta.pesos(combo.precio)));
+    block.append(heading, info);
+    if (combo.descripcion) block.append(element('p', '', combo.descripcion));
+    block.append(inclusions);
+    if (media[combo.slug]) {
+      const table = photo(media[combo.slug], 'Bandeja con dos cafés y pastelería', 'chalu-photo--brunch');
+      table.append(element('figcaption', '', 'Foto de referencia.'));
+      info.before(table);
+    }
+    lastCombo.after(block);
+    lastCombo = block;
   }
-  breakfast.after(brunch);
   breakfast.querySelector('.food-kicker62').textContent = 'COMBOS';
   breakfast.querySelector('.food-list62').before(photo(
     'assets/editorial/toston-palta.webp', 'Tostón con palta y huevo de Chálu', 'chalu-photo--breakfast'
   ));
-  addDescription(breakfast, 'Yogurt', 'Con fruta de estación.');
-  addDescription(breakfast, 'Super Bowl', 'Tostada de masa madre, huevos revueltos, tomates cherry, palta, panceta crocante y rúcula.');
 
   const pastryTitle = pastry.querySelector('#pastry62-title');
   pastry.classList.add('chalu-pastry');
   pastryTitle.textContent = 'Pastelería';
   pastry.querySelectorAll('.food-entry62 p, .food-caption62, #tortas > p:not(.food-caption62)').forEach(node => node.remove());
-  const availability = pastry.querySelector('.availability62');
-  availability.replaceChildren(element('p', '', 'La producción cambia todos los días. Consultá en la vitrina la selección de hoy y los especiales del fin de semana.'));
-  pastry.querySelector('#tortas h3').textContent = 'Tortas';
   savory.classList.add('chalu-savory');
   savory.querySelector('.food-continuation62')?.remove();
 
@@ -103,7 +103,7 @@ Carta.paso('editorial', () => {
   const tea = document.getElementById('te');
   const teaNote = tea.querySelector('.beverage-note63');
   const teaAside = element('div', 'chalu-tea-aside');
-  const teaQuote = element('p', 'chalu-tea-quote ink-note', 'Puede ser frío o caliente.');
+  const teaQuote = element('p', 'chalu-tea-quote ink-note', teaNote.textContent);
   const teaGuest = portrait('assets/chica-tazon.webp', 'chalu-tea-portrait');
   teaAside.dataset.narrative = 'sip';
   teaAside.append(teaGuest, teaQuote);
@@ -114,18 +114,8 @@ Carta.paso('editorial', () => {
 
   for (const id of ['especiales', 'sin-cafe', 'te', 'temporada']) {
     const chapter = id === 'temporada' ? season : document.getElementById(id);
-    const reference = document.getElementById(`menu-${id}`);
-    if (!chapter) continue;
-    chapter.classList.add('chalu-beverage');
-    const copyByName = new Map([...reference?.querySelectorAll('li') ?? []].map(row => [row.querySelector('h4')?.textContent.trim(), row.querySelector('p')?.textContent.trim()]));
-    for (const row of chapter.querySelectorAll('.beverage-list63 li')) {
-      const name = row.querySelector('span');
-      const description = copyByName.get(name?.textContent.trim());
-      if (description) row.append(element('p', 'chalu-description', description));
-      if (name) name.textContent = name.textContent.replace('Strawbery', 'Strawberry');
-    }
+    chapter?.classList.add('chalu-beverage');
   }
-  season.querySelector('.beverage-note63').textContent = 'Tamaño L';
   season.querySelectorAll('.season-girl63, .season-hands63').forEach(image => image.remove());
   document.querySelector('#indice .all-menu')?.remove();
   document.querySelector('#full-menu')?.setAttribute('hidden', '');
@@ -152,7 +142,7 @@ Carta.paso('editorial', () => {
   const combosFood = jump('Dulce y Salado', 'comida');
   const combosDrinks = jump('Café y bebidas', 'cafe');
   combosLinks.append(combosFood, combosDrinks);
-  brunch.after(combosLinks);
+  lastCombo.after(combosLinks);
   const seasonCross = jump('Ir a Combos', 'desayunos', 'chalu-season-jump');
   season.append(seasonCross);
 
@@ -187,9 +177,13 @@ Carta.paso('editorial', () => {
     const groups = [
       ['Para comer', [['Pastelería', 'pasteleria'], ['Cookies', 'cookies'], ['Tortas', 'tortas'], ['Laminados', 'laminados'], ['Dulce de cocina', 'dulce-de-cocina'], ['Salado de mostrador', 'salado-de-mostrador'], ['Pan', 'pan'], ['Almuerzos', 'almuerzos'], ['De cocina', 'de-cocina']]],
       ['Para tomar algo', [['Café', 'cafe'], ['Especiales', 'especiales'], ['Sin café', 'sin-cafe'], ['Té', 'te'], ['De temporada', 'season-host']]],
-      ['Combos', [['Desayunos', 'desayunos'], ['Brunch para dos', 'brunch']]],
+      ['Combos', [['Desayunos', 'desayunos'], ...Carta.combos.map(combo => [combo.nombre, comboId(combo)])]],
     ];
-    for (const [title, entries] of groups) {
+    const groupOf = { para_tomar_algo: groups[1], combos: groups[2] };
+    for (const c of Carta.nuevas) (groupOf[c.recorrido] ?? groups[0])[1].push([c.nombre, `categoria-${c.slug}`]);
+    for (const [title, all] of groups) {
+      const entries = all.filter(([, id]) => document.getElementById(id)?.closest('[hidden]') === null);
+      if (!entries.length) continue;
       const group = element('section', 'chalu-index-group');
       group.append(element('h3', '', title));
       for (const [label, id] of entries) group.append(jump(label, id));
